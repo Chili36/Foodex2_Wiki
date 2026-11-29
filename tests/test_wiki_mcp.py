@@ -15,7 +15,7 @@ from mcp.client.stdio import StdioServerParameters
 
 import wiki_api.app as api
 from wiki_api.librarian import AnswerResult, PageSelectionResult
-from wiki_mcp.server import create_server, validate_api_url
+from wiki_mcp.server import FREE_TOOLS, build_http_app, create_server, validate_api_url, validate_public_host
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -217,3 +217,70 @@ def test_stdio_launch_from_unrelated_working_directory(tmp_path):
                 assert len((await client.list_tools()).tools) == 4
 
     asyncio.run(run())
+
+
+# --- HTTP mode for claude.ai connectors (#71): free tools only, explicit Host allowlist ---
+
+INITIALIZE = {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {"name": "test", "version": "0"},
+    },
+}
+MCP_HEADERS = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
+
+
+def test_free_server_exposes_only_tools_without_model_calls():
+    async def run():
+        async with Client(create_server(model_tools=False)) as client:
+            tools = {tool.name for tool in (await client.list_tools()).tools}
+            init_instructions = client.instructions
+            descriptions = " ".join(tool.description for tool in (await client.list_tools()).tools)
+        assert tools == set(FREE_TOOLS) == {"search_guidance", "get_guidance_page"}
+        # Instructions must not advertise tools this server does not offer.
+        assert "get_coding_context" not in init_instructions
+        assert "ask_guidance" not in init_instructions
+        assert "get_coding_context" not in descriptions
+
+    asyncio.run(run())
+
+
+def _post(app, host: str, body: dict) -> httpx.Response:
+    async def run():
+        async with app.router.lifespan_context(app):
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=f"http://{host}") as http:
+                return await http.post("/mcp", json=body, headers=MCP_HEADERS)
+
+    return asyncio.run(run())
+
+
+def test_http_app_serves_allowed_tunnel_host_and_rejects_others():
+    host = "brave-otter-example.trycloudflare.com"
+    allowed = _post(build_http_app(allowed_hosts=[host]), host, INITIALIZE)
+    assert allowed.status_code == 200
+    assert "foodex2-knowledge" in allowed.text
+    rejected = _post(build_http_app(allowed_hosts=[host]), "evil.example.com", INITIALIZE)
+    assert rejected.status_code == 421
+
+
+def test_http_app_never_lists_model_backed_tools():
+    host = "brave-otter-example.trycloudflare.com"
+    listed = _post(
+        build_http_app(allowed_hosts=[host]),
+        host,
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+    )
+    assert listed.status_code == 200
+    assert "search_guidance" in listed.text
+    assert "get_coding_context" not in listed.text
+    assert "ask_guidance" not in listed.text
+
+
+@pytest.mark.parametrize("value", ["", "*", "evil.com/path", "user@host.com", "host.com:80", "http://host.com"])
+def test_public_host_must_be_a_bare_hostname(value):
+    with pytest.raises(ValueError):
+        validate_public_host(value)
