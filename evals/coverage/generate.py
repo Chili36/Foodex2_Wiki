@@ -32,7 +32,7 @@ QUESTION_STYLE_GUIDANCE = {
     "comparative": "Contrast two plausible coding actions and ask which one follows the supplied rule.",
 }
 DEFAULT_ELIGIBLE_CATEGORIES = {"operational", "structural", "exception"}
-GENERATION_PIPELINE_VERSION = 21
+GENERATION_PIPELINE_VERSION = 22
 CLAIM_STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "been", "being", "by", "can",
     "could", "for", "from", "in", "into", "is", "it", "its", "like", "may",
