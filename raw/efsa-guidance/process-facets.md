@@ -9,6 +9,7 @@ select_when: >-
 sources:
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
+  - "EFSA IDATA reply - turmeric powder.txt"
 related:
   - "[[facet-coding-rules]]"
   - "[[base-term-selection]]"
@@ -34,12 +35,12 @@ last_updated: "2026-12-01"
 - So check the catalogue rather than the list. When an existing group's scope covers the processed product, select it and do not reconstruct the food from a raw commodity plus `F28`; step back to [[base-term-selection]]. When no applicable group covers it, keep the raw base and add the known process. (EFSA guidance p43-44, p58; Business Rules `BR19`)
 - When wording can be represented either as a changed physical state or as the treatment that produced it, give priority to the treatment when in doubt. Where both add information and are legal, the guidance suggests reporting both. (EFSA guidance p52, section 5.9)
 
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p15-16, p43-44 Table 22, p48, p58-59 -->
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p15-16, p43-44 Table 22, p48, p58-59; EFSA IDATA reply - turmeric powder.txt -->
 ## Physical Division And Derivative Production
 
 - Physical division or size reduction does not automatically require a derivative base. EFSA lists grinding/milling/crushing (`F28.A07LA`) among processes normally applied directly to raw commodities. Where the raw base covers the food and no applicable derivative group covers the resulting product, retain the raw base and add the known, permitted process if it is not already implicit. Some physical-division products have their own groups; check the actual catalogue scope rather than inferring food type from the word "ground" or "powder". (EFSA guidance p43-44, Table 22)
 - Distinguish simple grinding from grain milling associated with separation and production of recognised derivatives such as flours, bran or groats. Those products use an applicable derivative base; the specific grain-milling descriptors (`A0C03`, `A0C09`, `A0C0A`) are distinct from physical division `A07LA`. A missing species-specific derivative does not justify raw plus grinding when a suitable generic derivative covers the product; use the appropriate origin facets. (EFSA guidance p15-16, p44, p48, p58-59)
-- `F03` powder describes a physical state; `F28.A07LA` describes a process. A BR13 rejection of F03 powder on a raw base does not itself require a derivative base. Known grinding may be represented by the permitted F28 process while retaining the appropriate raw base. A description explicitly stating "ground" supplies grinding evidence; "powder" alone does not establish how the powder was produced. Neither word alone settles the base-term class. Do not automatically replace F03 with F28 or use A07LA to evade a required derivative group. Read [[term-type-facet-constraints]] and [[base-term-selection]] together. (EFSA guidance p43-44; Business Rules `BR13`, `BR19`)
+- `F03` powder describes a physical state; `F28.A07LA` describes a process. A BR13 rejection of F03 powder on a raw base does not itself require a derivative base. Known grinding may be represented by the permitted F28 process while retaining the appropriate raw base. A description stating "ground" supplies grinding evidence. Following EFSA's IDATA helpdesk, "powder" does too when the food is identified and the raw base covers it: EFSA coded turmeric powder as turmeric roots plus grinding, `A01AC#F28.A07LA`. Use another process only when the source states one (for example a spray-dried extract). Neither word settles the base-term class: when an applicable derivative group covers the powdered product, use it instead. Do not automatically replace F03 with F28 or use A07LA to evade a required derivative group. Read [[term-type-facet-constraints]] and [[base-term-selection]] together. (EFSA guidance p43-44; EFSA IDATA reply, turmeric powder; Business Rules `BR13`, `BR19`)
 
 <!-- Source: EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf p14, Tables 3-4 -->
 ## Cooking Detail Added Or Revised In Maintenance 2025
