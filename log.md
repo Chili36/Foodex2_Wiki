@@ -1,9 +1,15 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-11-23"
+last_updated: "2026-12-01"
 ---
 
 # Log
+
+## [2026-12-01] correction | Table 22 exceptions are examples, not a closed list (#73)
+
+- An Opus 5.5 lint pass found that `process-facets.md` told models to use a derivative group "only for Table 22's listed exceptions", and that a cooked raw commodity "keeps its raw base" with `F28`. Revision 2 does not support a closed list: Table 22 gives examples for which groups have "generally" not been created, its cooking row reads "with some exceptions", and p43 names legacy boiled and baked potato groups. The wording also conflicted with RUNTIME_RULES rule 3, `C03`/`R-DERIV-001` and BR19. Introduced by the #46 edit.
+- The page now says to check the catalogue: an existing group whose scope covers the processed product is selected rather than raw plus `F28`; otherwise the raw base keeps the known process.
+- The anti-reconstruction guidance now sits in the prompt-visible section; its copy in "Appendix A2 Codes" (omitted from the prompt projection) no longer cites the dormant BR26.
 
 ## [2026-11-23] correction | Source the Reporting/Exposure divergence (#45 follow-up)
 
