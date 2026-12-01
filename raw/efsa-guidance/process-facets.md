@@ -14,7 +14,7 @@ related:
   - "[[base-term-selection]]"
   - "[[code-string-format]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-11-21"
+last_updated: "2026-12-01"
 ---
 
 # Process Facets
@@ -29,8 +29,9 @@ last_updated: "2026-11-21"
 ## Processes Applied Directly To Raw Commodities
 
 - A treatment that does not create a new derivative nature is added to a raw-commodity base as an explicit `F28`; the base stays a raw primary commodity. Table 22 lists the processes normally applied this way. It is explicitly non-exhaustive, and only in rare, mostly legacy cases does a specific group for one of these processes exist (for example boiled potato and baked potato). The generic descriptors processed, preserved and semi-preserved name no specific process and are outside this rule. (EFSA guidance p43-44, Table 22)
-- Table 22 covers physical division and dimension reduction (`A07KT` portioning, `A07KV` slicing, `A07KX` dicing/stripe-cutting, `A07KY` mincing/chopping/cutting, `A07KZ` grating, `A07LA` grinding/milling/crushing, `A0C6N` pulping/mashing), physical decontamination, lowering temperature, thermal preservation, **cooking and similar thermal preparation (`A0BA1` and its children: blanching, boiling, steaming, stewing, frying, baking, roasting, grilling, toasting)**, aseptic filling, vacuum-packing, and breading, battering, glazing/icing, sugar, chocolate or nut coating. Cooking is therefore not a derivative-creating process by default: a roasted, boiled or baked raw commodity keeps its raw base with the cooking descriptor in `F28`. (EFSA guidance p44, Table 22)
-- Use a derivative group instead only for Table 22's listed exceptions, after checking the catalogue: some minced-meat groups; grain milling with separation, which creates grain derivatives with their own milling descriptors; mashing with separation and cooking, which leads to purée groups in some plant derivatives; frying or roasting potatoes; cooking eggs; and caramelisation/browning, e.g. in sugar and milk. (EFSA guidance p44, Table 22)
+- Table 22 covers physical division and dimension reduction (`A07KT` portioning, `A07KV` slicing, `A07KX` dicing/stripe-cutting, `A07KY` mincing/chopping/cutting, `A07KZ` grating, `A07LA` grinding/milling/crushing, `A0C6N` pulping/mashing), physical decontamination, lowering temperature, thermal preservation, **cooking and similar thermal preparation (`A0BA1` and its children: blanching, boiling, steaming, stewing, frying, baking, roasting, grilling, toasting)**, aseptic filling, vacuum-packing, and breading, battering, glazing/icing, sugar, chocolate or nut coating. Cooking is therefore not a derivative-creating process by default: a roasted, boiled or baked raw commodity normally keeps its raw base with the cooking descriptor in `F28`, unless an existing group covers the cooked product (see below). (EFSA guidance p44, Table 22)
+- Table 22 names where derivative groups exist for these processes: some minced-meat groups; grain milling with separation, which creates grain derivatives with their own milling descriptors; mashing with separation and cooking, which leads to purée groups in some plant derivatives; frying or roasting potatoes; cooking eggs; and caramelisation/browning, e.g. in sugar and milk. These are examples, not a closed list: the table is titled as examples for which groups have "generally" not been created, its cooking row reads "with some exceptions", and legacy groups such as boiled and baked potato also exist. (EFSA guidance p43-44, Table 22)
+- So check the catalogue rather than the list. When an existing group's scope covers the processed product, select it and do not reconstruct the food from a raw commodity plus `F28`; step back to [[base-term-selection]]. When no applicable group covers it, keep the raw base and add the known process. (EFSA guidance p43-44, p58; Business Rules `BR19`)
 - When wording can be represented either as a changed physical state or as the treatment that produced it, give priority to the treatment when in doubt. Where both add information and are legal, the guidance suggests reporting both. (EFSA guidance p52, section 5.9)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p15-16, p43-44 Table 22, p48, p58-59 -->
@@ -84,7 +85,7 @@ This is a historical reference to the 2015 Appendix A2. Later name and hierarchy
   - Mixing and coating: `A0CRJ blending`, `A0CRL mixing`, `A07MA filling`, `A07HK breading`, `A07HL battering`, `A07HM glazing/icing`, `A07HN sugar coating`, `A07HP chocolate coating`, `A07HQ nuts coating`
   - Whole production: `A0C00 winemaking`, `A0C01 beer production`, `A0C6E cheesemaking`, `A0C02/A0C06/A0C08/A0C07` oil production, `A0C03/A0C09/A0C0A` grain milling, `A0C0B starch production`, `A0C04 sugar production`, `A0C05 fodder production`, `A0CRB ensiling`, `A0C0E rumen protection`
 
-- When one of these treatments already defines a standard derivative group, do not reconstruct the food from a raw commodity plus `F28`; step back to [[base-term-selection]]. If multiple explicit processes remain plausible, check [[process-validation-rules]] before composing the final code. (EFSA guidance p44, p58; Business Rules `BR16`, `BR19`, `BR26-BR28`)
+- When one of these treatments already defines a standard derivative group, do not reconstruct the food from a raw commodity plus `F28`; see Processes Applied Directly To Raw Commodities and [[base-term-selection]]. If multiple explicit processes remain plausible, check [[process-validation-rules]] before composing the final code. (EFSA guidance p44, p58; Business Rules `BR16`, `BR19`, `BR27-BR28`)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p42, p56 -->
 ## Worked Examples
