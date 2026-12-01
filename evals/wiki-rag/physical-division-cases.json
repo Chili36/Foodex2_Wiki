@@ -216,7 +216,7 @@
       "domain": "none",
       "shape": "agent_specific",
       "question": "A sample is described only as \"plant powder\". The plant identity and production method are unknown. May I assume it is a raw plant that was ground and add F28.A07LA?",
-      "reference_answer": "No. Powder alone establishes neither grinding nor raw-commodity status. Obtain the identity and processing information needed to determine an appropriate base and permitted facets. Do not invent a plant code, grinding, or a derivative classification solely from the physical form. BR13 still restricts F03 powder on raw bases.",
+      "reference_answer": "No. The plant's identity is unknown, so no base term can be chosen yet. Once the food is identified and its raw base covers the powdered product with no applicable derivative group, the wiki follows EFSA's helpdesk and codes powder as grinding (F28.A07LA). Do not invent a plant code or a derivative classification from the physical form alone. BR13 still restricts F03 powder on raw bases.",
       "reference_pages": [
         "process-facets.md",
         "term-type-facet-constraints.md"
