@@ -26,7 +26,7 @@
     "foodex2_docs/business_rules.md": "Validator rule reference; version-specific; not independently audited here.",
     "foodex2_docs/domoic_acid_scallops_mtx.csv": "Derived scallop lookup; no obligation to create multiple wiki pages; not independently audited here.",
     "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf": "Formal release-specific catalogue change record for MTX 16.1-17.0; interpret current coding with current catalogue and validator evidence.",
-    "foodex2_docs/EFSA IDATA reply - turmeric powder.txt": "User-supplied EFSA IDATA helpdesk reply (2026-08-01) on one case; context for the ground-turmeric review, not cited as authority. The repaired rules rest on revision 2 p43-44."
+    "foodex2_docs/EFSA IDATA reply - turmeric powder.txt": "EFSA IDATA helpdesk reply (supplied 2026-08-01) coding turmeric powder as A01AC#F28.A07LA. Conflicts with the wiki's 'powder alone does not establish grinding' guidance; open source-conflict case, see https://github.com/Chili36/Foodex2_Wiki/issues/82."
   },
   "source_snapshot": {
     "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf": "26fb6badf3855c8fa885b527b896250a86d7c305ad782adedd446a7af1ce49d5",
@@ -681,7 +681,7 @@
         "process-facets.md"
       ],
       "source_files_unchanged": true,
-      "summary": "Lint P3 cleanups: 2020 Reporting/Exposure divergence cited to p13 (74/6 split and A01QD, checked); Corex detail-level preference also cited to revision 2 p24-25 Table 12; fresh-sage example scoped to spices and herbal infusions per p42-43; dropped prompt-visible LanguaL attribute trivia. Classified the turmeric IDATA reply as non-authoritative context."
+      "summary": "Lint P3 cleanups: 2020 Reporting/Exposure divergence cited to p13 (74/6 split and A01QD, checked); Corex detail-level preference also cited to revision 2 p24-25 Table 12; fresh-sage example scoped to spices and herbal infusions per p42-43; dropped prompt-visible LanguaL attribute trivia. Classified the turmeric IDATA reply and recorded its conflict with the physical-division guidance as open case #82."
     }
   ]
 }

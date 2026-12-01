@@ -9,7 +9,7 @@ last_updated: "2026-12-01"
 
 - `base-term-selection.md`: the 2020 Reporting/Exposure divergence is cited to 2020 maintenance p13, where the 74/6 split and `A01QD` appear; the Corex detail-level preference also cites revision 2 p24-25 Table 12.
 - `process-facets.md`: the fresh-sage example now says `unprocessed` applies where dried is the market default (spices, herbal infusions; revision 2 p42-43); removed the LanguaL attribute detail from the prompt-visible 2025 cooking section.
-- `docs/source-coverage.json`: classified `EFSA IDATA reply - turmeric powder.txt` as non-authoritative case correspondence, and the audit limitation now counts 21 sources.
+- `docs/source-coverage.json`: classified `EFSA IDATA reply - turmeric powder.txt` (it codes turmeric powder as `A01AC#F28.A07LA`) and recorded its conflict with the "powder alone does not establish grinding" guidance as open case #82; the audit limitation now counts 21 sources.
 
 ## [2026-12-01] maintenance | Send the named domain's primary overlay in full in /wiki/ask-rag (#68)
 
