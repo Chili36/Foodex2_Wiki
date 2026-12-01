@@ -47,7 +47,7 @@ def test_br13_repair_boundary_is_available_without_worked_examples():
     )
     assert "## Worked Examples" not in projected
     assert "does not determine the correct base-term class" in projected
-    assert "Do not infer grinding solely" in projected
+    assert "counts as grinding evidence unless the source states another process" in projected
     assert "F28.A07LA" in projected
 
 

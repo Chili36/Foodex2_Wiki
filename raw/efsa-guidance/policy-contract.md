@@ -44,7 +44,7 @@ Use the cited business rules and guidance pages as the controlling sources under
 
 ## Policy Version
 
-`2026-10-09-v0.11`
+`2026-12-01-v0.12`
 
 ## Constitution
 
@@ -100,7 +100,7 @@ Use the cited business rules and guidance pages as the controlling sources under
 
 - `R-F27-001` when `an explicit F27 is used`: must make the `F27` refine or equal the implicit or source commodity chain. {derived_from: term-type-facet-constraints.md; business-rules.md BR01; business-rules.md BR05}
 
-- `R-F03-001` when `food_type=raw_primary_commodity and F03 descriptor is in the BR13 disintegration list`: must not add that `F03` to the final code. BR13 rejection alone does not determine the base-term class. Reassess the actual processing and catalogue scope: use an applicable derivative base, including a suitable generic derivative; otherwise retain a raw base that covers the product and record known permitted grinding as `F28.A07LA` when it is not already implicit. Do not infer grinding from powder alone or infer catalogue absence from missing search results. This is not a blanket ban on all `F03` descriptors for raw commodities. {derived_from: term-type-facet-constraints.md; process-facets.md; base-term-selection.md; business-rules.md BR13}
+- `R-F03-001` when `food_type=raw_primary_commodity and F03 descriptor is in the BR13 disintegration list`: must not add that `F03` to the final code. BR13 rejection alone does not determine the base-term class. Reassess the actual processing and catalogue scope: use an applicable derivative base, including a suitable generic derivative; otherwise retain a raw base that covers the product and record known permitted grinding as `F28.A07LA` when it is not already implicit. "Powder" counts as grinding evidence when the food is identified and the raw base covers the product, unless the source states another process. Do not infer catalogue absence from missing search results. This is not a blanket ban on all `F03` descriptors for raw commodities. {derived_from: term-type-facet-constraints.md; process-facets.md; base-term-selection.md; business-rules.md BR13}
 
 - `R-F01-004` when `food_type=derivative and explicit F01 is present`: must use `F01` only when the derivative rules permit it, including the single-`F27` dependency. {derived_from: term-type-facet-constraints.md; business-rules.md BR06; business-rules.md BR07}
 

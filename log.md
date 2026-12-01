@@ -10,6 +10,7 @@ last_updated: "2026-12-01"
 - Source conflict: EFSA's IDATA helpdesk codes turmeric powder as `A01AC#F28.A07LA`, while `process-facets.md` said "powder" alone does not establish grinding (the wiki's own inference; revision 2 p43-44 does not address it).
 - Maintainer decision: adopt EFSA's practical approach. When the food is identified and its raw base covers the powdered product, "powder" is grinding evidence unless the source states another process; an applicable derivative group still takes precedence.
 - The IDATA reply is now a cited source of `process-facets.md`. DIV-006's reference answer now attributes the "no" to the unknown plant identity, not to the word "powder".
+- The binding rule `R-F03-001` (policy `2026-12-01-v0.12`) and `term-type-facet-constraints.md` carry the same rule, so `/wiki/policy-pack`, `/wiki/solve` and context packs no longer say "do not infer grinding from powder alone".
 
 ## [2026-12-01] cleanup | Lint P3 findings (#80)
 
