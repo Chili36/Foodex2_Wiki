@@ -11,6 +11,12 @@ last_updated: "2026-12-01"
 - `process-facets.md`: the fresh-sage example now says `unprocessed` applies where dried is the market default (spices, herbal infusions; revision 2 p42-43); removed the LanguaL attribute detail from the prompt-visible 2025 cooking section.
 - `docs/source-coverage.json`: classified `EFSA IDATA reply - turmeric powder.txt` as non-authoritative case correspondence, and the audit limitation now counts 21 sources.
 
+## [2026-12-01] maintenance | Send the named domain's primary overlay in full in /wiki/ask-rag (#68)
+
+- When a question named its reporting domain, `/wiki/ask-rag` still sent that domain's overlay as its best-ranked chunks, which could leave out the deciding rule (additives F03 category list, ADDITIVES-F03-2026-001).
+- The primary overlay (first page listed for the domain in `selection-policy.md`) is now sent in full when retrieval returns it. Secondary overlays such as `domoic-acid-scallops.md` stay as chunks, and nothing is added when retrieval did not find the page. Opt out with `hydrate_domain_overlay: false`.
+- Measured with domain passed for both arms (`ask-rag-domain` vs `ask-rag-overlay`, 3 repeats): additives cases 4/6 → 6/6 deterministic pass; five domain-named DMT cases unchanged. About 1.2-1.7k extra tokens per domain-named request.
+
 ## [2026-12-01] correction | Scope the Exposure rule, align the quinoa example, refresh routing text (#75)
 
 - The Exposure-hierarchy rule (#45) could be read as requiring Exposure terms for monitoring occurrence data. `base-term-selection.md` now keeps Exposure for consumption data (revision 2 p29) and says monitoring submissions are coded from their domain reporting hierarchy (ChemMon 2025 p33). Revision 2 p9's statement that intake-assessment occurrence data use terms present in Exposure was written when Reporting and Exposure shared reportable terms (p29), so on its own it is not a reason to replace a valid monitoring term. The source's "present in" wording is kept. `foodex2-overview.md` points to the same scope.

@@ -441,6 +441,15 @@ class AskRagRequest(BaseModel):
             "non-runtime pages."
         ),
     )
+    hydrate_domain_overlay: bool = Field(
+        default=True,
+        description=(
+            "Wiki mode with the skeleton only. When a reporting domain is named "
+            "and retrieval returns a chunk of that domain's primary overlay page, "
+            "send the whole page instead of its chunks (about 1.2-1.7k extra "
+            "tokens). Set false to keep retrieved chunks only."
+        ),
+    )
     reporting_domain: str | None = Field(
         default=None,
         description=(
@@ -1590,6 +1599,7 @@ def ask_question_rag(request: AskRagRequest) -> AskResponse:
             store=store,
             policy=selection_policy,
             reporting_domain=request.reporting_domain,
+            hydrate_domain_overlay=request.hydrate_domain_overlay,
         )
         for backfill in skeleton_trace["backfilled"]:
             logger.info(

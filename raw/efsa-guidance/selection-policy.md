@@ -47,7 +47,9 @@ domain is never correct evidence. Retrieval surfaces without a selector
 (`/wiki/ask-rag`) use the map to drop those overlays. Nothing is ever added
 because of it. Umbrella pages that span domains
 (`chemical-monitoring-foodex2.md`, `domain-specific-validation.md`) are left
-out of the map on purpose.
+out of the map on purpose. The first page listed for a domain is its primary
+overlay: when retrieval returns that page, `/wiki/ask-rag` sends it in full
+instead of its chunks (opt out with `hydrate_domain_overlay: false`).
 
 ## Policy Block
 
