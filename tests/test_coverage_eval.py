@@ -124,6 +124,29 @@ def test_source_gate_rejects_toc_lines_and_catalogue_statistics() -> None:
     ) is None
 
 
+def test_source_gate_keeps_rules_whose_evidence_mentions_a_term_count() -> None:
+    """#66: a term count in the evidence must not reject a concrete ontology rule."""
+    evidence = (
+        "48 terms for dried pulses harvested dry were moved: they belong to Raw "
+        "Primary Commodities, not RPC Derivatives."
+    )
+    assert _non_operational_source_reason(
+        "Dried pulses harvested dry belong to Raw Primary Commodities, not RPC Derivatives.",
+        evidence,
+    ) is None
+    # Exact-evidence fallback: the claim is the evidence itself and still carries a rule.
+    assert _non_operational_source_reason(evidence, evidence) is None
+    # A paraphrase that keeps only the count is still background.
+    assert _non_operational_source_reason(
+        "48 terms were updated.", evidence
+    ) == "administrative_or_catalogue_statistic"
+    # Dismissal counts are statistics, not rules.
+    assert _non_operational_source_reason(
+        "38 terms were identified as redundant and dismissed or set as not reportable",
+        "38 terms were identified as redundant and dismissed or set as not reportable.",
+    ) == "administrative_or_catalogue_statistic"
+
+
 def _write_manifest(path: Path, source_path: Path, *, version: str = "1") -> None:
     path.write_text(
         yaml.safe_dump(
