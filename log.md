@@ -5,6 +5,12 @@ last_updated: "2026-12-01"
 
 # Log
 
+## [2026-12-01] cleanup | Lint P3 findings (#80)
+
+- `base-term-selection.md`: the 2020 Reporting/Exposure divergence is cited to 2020 maintenance p13, where the 74/6 split and `A01QD` appear; the Corex detail-level preference also cites revision 2 p24-25 Table 12.
+- `process-facets.md`: the fresh-sage example now says `unprocessed` applies where dried is the market default (spices, herbal infusions; revision 2 p42-43); removed the LanguaL attribute detail from the prompt-visible 2025 cooking section.
+- `docs/source-coverage.json`: classified `EFSA IDATA reply - turmeric powder.txt` as non-authoritative case correspondence, and the audit limitation now counts 21 sources.
+
 ## [2026-12-01] correction | Scope the Exposure rule, align the quinoa example, refresh routing text (#75)
 
 - The Exposure-hierarchy rule (#45) could be read as requiring Exposure terms for monitoring occurrence data. `base-term-selection.md` now keeps Exposure for consumption data (revision 2 p29) and says monitoring submissions are coded from their domain reporting hierarchy (ChemMon 2025 p33). Revision 2 p9's statement that intake-assessment occurrence data use terms present in Exposure was written when Reporting and Exposure shared reportable terms (p29), so on its own it is not a reason to replace a valid monitoring term. The source's "present in" wording is kept. `foodex2-overview.md` points to the same scope.

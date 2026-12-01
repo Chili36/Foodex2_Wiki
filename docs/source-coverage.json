@@ -3,7 +3,7 @@
   "reviewed_at": "2026-10-09",
   "reviewed_by": "Codex source-to-wiki semantic review; not human-approved",
   "scope": "Targeted comparison of ChemMon 2026 FoodEx2 sections and Table 8, selected foundational and maintenance definitions, plus the maintenance 2025 PDF and its operational coding changes. Targeted physical-division versus derivative-production and BR13 repair review, retaining prior resolved findings after inspecting the changed pages.",
-  "limitations": "Scoped audit, not an exhaustive review of all 20 sources. Maintenance 2025 Appendix A/B spreadsheets are outside the PDF ingest. Other uninspected material is not counted as a gap or as covered. The 2026-10-09 review does not inspect the full current MTX catalogue or authenticate the complete user-reported EFSA correspondence.",
+  "limitations": "Scoped audit, not an exhaustive review of all 21 sources. Maintenance 2025 Appendix A/B spreadsheets are outside the PDF ingest. Other uninspected material is not counted as a gap or as covered. The 2026-10-09 review does not inspect the full current MTX catalogue or authenticate the complete user-reported EFSA correspondence.",
   "report": "reports/guidance-repair/2026-10-09/review.md",
   "source_roles": {
     "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf": "Foundational formal guidance; interpret with subsequent maintenance and reporting-domain exceptions.",
@@ -25,7 +25,8 @@
     "foodex2_docs/Reportable Scallops list of FoodEx2 codes - MTX.xlsx": "Source scallop lookup; not independently audited here.",
     "foodex2_docs/business_rules.md": "Validator rule reference; version-specific; not independently audited here.",
     "foodex2_docs/domoic_acid_scallops_mtx.csv": "Derived scallop lookup; no obligation to create multiple wiki pages; not independently audited here.",
-    "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf": "Formal release-specific catalogue change record for MTX 16.1-17.0; interpret current coding with current catalogue and validator evidence."
+    "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf": "Formal release-specific catalogue change record for MTX 16.1-17.0; interpret current coding with current catalogue and validator evidence.",
+    "foodex2_docs/EFSA IDATA reply - turmeric powder.txt": "User-supplied EFSA IDATA helpdesk reply (2026-08-01) on one case; context for the ground-turmeric review, not cited as authority. The repaired rules rest on revision 2 p43-44."
   },
   "source_snapshot": {
     "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf": "26fb6badf3855c8fa885b527b896250a86d7c305ad782adedd446a7af1ce49d5",
@@ -41,7 +42,7 @@
     "RUNTIME_RULES.md": "c580f166f1df4ea2f0fb41692dfc3edee832a664792144e7e7b6023052a143b4",
     "additives-flavourings-foodex2.md": "afc66659a0e3f9c60e1d4d83fea7f71c6c0da0ac37f35f090d24bfcd0b0f97d3",
     "anses-codification-guidance.md": "3c9a89627be36af795edbaf386eb144f58cfc198ab163debecf8fefd04305b6e",
-    "base-term-selection.md": "314306649b5cd7c7da5d9e031a13d9961edd4a764afd7608a2490640f053f396",
+    "base-term-selection.md": "2169e105a29546ad98b0f1e62e38c3a2c7ca0d144ff4ef9b29822d12c00ac663",
     "business-rules.md": "c3514b390e9bb411a8bc5a2c1cc163df8a5a63654ea1cdf6014b393ee292d20d",
     "chemical-monitoring-foodex2.md": "fdde5a1691e4217e9808dbd3deb70e544609beb3791ca01fda9d91bd79063157",
     "code-string-format.md": "1d1539777aaf3680dbba4fdcc14361a247ddd6518f7a656d66df9120aa95d6e4",
@@ -65,7 +66,7 @@
     "packaging-facets.md": "2cfd5490fb1bedfc64cdb12be2063e92e4ffc7cb6d0401a6b58ad7f5cf3111ae",
     "pesticides-foodex2.md": "ac0eb4ce9651ed88bc8f65b06fb181db04ecee0fb5dd30031eb2b056ce988045",
     "policy-contract.md": "10ff555bff7f8af2ab291ca3dbf5dddc42e7ed8a7a308e7e9b5b33468b30cc5a",
-    "process-facets.md": "5efb8a3010894f5d40456d748591baf5d265d6dac18f37016728f7df6a8aa388",
+    "process-facets.md": "1b58269fd81a1a6eef7a42907423280301dda1311801a3078f7d70f2c63fbaaa",
     "process-validation-rules.md": "e80e55cbe3faab8e1941b9152c6d224c7a50c37ad40d4a455cd61f39aa515894",
     "structural-validation.md": "2c344a23d25a9c6dda20cf36098713a909a52dc21e62907e03ed4a8ab0332e77",
     "term-type-facet-constraints.md": "f23ec4f19216e8777f368c5c5febe5e402421eb783c3d2a342d804000777a8b8",
@@ -670,6 +671,17 @@
       ],
       "source_files_unchanged": true,
       "summary": "Scoped the Exposure rule: consumption data use Exposure (revision 2 p29); monitoring submissions are coded from their domain reporting hierarchy (ChemMon 2025 p33), and the p9 statement that intake-assessment occurrence data use terms present in Exposure, written when Reporting and Exposure shared reportable terms (p29), is not on its own a reason to replace a valid monitoring term. Kept the source's 'present in' wording. Aligned the foodex2-overview quinoa flour example to A04KS#F26.A07XE$F27.A000R (revision 2 p40 increasing order, p48). Updated select_when and index lines for the target-hierarchy and Table 22 rules. Checked against the source PDFs."
+    },
+    {
+      "reviewed_at": "2026-12-01",
+      "report": "log.md",
+      "review_comment": "https://github.com/Chili36/Foodex2_Wiki/issues/80",
+      "changed_pages_reviewed": [
+        "base-term-selection.md",
+        "process-facets.md"
+      ],
+      "source_files_unchanged": true,
+      "summary": "Lint P3 cleanups: 2020 Reporting/Exposure divergence cited to p13 (74/6 split and A01QD, checked); Corex detail-level preference also cited to revision 2 p24-25 Table 12; fresh-sage example scoped to spices and herbal infusions per p42-43; dropped prompt-visible LanguaL attribute trivia. Classified the turmeric IDATA reply as non-authoritative context."
     }
   ]
 }
