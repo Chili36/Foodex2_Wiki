@@ -1,12 +1,14 @@
 ---
 title: "Base Term Selection Rules"
 select_when: >-
-  The case turns on picking the anchoring base term: deciding raw versus
-  derivative versus composite, ranking reportable candidates within that
-  type and hierarchy, resolving preservation or dominant-ingredient precedence, and choosing
-  a generic fallback plus origin facet when the exact term is missing.
+  The case turns on picking the anchoring base term: raw versus derivative
+  versus composite, the target hierarchy (Exposure for consumption, the domain
+  hierarchy for monitoring), ranking reportable candidates, preservation or
+  dominant-ingredient precedence, and a generic fallback plus origin facet when
+  the exact term is missing.
 sources:
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
+  - "EFSA Supporting Publications - 2025 -  - Chemical monitoring reporting guidance  2025 data collection.pdf"
   - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
   - "EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf"
@@ -18,19 +20,20 @@ related:
   - "[[ingredient-facets]]"
   - "[[process-facets]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-11-23"
+last_updated: "2026-12-01"
 ---
 
 # Base Term Selection
 
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p9, p29, p41-46; EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf p5-6 -->
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p9, p29, p41-46; EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf p5-6; EFSA Supporting Publications - 2025 -  - Chemical monitoring reporting guidance  2025 data collection.pdf p33 -->
 ## Start With Food Type
 
 - First ask: `What type of food is this?` Choose among raw commodity, derivative, or composite. The base-term decision is the main coding decision; often the base term alone is enough. For the top-down mental model behind this step, start with [[foodex2-overview]]. (EFSA guidance p42; Training p5)
 - Do not confuse food type with origin. `What type of food is this?` is a different question from `what is it made from?`; answer the type question before choosing `F01`, `F27`, or `F04`. (ANSES guidance p25)
 - Never start from a hierarchy term if a reportable non-hierarchy term exists. If poor source data makes that unavoidable, prefer an exposure-hierarchy term. (EFSA guidance p41, p47)
 - Know the target hierarchy before coding, and search within it. Stopping at the first search hit can lead to the wrong branch. (EFSA guidance p42)
-- For food-consumption data and dietary-intake assessment, the target is the Exposure hierarchy, not "Reporting or Exposure": it is the preferred hierarchy for reporting consumption data, and occurrence data used for intake assessment must be coded with terms present in it. A term reportable in Reporting or a monitoring hierarchy is not valid for consumption data unless it is also present in Exposure; choose the Exposure term instead. Monitoring domains use their own reporting hierarchy. (EFSA guidance p9, p29)
+- For food-consumption data, the target is the Exposure hierarchy, not "Reporting or Exposure": it is the preferred hierarchy for reporting consumption data. A term reportable in Reporting or a monitoring hierarchy is not valid for consumption data unless it is also present in Exposure; choose the Exposure term instead. (EFSA guidance p29)
+- Monitoring submissions are coded from their domain's reporting hierarchy, for example MTX Reporting for chemical monitoring; see [[chemical-monitoring-foodex2]]. Revision 2 also says occurrence data for intake assessments must be coded with terms recognised (present) in Exposure (p9), written when Reporting and Exposure shared the same reportable terms (p29). That statement alone is not a reason to replace a term valid in the monitoring hierarchy with an Exposure term: follow the domain's reporting guidance, and where a submission is explicitly for intake assessment, check that the term is present in Exposure. (EFSA guidance p9, p29; ChemMon 2025 p33)
 
 <!-- Source: EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p10-13; EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf p17, Table 6 -->
 - Do not rely on revision 2's statement that Reporting and Exposure share the same reportable terms (EFSA guidance p29): it described the 2015 catalogue. Later maintenance dismissed terms from one hierarchy but not the other. In 2020, 74 terms were dismissed from Exposure and 6 from Reporting, and `A01QD` was made non-reportable in Exposure only; in 2025, `A03PX` was dismissed from Reporting only. Check reportability in the target hierarchy itself. (2020 maintenance p10-13; 2025 maintenance p17)

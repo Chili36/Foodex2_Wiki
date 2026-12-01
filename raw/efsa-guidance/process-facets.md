@@ -1,11 +1,11 @@
 ---
 title: "Process Facets"
 select_when: >-
-  The case involves a treatment or processing step and must decide whether it
-  belongs in the base-term choice or as an explicit process facet, and which
-  specific process descriptor applies — heating, preservation, drying,
-  fermentation, coating, grinding or milling, powder described by a process
-  rather than F03, draining after boiling, popping, or similar transformations.
+  The case involves a treatment or process: whether it belongs in the base term
+  or an explicit F28 facet, whether a cooked or treated raw commodity keeps its
+  raw base or an existing processed group covers it, and which descriptor
+  applies (heating, preservation, drying, fermentation, coating, grinding or
+  milling, powder by process rather than F03, draining, popping).
 sources:
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"

@@ -1,6 +1,6 @@
 ---
 title: "Wiki Index"
-last_updated: "2026-10-09"
+last_updated: "2026-12-01"
 ---
 
 # Index
@@ -32,11 +32,11 @@ This is the content-oriented catalog for the FoodEx2 markdown wiki layer.
 ## FoodEx2 Guidance
 
 - [foodex2-overview.md](raw/efsa-guidance/foodex2-overview.md): FoodEx2 purpose, hierarchy model, Corex H/C/E/M/P roles, and coding philosophy.
-- [base-term-selection.md](raw/efsa-guidance/base-term-selection.md): Base-term choice, raw plus permitted processing versus applicable derivatives, missing-term scope, tie-breaks and hierarchy-specific reportability, including the generic infant-food restriction.
-- [facet-coding-rules.md](raw/efsa-guidance/facet-coding-rules.md): Facet-family choice, implicit-detail boundaries, vegan/vegetarian diets, animal sampling and the F21-to-F29 pig farm-type change.
+- [base-term-selection.md](raw/efsa-guidance/base-term-selection.md): Base-term choice, raw plus permitted processing versus applicable derivatives, missing-term scope, tie-breaks, the target hierarchy (Exposure for consumption data, the domain hierarchy for monitoring) and hierarchy-specific reportability, including the generic infant-food restriction.
+- [facet-coding-rules.md](raw/efsa-guidance/facet-coding-rules.md): Facet-family choice, implicit-detail boundaries, F24 intended-use and F25 risky-ingredient applicability, vegan/vegetarian diets, animal sampling and the F21-to-F29 pig farm-type change.
 - [implicit-vs-explicit-facets.md](raw/efsa-guidance/implicit-vs-explicit-facets.md): Distinguishes inherited facet information from coder-supplied facet detail.
 - [code-string-format.md](raw/efsa-guidance/code-string-format.md): Exact FoodEx2 code syntax, separators, and ordering conventions.
-- [process-facets.md](raw/efsa-guidance/process-facets.md): Physical division and grinding on raw commodities versus grain-derivative production, F28 versus F03 powder, boiling/draining and popping, revised scalding/pressure cooking, and the historical Appendix A2 reference.
+- [process-facets.md](raw/efsa-guidance/process-facets.md): Table 22 processes (cooking included) applied directly to raw commodities unless an existing group covers the product, physical division and grinding on raw commodities versus grain-derivative production, F28 versus F03 powder, boiling/draining and popping, revised scalding/pressure cooking, and the historical Appendix A2 reference.
 - [ingredient-facets.md](raw/efsa-guidance/ingredient-facets.md): Rules for characterising ingredients, mixed foods, composite coding, and minor flavouring/added-ingredient use on derivatives.
 - [packaging-facets.md](raw/efsa-guidance/packaging-facets.md): When to use `F18` packaging-format and `F19` packaging-material, and how they differ from `F28` process.
 - [anses-codification-guidance.md](raw/efsa-guidance/anses-codification-guidance.md): Extracted `expert_guidance` from the ANSES FoodEx2 codification guidance v3, covering workflow, missing-term conventions, mixed-product handling, range values, and dataset QC checks without overriding authoritative EFSA or validator sources.
