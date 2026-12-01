@@ -179,3 +179,28 @@ establish answer-quality improvement. Hosted multi-user access and authenticatio
 are outside the local pilot.
 
 SDK reference: [official MCP Python SDK](https://py.sdk.modelcontextprotocol.io/).
+
+## HTTP mode for claude.ai connectors (tunnel pilot)
+
+claude.ai surfaces such as Claude in Excel only reach connectors saved on the
+claude.ai account at a public HTTPS address; they cannot start the stdio server.
+HTTP mode serves **only the no-cost tools** (`search_guidance`,
+`get_guidance_page`). The model-backed tools stay stdio-only because HTTP mode has
+no authentication yet, and an open URL must not spend provider credits (#71).
+
+```bash
+# 1. Start a Cloudflare quick tunnel; note the printed *.trycloudflare.com name.
+cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8020
+
+# 2. Serve MCP on loopback, allowing only that hostname.
+.venv/bin/python scripts/run_wiki_mcp.py --transport http --port 8020 \
+  --allowed-host <name>.trycloudflare.com
+```
+
+Then add `https://<name>.trycloudflare.com/mcp` at claude.ai → Settings →
+Connectors → Add custom connector. The server binds to 127.0.0.1 only and rejects
+any other `Host` header (HTTP 421). A quick-tunnel name changes on every restart,
+so the connector URL must be updated each time; a named tunnel avoids that. The
+connector works only while the Mac, the API on :8010, the server and the tunnel
+are running. Anyone with the URL can search and read wiki pages, the same content
+as the public repository, at no model cost.

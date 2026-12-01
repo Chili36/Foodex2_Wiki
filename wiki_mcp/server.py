@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import re
 import os
 from typing import Annotated, Any
 from urllib.parse import urlsplit
@@ -9,12 +10,34 @@ from urllib.parse import urlsplit
 import httpx
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
 DEFAULT_API_URL = "http://127.0.0.1:8010"
 DEFAULT_TIMEOUT = 120.0
+DEFAULT_HTTP_PORT = 8020
+# Tools that make no model calls. Only these are served over HTTP: the HTTP mode has no
+# authentication yet, so anything that spends provider credits stays stdio-only (#71).
+FREE_TOOLS = ("search_guidance", "get_guidance_page")
+_HOSTNAME = re.compile(r"^(?=.{1,253}$)([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$")
+
+BASE_INSTRUCTIONS = (
+    "FoodEx2 coding guidance and evidence, not authoritative catalogue lookup or final validation. "
+    "Use search_guidance for words, phrases and rule IDs, then get_guidance_page for full evidence. "
+)
+MODEL_TOOL_INSTRUCTIONS = (
+    "Use get_coding_context when you will reason about a coding case yourself; it includes mandatory "
+    "runtime rules and selected pages. Use ask_guidance for a prepared cited brief. "
+)
+CLOSING_INSTRUCTIONS = (
+    "Cite returned page names and sources, preserve distinctions between source authority levels, "
+    "and do not invent codes. A missing search hit is not proof that no rule exists."
+)
+MODEL_COST_NOTE = (
+    " Context selection and guidance answers use the API's configured model providers and can incur cost."
+)
 QueryText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
 PageName = Annotated[
     str,
@@ -52,13 +75,25 @@ def validate_api_url(value: str) -> str:
     return value.rstrip("/")
 
 
+def validate_public_host(value: str) -> str:
+    """A bare DNS hostname for the Host allowlist, e.g. the tunnel's trycloudflare.com name."""
+    value = value.strip().lower()
+    if not _HOSTNAME.match(value):
+        raise ValueError(f"Allowed host must be a bare hostname such as mcp.example.com, got {value!r}.")
+    return value
+
+
 def create_server(
     *,
     api_url: str = DEFAULT_API_URL,
     timeout_seconds: float = DEFAULT_TIMEOUT,
     transport: httpx.AsyncBaseTransport | None = None,
+    model_tools: bool = True,
 ) -> MCPServer:
-    """Create an adapter; injectable HTTP transport supports offline contract tests."""
+    """Create an adapter; injectable HTTP transport supports offline contract tests.
+
+    With model_tools=False only FREE_TOOLS are registered, and the instructions describe only them.
+    """
     api_url = validate_api_url(api_url)
     if not math.isfinite(timeout_seconds) or not 1 <= timeout_seconds <= 600:
         raise ValueError("MCP timeout must be between 1 and 600 seconds.")
@@ -67,13 +102,9 @@ def create_server(
         "foodex2-knowledge",
         version="0.1.0",
         instructions=(
-            "FoodEx2 coding guidance and evidence, not authoritative catalogue lookup or final validation. "
-            "Use search_guidance for words, phrases and rule IDs, then get_guidance_page for full evidence. "
-            "Use get_coding_context when you will reason about a coding case yourself; it includes mandatory "
-            "runtime rules and selected pages. Use ask_guidance for a prepared cited brief. "
-            "Cite returned page names and sources, preserve distinctions between source authority levels, "
-            "and do not invent codes. A missing search hit is not proof that no rule exists. "
-            "Context selection and guidance answers use the API's configured model providers and can incur cost."
+            BASE_INSTRUCTIONS + MODEL_TOOL_INSTRUCTIONS + CLOSING_INSTRUCTIONS + MODEL_COST_NOTE
+            if model_tools
+            else BASE_INSTRUCTIONS + CLOSING_INSTRUCTIONS
         ),
         log_level="WARNING",
     )
@@ -119,26 +150,44 @@ def create_server(
             raise ToolError("The Wiki API returned an unexpected response; expected a JSON object.")
         return payload
 
-    @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+    search_description = (
+        "Find literal words, quoted phrases or BR rule IDs in the wiki. No model calls.\n\n"
+        "Returns ranked snippets, exact page_name values and source authority levels.\n"
+        + (
+            "This is text search, not semantic retrieval; use get_coding_context for a coding case."
+            if model_tools
+            else "This is text search, not semantic retrieval: try synonyms, rule IDs and facet codes."
+        )
+    )
+    page_description = (
+        "Read a complete wiki page, including source references and related pages. No model calls.\n\n"
+        "Use the exact .md filename from search or citations, for example business-rules.md.\n"
+        + (
+            "Content is the maintained source page; get_coding_context returns its prompt projection."
+            if model_tools
+            else "Content is the maintained source page."
+        )
+    )
+
+    @server.tool(
+        description=search_description,
+        annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False),
+    )
     async def search_guidance(
         query: QueryText,
         limit: Annotated[int, Field(ge=1, le=20)] = 10,
     ) -> dict[str, Any]:
-        """Find literal words, quoted phrases or BR rule IDs in the wiki. No model calls.
-
-        Returns ranked snippets, exact page_name values and source authority levels.
-        This is text search, not semantic retrieval; use get_coding_context for a coding case.
-        """
         return await request("GET", "/wiki/search", params={"q": query, "limit": limit})
 
-    @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+    @server.tool(
+        description=page_description,
+        annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False),
+    )
     async def get_guidance_page(page_name: PageName) -> dict[str, Any]:
-        """Read a complete wiki page, including source references and related pages. No model calls.
-
-        Use the exact .md filename from search or citations, for example business-rules.md.
-        Content is the maintained source page; get_coding_context returns its prompt projection.
-        """
         return await request("GET", f"/wiki/pages/{page_name}", params={"include_content": True})
+
+    if not model_tools:
+        return server
 
     @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=True))
     async def get_coding_context(
@@ -193,16 +242,70 @@ def create_server(
     return server
 
 
+def _http_security(allowed_hosts: list[str], port: int) -> TransportSecuritySettings:
+    hosts = [validate_public_host(host) for host in allowed_hosts]
+    local = [f"127.0.0.1:{port}", f"localhost:{port}"]
+    return TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[*local, *hosts, *(f"{host}:*" for host in hosts)],
+        allowed_origins=[f"https://{host}" for host in hosts],
+    )
+
+
+def build_http_app(
+    *,
+    allowed_hosts: list[str],
+    api_url: str = DEFAULT_API_URL,
+    timeout_seconds: float = DEFAULT_TIMEOUT,
+    port: int = DEFAULT_HTTP_PORT,
+):
+    """Streamable HTTP app for claude.ai connectors: free tools only, explicit Host allowlist."""
+    server = create_server(api_url=api_url, timeout_seconds=timeout_seconds, model_tools=False)
+    return server.streamable_http_app(
+        stateless_http=True,
+        json_response=True,
+        transport_security=_http_security(allowed_hosts, port),
+    )
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Local read-only FoodEx2 MCP server (stdio).")
+    parser = argparse.ArgumentParser(
+        description="Read-only FoodEx2 MCP server. stdio: all tools. http: no-cost tools only, for a tunnel."
+    )
     parser.add_argument("--api-url", default=os.environ.get("WIKI_MCP_API_URL", DEFAULT_API_URL))
     parser.add_argument("--timeout", type=float, default=os.environ.get("WIKI_MCP_TIMEOUT_SECONDS", "120"))
+    parser.add_argument("--transport", choices=["stdio", "http"], default="stdio")
+    parser.add_argument("--port", type=int, default=int(os.environ.get("WIKI_MCP_HTTP_PORT", DEFAULT_HTTP_PORT)))
+    parser.add_argument(
+        "--allowed-host",
+        action="append",
+        default=[h for h in os.environ.get("WIKI_MCP_ALLOWED_HOSTS", "").split(",") if h.strip()],
+        help="Public hostname the tunnel serves, e.g. name.trycloudflare.com. Repeatable. Required for http.",
+    )
     args = parser.parse_args()
+    if args.transport == "stdio":
+        try:
+            server = create_server(api_url=args.api_url, timeout_seconds=args.timeout)
+        except ValueError as exc:
+            parser.error(str(exc))
+        server.run(transport="stdio")
+        return
+
+    if not args.allowed_host:
+        parser.error("--transport http needs --allowed-host (the tunnel's public hostname).")
     try:
-        server = create_server(api_url=args.api_url, timeout_seconds=args.timeout)
+        app = build_http_app(
+            allowed_hosts=args.allowed_host,
+            api_url=args.api_url,
+            timeout_seconds=args.timeout,
+            port=args.port,
+        )
     except ValueError as exc:
         parser.error(str(exc))
-    server.run(transport="stdio")
+    import uvicorn
+
+    # Loopback only: the tunnel is the sole way in from outside.
+    uvicorn.run(app, host="127.0.0.1", port=args.port, log_level="warning")
 
 
 if __name__ == "__main__":
