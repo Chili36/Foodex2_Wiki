@@ -62,12 +62,37 @@ ADMINISTRATIVE_CLAIM_PATTERN = re.compile(
 )
 
 
+RULE_CUE_PATTERN = re.compile(
+    r"\b(?:must|should|shall|required|not allowed|cannot|discouraged|preferred|"
+    r"decided|still valid|raw primary commodit(?:y|ies)|derivative|implicit facet|"
+    r"applicability|dismissed|optional|base term|facet descriptor|does not create|"
+    r"changing the nature)\b",
+    re.I,
+)
+
+
+# Coding-rule cues strong enough to keep a claim whose text or evidence also
+# reports a term count. "dismissed"/"optional" are excluded: they occur in plain
+# maintenance statistics ("38 terms were dismissed").
+CODING_RULE_CUE_PATTERN = re.compile(
+    r"\b(?:must|should|shall|required|not allowed|cannot|discouraged|preferred|"
+    r"raw primary commodit(?:y|ies)|derivatives?|implicit facets?|base terms?|"
+    r"facet descriptors?|does not create|changing the nature|belongs? to|instead of)\b",
+    re.I,
+)
+
+
 def _non_operational_source_reason(claim: str, evidence: str) -> str | None:
-    """Return a deterministic reason for source text that cannot test wiki decisions."""
-    combined = f"{claim}\n{evidence}".strip()
+    """Return a deterministic reason for source text that cannot test wiki decisions.
+
+    Administrative text and catalogue statistics are rejected, except that a
+    claim stating a concrete coding rule stays testable when it or its evidence
+    also says how many terms were affected (#66).
+    """
     if TOC_OR_HEADING_PATTERN.search(evidence.strip()):
         return "table_of_contents_or_heading"
-    if ADMINISTRATIVE_CLAIM_PATTERN.search(combined):
+    combined = f"{claim}\n{evidence}".strip()
+    if ADMINISTRATIVE_CLAIM_PATTERN.search(combined) and not CODING_RULE_CUE_PATTERN.search(claim):
         return "administrative_or_catalogue_statistic"
     return None
 
@@ -83,14 +108,7 @@ def _source_sentences(text: str) -> list[str]:
 
 def _priority_rule_candidates(text: str, *, limit: int = 12) -> list[str]:
     sentences = _source_sentences(text)
-    cue = re.compile(
-        r"\b(?:must|should|shall|required|not allowed|cannot|discouraged|preferred|"
-        r"decided|still valid|raw primary commodit(?:y|ies)|derivative|implicit facet|"
-        r"applicability|dismissed|optional|base term|facet descriptor|does not create|"
-        r"changing the nature)\b",
-        re.I,
-    )
-    return [sentence for sentence in sentences if cue.search(sentence)][:limit]
+    return [sentence for sentence in sentences if RULE_CUE_PATTERN.search(sentence)][:limit]
 
 
 def _complete_truncated_evidence(evidence: str, source_text: str) -> str:
