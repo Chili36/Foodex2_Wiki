@@ -354,3 +354,29 @@ def test_noskeleton_variant_posts_to_ask_rag_with_skeleton_disabled() -> None:
     assert payload["apply_selection_skeleton"] is False
     assert payload["retrieval_strategy"] == "legacy_topk"
     assert module.endpoint_path("ask-rag-noskeleton") == "ask-rag"
+
+
+def test_domain_variants_differ_only_in_overlay_hydration() -> None:
+    from scripts import wiki_ragas_eval as module
+
+    def payload(endpoint: str, domain: str) -> dict:
+        return module.build_endpoint_payload(
+            endpoint=endpoint,
+            case={"id": "X", "question": "Q?", "domain": domain},
+            answerer_model="m",
+            selector_model="s",
+            max_pages=7,
+            rag_limit=7,
+            rag_strategy="legacy_topk",
+            use_graph_expansion=False,
+        )
+
+    domain, overlay = payload("ask-rag-domain", "additives"), payload("ask-rag-overlay", "additives")
+    assert domain["reporting_domain"] == overlay["reporting_domain"] == "additives"
+    assert overlay.pop("hydrate_domain_overlay") is True
+    assert domain.pop("hydrate_domain_overlay") is False
+    assert domain == overlay
+    assert not any(key.startswith("_") for key in domain)
+    # Cases labelled "none" name no reporting domain.
+    assert "reporting_domain" not in payload("ask-rag-overlay", "none")
+    assert module.endpoint_path("ask-rag-overlay") == "ask-rag"
