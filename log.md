@@ -5,6 +5,12 @@ last_updated: "2026-12-01"
 
 # Log
 
+## [2026-12-01] correction | Scope the Exposure rule, align the quinoa example, refresh routing text (#75)
+
+- The Exposure-hierarchy rule (#45) could be read as requiring Exposure terms for monitoring occurrence data. `base-term-selection.md` now keeps Exposure for consumption data (revision 2 p29) and says monitoring submissions are coded from their domain reporting hierarchy (ChemMon 2025 p33). Revision 2 p9's statement that intake-assessment occurrence data use terms present in Exposure was written when Reporting and Exposure shared reportable terms (p29), so on its own it is not a reason to replace a valid monitoring term. The source's "present in" wording is kept. `foodex2-overview.md` points to the same scope.
+- `foodex2-overview.md` now writes quinoa flour as `A04KS#F26.A07XE$F27.A000R`, matching `base-term-selection.md` and the increasing facet order recommended on revision 2 p40 (p48 example); the Training slide's `F27`-first order is also valid grammar.
+- `select_when` for `base-term-selection.md` and `process-facets.md`, and the `index.md` lines for those pages and `facet-coding-rules.md`, now name the target-hierarchy rule, the Table 22 rule and F24/F25 applicability.
+
 ## [2026-12-01] correction | Table 22 exceptions are examples, not a closed list (#73)
 
 - An Opus 5.5 lint pass found that `process-facets.md` told models to use a derivative group "only for Table 22's listed exceptions", and that a cooked raw commodity "keeps its raw base" with `F28`. Revision 2 does not support a closed list: Table 22 gives examples for which groups have "generally" not been created, its cooking row reads "with some exceptions", and p43 names legacy boiled and baked potato groups. The wording also conflicted with RUNTIME_RULES rule 3, `C03`/`R-DERIV-001` and BR19. Introduced by the #46 edit.
