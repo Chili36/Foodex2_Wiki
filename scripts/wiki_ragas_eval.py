@@ -28,6 +28,16 @@ DEFAULT_ENDPOINTS = ("ask", "ask-rag")
 # Variants map to a real endpoint path plus payload overrides.
 ENDPOINT_VARIANTS = {
     "ask-rag-noskeleton": ("ask-rag", {"apply_selection_skeleton": False}),
+    # Both pass the case's `domain` as reporting_domain, so they differ only in
+    # whether the named domain's own overlay is sent in full (#68).
+    "ask-rag-domain": (
+        "ask-rag",
+        {"_reporting_domain_from_case": True, "hydrate_domain_overlay": False},
+    ),
+    "ask-rag-overlay": (
+        "ask-rag",
+        {"_reporting_domain_from_case": True, "hydrate_domain_overlay": True},
+    ),
 }
 SUPPORTED_ENDPOINTS = (*DEFAULT_ENDPOINTS, *ENDPOINT_VARIANTS)
 
@@ -153,7 +163,14 @@ def build_endpoint_payload(
                 rag_strategy=rag_strategy,
                 use_graph_expansion=use_graph_expansion,
             ),
-            **overrides,
+            **{key: value for key, value in overrides.items() if not key.startswith("_")},
+            **(
+                {"reporting_domain": case["domain"]}
+                if overrides.get("_reporting_domain_from_case")
+                and case.get("domain")
+                and case["domain"] != "none"
+                else {}
+            ),
         }
     if endpoint == "ask-rag":
         return {
@@ -515,7 +532,7 @@ def main() -> int:
     parser.add_argument(
         "--endpoints",
         default=",".join(DEFAULT_ENDPOINTS),
-        help="Comma-separated endpoint names: ask,ask-rag,ask-rag-noskeleton.",
+        help="Comma-separated endpoint names: ask,ask-rag,ask-rag-noskeleton,ask-rag-domain,ask-rag-overlay.",
     )
     parser.add_argument(
         "--answerer-models",

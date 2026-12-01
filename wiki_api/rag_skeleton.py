@@ -11,7 +11,10 @@ domain-overlay rule. This module applies the invariants that
   not evidence that facet guidance is covered;
 - `RUNTIME_RULES.md` is always in front, as in `/wiki/context-pack`;
 - when the question names its reporting domain, overlays owned by other
-  domains are dropped (`domain_overlays`).
+  domains are dropped (`domain_overlays`);
+- unless disabled (`hydrate_domain_overlay`), the named domain's primary overlay
+  (the first page listed for it) is sent in full rather than as its retrieved
+  chunks, when retrieval found it (#68).
 
 `drop_pages` is deliberately not applied here: maintenance pages are
 legitimate ask-rag evidence for ontology-change questions.
@@ -83,6 +86,7 @@ def apply_rag_skeleton(
     store: WikiStore,
     policy: SelectionPolicy,
     reporting_domain: str | None = None,
+    hydrate_domain_overlay: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Return the context with the skeleton applied, plus a trace block.
 
@@ -138,11 +142,23 @@ def apply_rag_skeleton(
     # Pinned pages are always hydrated from the store: a retrieved chunk of a
     # required page is one section, not coverage of the page.
     pinned = {RUNTIME_RULES_PAGE_NAME, *(role.default for role in policy.required_roles)}
+    # The named domain's primary overlay is the most relevant page for the
+    # question, and one chunk of it can omit the deciding rule (#68). Secondary
+    # overlays (e.g. a single-topic page) stay as chunks. Only a retrieved page
+    # is hydrated; nothing is added when retrieval did not find it.
+    domain_pinned = (
+        {own_overlays[0]} - pinned if hydrate_domain_overlay and own_overlays else set()
+    )
     hydrated_retrieved: list[str] = []
+    hydrated_overlays: list[str] = []
     rebuilt: list[dict[str, Any]] = []
     for item in items:
         page_name = item["answerer_page"]["page_name"]
-        if page_name not in pinned:
+        if page_name in domain_pinned:
+            if page_name not in hydrated_overlays:
+                hydrated_overlays.append(page_name)
+                rebuilt.append(_backfill_item(store, page_name))
+        elif page_name not in pinned:
             rebuilt.append(item)
         elif page_name not in hydrated_retrieved:
             hydrated_retrieved.append(page_name)
@@ -161,11 +177,12 @@ def apply_rag_skeleton(
     added_pages = [entry["page"] for entry in skeleton.backfilled]
     if runtime_added:
         added_pages.insert(0, RUNTIME_RULES_PAGE_NAME)
-    # Characters of store-hydrated pinned pages sent to the answerer.
+    # Characters of store-hydrated pages (pinned and domain overlays) sent to the answerer.
+    hydrated_pages = pinned | set(hydrated_overlays)
     added_chars = sum(
         len(item["answerer_page"]["content"])
         for item in items
-        if item["answerer_page"]["page_name"] in pinned
+        if item["answerer_page"]["page_name"] in hydrated_pages
     )
     updated = {
         **context,
@@ -186,6 +203,7 @@ def apply_rag_skeleton(
         "runtime_rules_added": runtime_added,
         "added_pages": added_pages,
         "hydrated_retrieved_pages": hydrated_retrieved,
+        "hydrated_domain_overlays": hydrated_overlays,
         "added_chars": added_chars,
         "retrieval_covered_roles": skeleton.selector_covered_roles,
     }

@@ -921,6 +921,97 @@ def test_ask_rag_sweetened_tea_gets_core_pages_and_only_its_domain_overlay(monke
     assert "F08" in facet_page["content"]
 
 
+def _ask_rag_additives_red_wine(monkeypatch, **extra: object) -> dict:
+    """#68: the retrieved additives chunks leave out the F03 category list."""
+    retrieved = _fake_wiki_context(
+        [
+            ("additives-flavourings-foodex2.md", "Wine samples in additives reporting."),
+            ("maintenance-2015.md", "Wine terms were restructured."),
+            ("additives-flavourings-foodex2.md", "Collection year matters."),
+        ]
+    )
+    monkeypatch.setattr(app_module, "retrieve_qdrant_ask_context", lambda **_: retrieved)
+    response = request(
+        "POST",
+        "/wiki/ask-rag",
+        json={
+            "question": "Reporting domain: additives. Must red wine A03MX carry an explicit F03 in 2026?",
+            "limit": 7,
+            **extra,
+        },
+    )
+    assert response.status_code == 200
+    return response.json()
+
+
+def _additives_pages_sent(payload: dict) -> list[dict]:
+    return [
+        page
+        for page in app_module.answerer_runner.calls[-1]["pages"]
+        if page["page_name"] == "additives-flavourings-foodex2.md"
+    ]
+
+
+def test_ask_rag_keeps_domain_overlay_chunks_when_disabled(monkeypatch) -> None:
+    payload = _ask_rag_additives_red_wine(monkeypatch, hydrate_domain_overlay=False)
+    sent = _additives_pages_sent(payload)
+    assert [page["content"] for page in sent] == [
+        "Wine samples in additives reporting.",
+        "Collection year matters.",
+    ]
+    assert payload["trace"]["selection_skeleton"]["hydrated_domain_overlays"] == []
+
+
+def test_ask_rag_hydrates_the_named_domain_overlay_in_full_by_default(monkeypatch) -> None:
+    payload = _ask_rag_additives_red_wine(monkeypatch)
+    sent = _additives_pages_sent(payload)
+    # One full-page entry replaces the retrieved chunks, so the decisive F03 list is present.
+    assert len(sent) == 1
+    assert "legislative categories" in sent[0]["content"]
+    skeleton = payload["trace"]["selection_skeleton"]
+    assert skeleton["hydrated_domain_overlays"] == ["additives-flavourings-foodex2.md"]
+    assert skeleton["added_chars"] >= len(sent[0]["content"])
+    assert payload["pages_used"].count("additives-flavourings-foodex2.md") == 1
+
+
+def test_ask_rag_does_not_hydrate_overlays_without_a_named_domain(monkeypatch) -> None:
+    retrieved = _fake_wiki_context([("additives-flavourings-foodex2.md", "Wine samples.")])
+    monkeypatch.setattr(app_module, "retrieve_qdrant_ask_context", lambda **_: retrieved)
+    response = request(
+        "POST",
+        "/wiki/ask-rag",
+        json={"question": "Must red wine carry F03?", "hydrate_domain_overlay": True},
+    )
+    assert response.status_code == 200
+    sent = _additives_pages_sent(response.json())
+    assert [page["content"] for page in sent] == ["Wine samples."]
+    assert response.json()["trace"]["selection_skeleton"]["hydrated_domain_overlays"] == []
+
+
+def test_ask_rag_hydrates_only_the_primary_overlay_of_the_named_domain(monkeypatch) -> None:
+    retrieved = _fake_wiki_context(
+        [
+            ("contaminants-foodex2.md", "Contaminant sample matrices."),
+            ("domoic-acid-scallops.md", "Scallop parts."),
+        ]
+    )
+    monkeypatch.setattr(app_module, "retrieve_qdrant_ask_context", lambda **_: retrieved)
+    response = request(
+        "POST",
+        "/wiki/ask-rag",
+        json={
+            "question": "Reporting domain: contaminants. How do I code canned tuna?",
+            "hydrate_domain_overlay": True,
+        },
+    )
+    assert response.status_code == 200
+    skeleton = response.json()["trace"]["selection_skeleton"]
+    assert skeleton["hydrated_domain_overlays"] == ["contaminants-foodex2.md"]
+    sent = {page["page_name"]: page["content"] for page in app_module.answerer_runner.calls[-1]["pages"]}
+    assert sent["domoic-acid-scallops.md"] == "Scallop parts."
+    assert sent["contaminants-foodex2.md"] != "Contaminant sample matrices."
+
+
 def test_ask_rag_skeleton_keeps_limit_by_trimming_lowest_ranked_optional_pages(monkeypatch) -> None:
     retrieved = _fake_wiki_context(
         [

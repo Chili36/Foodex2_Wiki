@@ -200,3 +200,16 @@ rose from 5.1–6.0k to 11.0–11.1k; see `answer-ab.md` in the same report
 directory. Rerun the A/B with `scripts/wiki_ragas_eval.py --endpoints
 ask-rag,ask-rag-noskeleton`. Overlay leaks on questions that name
 no domain are expected; the skeleton only filters when a domain is named.
+
+## Domain overlay hydration (#68)
+
+`/wiki/ask-rag` sends the named domain's primary overlay in full when retrieval
+returns it. Compare with chunk-only overlays, passing each case's `domain` as
+`reporting_domain` to both arms:
+
+```bash
+.venv/bin/python scripts/wiki_ragas_eval.py \
+  --cases evals/wiki-rag/additives_collection_year_cases.json \
+  --label overlay --answerer-models claude-sonnet-5-5 --only-reviewed \
+  --metrics "" --endpoints ask-rag-domain,ask-rag-overlay --repeats 3
+```
