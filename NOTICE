@@ -1,0 +1,22 @@
+FoodEx2 Wiki
+Copyright (c) 2026 David Foster
+
+This repository is licensed in two parts.
+
+Code: wiki_api/, wiki_mcp/, scripts/, tests/, deploy/, .github/ and other
+  source code, scripts and configuration.
+  European Union Public Licence v. 1.2 (EUPL-1.2); see LICENSE.
+
+Content: the wiki pages and documentation written for this project (Markdown at the
+  top level, foodex2_docs/ and docs/), evals/ and reports/.
+  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0);
+  see LICENSE-CONTENT.
+
+Not covered by either licence:
+- raw/ holds EFSA publications and EFSA replies, (c) European Food Safety
+  Authority. They are reproduced with acknowledgement of the source, as EFSA
+  permits. Passages quoted from them in the wiki pages remain EFSA's.
+
+You must keep this notice and the copyright notices in redistributed copies,
+adaptations and derivative works, and credit the author when reusing content.
+This project is not affiliated with or endorsed by EFSA.

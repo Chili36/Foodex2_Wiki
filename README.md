@@ -291,3 +291,7 @@ The installer prints the reload commands. Service output is written to:
 ## Scope
 
 The beta focuses on FoodEx2 coding guidance and validation logic. It does not cover the full EFSA data-submission workflow, and the discontinued Smart Coding App is intentionally excluded.
+
+## License
+
+Copyright (c) 2026 David Foster. The code is licensed under the [EUPL-1.2](LICENSE) and the wiki content under [CC BY-SA 4.0](LICENSE-CONTENT). EFSA source documents and other third-party material keep their own terms. See [NOTICE](NOTICE) for which files fall under which licence.
