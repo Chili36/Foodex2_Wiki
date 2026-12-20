@@ -284,3 +284,21 @@ def test_http_app_never_lists_model_backed_tools():
 def test_public_host_must_be_a_bare_hostname(value):
     with pytest.raises(ValueError):
         validate_public_host(value)
+
+
+def test_candidate_hint_term_type_is_documented_without_narrowing_accepted_values():
+    def fail(request):
+        pytest.fail("Invalid arguments reached the API")
+
+    async def run():
+        async with Client(create_server(transport=httpx.MockTransport(fail))) as client:
+            tools = {tool.name: tool for tool in (await client.list_tools()).tools}
+            tool = tools["get_coding_context"]
+            term_type = tool.input_schema["$defs"]["CandidateHint"]["properties"]["termType"]
+            # Narrowing to the letters would break callers that work today (#88).
+            assert "enum" not in term_type
+            assert (term_type["minLength"], term_type["maxLength"]) == (1, 20)
+            assert "One-letter" in term_type["description"]
+            assert "one-letter" in tool.description
+
+    asyncio.run(run())
