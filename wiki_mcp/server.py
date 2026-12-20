@@ -4,7 +4,7 @@ import argparse
 import math
 import re
 import os
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from urllib.parse import urlsplit
 
 import httpx
@@ -51,7 +51,16 @@ class CandidateHint(BaseModel):
     model_config = ConfigDict(extra="forbid")
     code: Annotated[str, Field(min_length=1, max_length=80)]
     name: Annotated[str, Field(min_length=1, max_length=500)]
-    termType: Annotated[str, Field(min_length=1, max_length=20)]
+    termType: Annotated[
+        Literal["r", "d", "c", "s", "h", "g", "f", "n"],
+        Field(
+            description=(
+                "One-letter FoodEx2 term type, not the catalogue's type name: "
+                "r raw commodity, d derivative, c composite, s simple composite, "
+                "h hierarchy, g generic or group, f facet descriptor, n non-specific."
+            )
+        ),
+    ]
 
 
 def validate_api_url(value: str) -> str:
@@ -201,8 +210,9 @@ def create_server(
 
         Returns mandatory RUNTIME_RULES.md, selected prompt-ready guidance, policy contract,
         sources and trace. max_pages includes the runtime page and all mandatory backfills.
-        Supply only known candidate codes/names/termTypes. Set context.reporting_domain only
-        when explicitly known. Does not construct or validate a final FoodEx2 code.
+        Supply only known candidate codes/names/termTypes; termType is the one-letter
+        term type (r, d, c, s, h, g, f or n), not its name. Set context.reporting_domain
+        only when explicitly known. Does not construct or validate a final FoodEx2 code.
         """
         return await request(
             "POST",

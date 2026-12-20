@@ -1,9 +1,15 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-01"
+last_updated: "2026-12-20"
 ---
 
 # Log
+
+## [2026-12-20] service | MCP get_coding_context: termType is the one-letter term type (#86)
+
+- `candidate_hints[].termType` in the MCP adapter (`wiki_mcp/server.py`) was an undocumented string of 1 to 20 characters, so a catalogue type name passed for six term types and failed only for "Derivative/ingredient" (21 characters).
+- The field now accepts only `r`, `d`, `c`, `s`, `h`, `g`, `f` or `n` (the set in `selection-policy.md`), and both the schema description and the tool description say it is the one-letter type, not its name. A type name is rejected for every term type with an error that lists the letters.
+- The wiki API (`/wiki/context-pack`) is unchanged.
 
 ## [2026-12-01] decision | Code "powder" as grinding on an identified raw base (#82)
 
