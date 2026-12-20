@@ -143,8 +143,6 @@ def test_model_tools_preserve_api_contract_and_request_budgets(monkeypatch):
     ("search_guidance", {"query": "BR13", "limit": 21}),
     ("get_coding_context", {"search_term": "apple", "max_pages": 3}),
     ("get_coding_context", {"search_term": "apple", "candidate_hints": [{"code": "x", "name": "x", "termType": "r", "extra": True}]}),
-    ("get_coding_context", {"search_term": "apple", "candidate_hints": [{"code": "x", "name": "x", "termType": "Raw commodity"}]}),
-    ("get_coding_context", {"search_term": "apple", "candidate_hints": [{"code": "x", "name": "x", "termType": "Derivative/ingredient"}]}),
     ("ask_guidance", {"question": "apple", "max_pages": 11}),
 ])
 def test_invalid_arguments_never_reach_api(name, arguments):
@@ -288,7 +286,7 @@ def test_public_host_must_be_a_bare_hostname(value):
         validate_public_host(value)
 
 
-def test_candidate_hint_term_type_is_documented_and_names_expected_letters():
+def test_candidate_hint_term_type_is_documented_without_narrowing_accepted_values():
     def fail(request):
         pytest.fail("Invalid arguments reached the API")
 
@@ -297,15 +295,10 @@ def test_candidate_hint_term_type_is_documented_and_names_expected_letters():
             tools = {tool.name: tool for tool in (await client.list_tools()).tools}
             tool = tools["get_coding_context"]
             term_type = tool.input_schema["$defs"]["CandidateHint"]["properties"]["termType"]
-            assert term_type["enum"] == ["r", "d", "c", "s", "h", "g", "f", "n"]
+            # Narrowing to the letters would break callers that work today (#88).
+            assert "enum" not in term_type
+            assert (term_type["minLength"], term_type["maxLength"]) == (1, 20)
             assert "One-letter" in term_type["description"]
             assert "one-letter" in tool.description
-
-            result = await client.call_tool("get_coding_context", {
-                "search_term": "apple",
-                "candidate_hints": [{"code": "x", "name": "x", "termType": "Raw commodity"}],
-            })
-            assert result.is_error
-            assert "'r', 'd', 'c', 's', 'h', 'g', 'f' or 'n'" in result.content[0].text
 
     asyncio.run(run())

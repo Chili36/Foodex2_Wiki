@@ -4,7 +4,7 @@ import argparse
 import math
 import re
 import os
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any
 from urllib.parse import urlsplit
 
 import httpx
@@ -52,8 +52,10 @@ class CandidateHint(BaseModel):
     code: Annotated[str, Field(min_length=1, max_length=80)]
     name: Annotated[str, Field(min_length=1, max_length=500)]
     termType: Annotated[
-        Literal["r", "d", "c", "s", "h", "g", "f", "n"],
+        str,
         Field(
+            min_length=1,
+            max_length=20,
             description=(
                 "One-letter FoodEx2 term type, not the catalogue's type name: "
                 "r raw commodity, d derivative, c composite, s simple composite, "
