@@ -7,7 +7,7 @@ related:
   - "[[maintenance-2019]]"
   - "[[maintenance-2021]]"
   - "[[base-term-selection]]"
-last_updated: "2026-11-23"
+last_updated: "2026-12-24"
 ---
 
 # Maintenance 2020
@@ -29,6 +29,10 @@ The source distinguishes dismissal (non-reportable in one or more hierarchies bu
 - `F20 Part-consumed-analysed` gained scallop descriptors for marine-biotoxin work. (2020 maintenance p3)
 - The Exposure hierarchy was revised for Regulation (EU) 609/2013 alignment. (2020 maintenance p4, p10-11)
 - Reporting and Exposure reportability diverged in this maintenance: 74 terms were dismissed from Exposure and 6 from Reporting (mostly sweetening and fortifying agents, which became facet-only in Exposure), and `A01QD` was set non-reportable in Exposure only. Revision 2's statement that the two hierarchies share the same reportable terms no longer holds; see [[base-term-selection]]. (2020 maintenance p13)
+
+## Coding Rule For Terms That Are Not Listed
+
+- Start from the parent term and describe the food with `F01`, `F27` or `F04`, by term type. `F26.A07XE` (`other`) is added only when these facets cannot specify the food. This condition is not in the 2015 guidance and is the rule to follow; see [[base-term-selection]]. (2020 maintenance p11, p13)
 
 ## Release Context
 

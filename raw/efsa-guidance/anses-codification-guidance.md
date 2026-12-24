@@ -1,6 +1,6 @@
 ---
 title: "ANSES FoodEx2 Codification Guidance"
-last_updated: "2026-08-01"
+last_updated: "2026-12-24"
 source_tier: "expert_guidance"
 select_when: >-
   The case benefits from experienced-coder conventions and common coding traps
@@ -9,6 +9,7 @@ select_when: >-
   clarifies practice without overriding catalogue data, business rules, or
   reporting obligations.
 sources:
+  - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "FoodEx2 codification guidance_2025_12_v3.pdf"
 related:
   - "[[base-term-selection]]"
@@ -83,6 +84,8 @@ This ingest keeps the ANSES document as `expert_guidance`. The points below are 
 - If a descriptor concept exists both as a process and as a qualitative product claim, the qualitative descriptor can be the better representation when the source wording is a product claim rather than a manufacturing fact. (ANSES guidance p45)
 
 ### Missing Terms
+
+ANSES adds `F26.A07XE` in each case below. EFSA adds it only when `F01`, `F27` or `F04` cannot specify the food; follow [[base-term-selection]]. (2020 maintenance p11)
 
 - If a detailed raw base term is missing, use the nearest generic raw base, add a more specific `F01` source when available, and add `F26.A07XE` (`other`). If no suitable `F01` descriptor exists, keep the generic base and preserve the missing detail in text. (ANSES guidance p48)
 - If a detailed derivative base term is missing, use the nearest generic derivative base, add the best `F27` source-commodity descriptor, and add `F26.A07XE`. If the needed `F27` descriptor is missing but an `F01` source exists, ANSES treats `F01` as a narrow tolerated fallback only for this single-source missing-derivative case; it should not be generalized. (ANSES guidance p49-50)

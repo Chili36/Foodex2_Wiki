@@ -8,6 +8,7 @@ select_when: >-
   animal sampling or fortification — keeping only
   the few descriptors that add information the base term lacks.
 sources:
+  - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
   - "EFSA Supporting Publications - 2026 -  - Chemical monitoring reporting guidance  2026 data collection.pdf"
@@ -20,7 +21,7 @@ related:
   - "[[ingredient-facets]]"
   - "[[packaging-facets]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-11-21"
+last_updated: "2026-12-24"
 ---
 
 # Facet Coding Rules
@@ -60,7 +61,7 @@ Use this table to map an explicit descriptor candidate to the correct `Fxx` fami
 | `F23` | Target consumer | Intended consumer group, including infant products, animal feed target categories, and special diets such as vegan or vegetarian. |
 | `F24` | Intended use | Intended-use distinction required for the selected term or product. It is single-cardinality and applicable to all food types. |
 | `F25` | Risky ingredient | Risk-relevant ingredient descriptor for composite foods. It is repeatable and applicable to composites. |
-| `F26` | Other or missing-detail marker | Add when the exact detailed term is missing and the generic base or origin facet needs an `other` marker. |
+| `F26` | Generic-term marker | `A07XE` (`other`): the food is known but not listed, and `F01`, `F27` or `F04` cannot specify it. `A07XD` (`unspecified`): the details are not known. |
 | `F27` | Source commodity | Constitutive source commodity for derivatives or same-nature raw/derivative mixtures. |
 | `F28` | Process | Treatment or processing detail that is not already implicit in the selected base term. |
 | `F29-F32` | Animal-domain facets | Specialist animal-domain descriptors; use only when the reporting domain activates them. |
@@ -92,7 +93,7 @@ Use this table to map an explicit descriptor candidate to the correct `Fxx` fami
 | `F06` | Surrounding medium for canned or packed foods. |
 | `F10` | Qualitative info such as light, sugar free, lactose free. |
 | `F21` | Production method such as organic, aquaculture, wild. |
-| `F26` | Required when coding from a generic term because the exact detailed term is missing. |
+| `F26` | Marks a generic term: `other` only when the origin facets cannot specify a food that is not listed, `unspecified` when the details are not known. See [[base-term-selection]]. |
 
 - Some facets have applicability boundaries rather than a reporting-domain restriction: `F24` can apply to all food types when intended use must be represented, while `F25` applies to composite foods. `F29-F32` remain animal-domain facets and `F33` remains legislation-oriented. When those domain overlays matter, continue with [[chemical-monitoring-foodex2]], the relevant reporting-domain page, and [[domain-specific-validation]]. (EFSA guidance p35-36; FoodEx2 maintenance 2016-2018 p18 Table 8)
 

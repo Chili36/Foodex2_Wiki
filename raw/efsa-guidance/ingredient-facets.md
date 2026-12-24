@@ -14,18 +14,19 @@ related:
   - "[[facet-coding-rules]]"
   - "[[base-term-selection]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-09-30"
+last_updated: "2026-12-24"
 ---
 
 # Ingredient Facets
 
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p19-20, p45, p56; EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf p5-6 -->
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p19-20, p23, p45, p56, p58-59; EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf p5-6 -->
 ## Core Rule
 
 - `F04 Ingredient` is the origin facet for composite foods. Use it to name the characterising ingredient or ingredients that distinguish one composite product from another. The composite-vs-derivative choice still comes first in [[base-term-selection]]. (EFSA guidance p19-20, p56; Training p5)
 - It is not a full recipe field. Only one or a few ingredient descriptors are expected, not every component. Recipes belong in an external database if needed, and the same "few facets, high signal" rule is summarized in [[facet-coding-rules]]. (EFSA guidance p56)
 - When the ingredient is used mainly for flavour identity, code it as the raw commodity term for consistency. (EFSA guidance p56)
-- For flavoured foods, distinguish a food ingredient contributing the flavour from a regulated flavouring. If source text is limited but indicates a food-derived flavour, at least the food ingredient should normally be represented; use a single flavouring descriptor only when the product uses flavouring without a food ingredient contributing the flavour note. (ANSES guidance p43, p91)
+- A flavoured product can be flavoured with a food ingredient (strawberries), with a regulated flavouring (strawberry flavour), or with both. A product that gets its flavour from an added food is therefore still a flavoured product when choosing the base term. Name all ingredients that contribute to the characterising flavour with `F04`; if information is limited, name at least the food ingredient. Use a flavouring descriptor on its own only when no food ingredient contributes to the flavour, as in some soft drinks and some yoghurts. (EFSA guidance p58-59)
+- On raw commodities and derivatives, `F04` is only for minor ingredients: added in very small proportions, mostly for flavouring or decoration, and not changing the nature of the food. If a specific group already covers the product, use that group as the base term. Where none exists, examples of a raw or derivative base with a minor `F04` ingredient are salted, sweetened or chocolate-coated nuts, meat or fish prepared with some oil or spices, cheese, oil or butter with herbs, and flour with seeds. (EFSA guidance p23, Table 10; p59)
 - On derivative base terms, use `F04` for minor added ingredients that characterise or flavour the product, not for the constitutive source of the derivative itself. Ask: was the food obtained from that commodity, or was the commodity added later? This is the same origin-chain distinction described in [[implicit-vs-explicit-facets]] and constrained in [[term-type-facet-constraints]]. (EFSA guidance p19-20, p56)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p45, p49-50, p56; EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf p6 -->
