@@ -42,7 +42,7 @@
     "RUNTIME_RULES.md": "c580f166f1df4ea2f0fb41692dfc3edee832a664792144e7e7b6023052a143b4",
     "additives-flavourings-foodex2.md": "afc66659a0e3f9c60e1d4d83fea7f71c6c0da0ac37f35f090d24bfcd0b0f97d3",
     "anses-codification-guidance.md": "bd330052f871d2290cf65fc022bf29d4a1c4bba33659e247bc2a53c3b29f0535",
-    "base-term-selection.md": "9c29e3ef1ec64f19b7fcf8cff79ac64bb7cded01eeb6b89218d45f85b9d574db",
+    "base-term-selection.md": "430fb2ee30b1a8deb688691dcae4ab4badc8be7269dffcdc658cde165c517bbd",
     "business-rules.md": "c3514b390e9bb411a8bc5a2c1cc163df8a5a63654ea1cdf6014b393ee292d20d",
     "chemical-monitoring-foodex2.md": "fdde5a1691e4217e9808dbd3deb70e544609beb3791ca01fda9d91bd79063157",
     "code-string-format.md": "1d1539777aaf3680dbba4fdcc14361a247ddd6518f7a656d66df9120aa95d6e4",
@@ -52,7 +52,7 @@
     "facet-coding-rules.md": "39bfaf36bf9c40b093e7ef07143eee8f5438e0593a42d465bf1c1c336a17f007",
     "foodex2-overview.md": "bb719a617d512d03d2dae9763dd5872418974652a12ee9732a45f64ff4dd509b",
     "implicit-vs-explicit-facets.md": "d91ea05db3e13f10547d43ff34e6a311e072f0f67d26784b86a20d0b803835b2",
-    "ingredient-facets.md": "d4b0c4d176429e6fadc59fd0a12f0c6b25428d161be690b3ebbcaff1a7da24dc",
+    "ingredient-facets.md": "eccc0224aff2b642f22cb94d3e3528f67161980d422d1000fba73d318cb3d0eb",
     "maintenance-2015.md": "155654e49ca75f24eb8ad59950212a26372e7302eec5f93ff82381a9743ea430",
     "maintenance-2016-2018.md": "2827533b6ae46c24dd9469a4cf6e772e8bffe268cd70399dc462ee3a527fec02",
     "maintenance-2019.md": "bf8278215863e2e01564572ceebe3db88d074bd96d7b8e1dc2cf3a46f698b099",
@@ -719,7 +719,7 @@
         "process-facets.md"
       ],
       "source_files_unchanged": true,
-      "summary": "F26.A07XE now follows 2020 maintenance p11, and rules lost from revision 2 (p17, p19, p23, p25, p45, p49, p57-59) were added (#90, #91). Read against the cited source pages. The resolved findings on these pages (COV-007, COV-009, COV-010, COV-011, M25-002, M25-003, DIV-001) were rechecked and still hold; no finding was reopened. The rest of #90 and #91 is open."
+      "summary": "F26.A07XE now follows 2020 maintenance p11, and rules lost from revision 2 (p17, p19, p23, p25, p45, p49, p57-59) were added (#90, #91). Read against the cited source pages. The resolved findings on these pages (COV-007, COV-009, COV-010, COV-011, M25-002, M25-003, DIV-001) were rechecked and still hold; no finding was reopened. The rest of #90 and #91 is open. After a second reading against the cited pages, one conclusion about flavoured base terms was marked as the wiki's interpretation, the p57 advice was limited to hierarchy terms, and the meat order was cited to BR_Data.csv."
     }
   ]
 }

@@ -207,6 +207,15 @@ Use source tiers only when the authority distinction matters. Do not add them me
 - `local_policy`: project-specific reference decisions, scoring conventions, or grey-area choices that are useful for this wiki but not official FoodEx2 rules.
 - `diagnostic`: model logs, retrieval comparisons, failure analyses, and tool observations used to improve the system but not to create rules directly.
 
+## Wiki Interpretations
+
+A conclusion that goes further than its source must be visible as the wiki's own.
+
+- Put it in its own bullet that starts with `Wiki interpretation, not EFSA text:`.
+- Do not place it before or inside a source citation that does not state it.
+- Say what it rests on when that is not obvious, for example a scope note.
+- Do not use it for a question the sources leave open. Record that in `log.md` or an issue until a maintainer decides.
+
 ## Section Conventions
 
 Not every page needs every section, but pages should follow recognizable patterns.
