@@ -1,9 +1,14 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
 ---
 
 # Log
+
+## [2026-12-25] maintenance | A stated `raw` on a raw commodity, and the fresh sage example (#95)
+
+- `base-term-selection.md` now says that a raw commodity base term already covers a stated `raw`, and names the three cases where the state is added. Marked as a wiki interpretation: EFSA gives the parts (2015 guidance p41, p43; ChemMon 2026 p33, p49) but does not state the conclusion for `raw`.
+- Corrected the example `fresh sage` → `A00YH#F28.A0C0S` in `process-facets.md`, present since the first version. The marketed-dry exception covers spices and infusion materials; for herbs the fresh form is the raw commodity (2015 guidance p42, Table 21). The example is now fresh turmeric root, a spice in Table 21.
 
 ## [2026-12-24] maintenance | Follow the latest EFSA text for F26, and restore rules lost from the 2015 guidance (#90, #91)
 

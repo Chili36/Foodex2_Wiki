@@ -16,7 +16,7 @@ related:
   - "[[base-term-selection]]"
   - "[[code-string-format]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
 ---
 
 # Process Facets
@@ -92,7 +92,7 @@ This is a historical reference to the 2015 Appendix A2. Later name and hierarchy
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p42, p56 -->
 ## Worked Examples
 
-- Before: `fresh sage`. After: `A00YH#F28.A0C0S`. Fresh spices and herbal infusion materials use `unprocessed` because dried is their market default; do not add `A0C0S` to commodities whose default is already fresh. This is the same "only add what is not implicit" rule described in [[implicit-vs-explicit-facets]]. (EFSA guidance p42-43)
+- Before: `fresh turmeric root`. After: `A01AC#F28.A0C0S`. A fresh spice or herbal infusion material takes `unprocessed`, because dried is its market default. Do not add `A0C0S` to commodities whose default is already fresh. Culinary herbs are such commodities: `fresh sage` is `A00YH` alone, and dried sage has its own derivative, `A017L`. This is the same "only add what is not implicit" rule described in [[implicit-vs-explicit-facets]]. (EFSA guidance p42-43)
 - Before: `candied citrus peel, chocolate-coated`. After: `A01PS#F04.A034G$F27.A01QE$F28.A07HP`. Add `F28.A07HP` for the coating. (EFSA guidance p56)
 - Before: `dried kangaroo meat`. After: `A04MP#F27.A01RS`. Drying is implicit in `A04MP`, so no `F28.A07KG` is added; the derivative-base choice comes from [[base-term-selection]]. The 2015 example used `F01.A0F2G` with `F26.A07XE` because kangaroo meat was not listed as a source commodity; `A01RS` Kangaroo fresh meat now is. (EFSA guidance p49; 2020 maintenance p11)
 

@@ -21,7 +21,7 @@ related:
   - "[[ingredient-facets]]"
   - "[[process-facets]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
 ---
 
 # Base Term Selection
@@ -42,10 +42,11 @@ last_updated: "2026-12-24"
 <!-- Source: EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf p17, Table 6 -->
 - Check the selected term's reportability in the intended hierarchy. For example, maintenance 2025 made `A03PX Food for infants and young children` non-reportable in Reporting because it was too generic. Choose an applicable reportable child or other suitable reportable food base supported by the sample, rather than trying to make that generic base reportable by adding facets. This is hierarchy-specific dismissal, not global deprecation. See [[maintenance-2025]] and [[business-rules]]. (2025 maintenance p17)
 
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p14-20, p42-46, p58 -->
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p14-20, p41-46, p58; EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf p33, p49 -->
 ## Choose The Base-Term Class
 
 - Use a raw-commodity base term for primary plant or animal products. Add only treatments that do not create a new nature; if the treatment question becomes ambiguous, read this together with [[process-facets]] and [[process-validation-rules]]. (EFSA guidance p42-44)
+- Wiki interpretation, not EFSA text: a raw commodity base term already covers a stated `raw` or `uncooked`, so the base term is enough and no `F28` facet is added for it. Add the state in three cases: it is not the standard one for that food, as with a fresh spice, or raw milk where milk is normally sold heat-treated; the base is a derivative or composite that does not already say it; or a domain rule asks for processed or unprocessed (see [[domain-specific-validation]]). This rests on EFSA starting a raw commodity from the unprocessed material (EFSA guidance p41), asking for the actual status when it is not the standard one (p43, about spices), and using `F28` to distinguish processed samples (ChemMon 2026 p33, p49).
 - Use a derivative base term when a nature-changing process already defines a standard group. The process list here is illustrative, not exhaustive: this includes grain milling that produces recognised derivatives, drying, curing, fermentation, pickling/marinating, canning/jarring or smoking whenever FoodEx2 already has an applicable processed group. Do not rebuild these from a raw term plus `F28` if that derivative group covers the product. Simple physical division, including grinding, can instead be represented on a raw base; use the distinction in [[process-facets]]. The origin chain that follows from a derivative choice is explained in [[implicit-vs-explicit-facets]]. (EFSA guidance p15-17, p43-44, p58)
 - When raw-versus-derivative status is unclear, inspect the processed or preserved branch and its scope before accepting a raw base plus `F28`. A nearby derivative branch is relevant only if it covers the actual product. A derivative missing from retrieved candidates is not evidence that none exists in the catalogue. Conversely, do not declare the candidate set incomplete solely because it lacks a derivative when the supported coding path is raw plus a permitted process. A missing species-specific term can still be covered by a generic derivative; see the missing-term rules below. (ANSES guidance p27-30; EFSA guidance p43-44, p47-49)
 - Use a composite base term for foods made by combining ingredients in a recipe. If the process changes the initial ingredients, the product is always a composite. If the ingredients are only mixed, without other significant processing, let their nature decide. For same-nature mixtures, stay on a generic raw/derivative base term and add multiple `F27`. For balanced mixed natures, move to a composite base term, then describe the characterising recipe components with [[ingredient-facets]]. (EFSA guidance p45, p49-50; Training p6)
@@ -53,7 +54,7 @@ last_updated: "2026-12-24"
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p42-43; EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf p15 -->
 ## Marketed-Dry Plant Exception
 
-- Drying normally creates a derivative, but spices and herbal infusion materials remain raw commodities regardless of drying because the dried form is their market default; do not add drying merely to restate that default. *Camellia sinensis* does not follow this exception: fresh tea leaves are raw, while dried or fermented tea leaves are derivatives. `A04KK` is scoped to *Camellia sinensis*, not non-tea herbal infusion materials. One later example does add drying (dry camomile flowers, `A0D9D#F28.A07KG`, ChemMon 2026 p53); it is an example in a table, so the default stands. (EFSA guidance p42-43; 2015 maintenance p15)
+- Drying normally creates a derivative, but spices and herbal infusion materials remain raw commodities regardless of drying because the dried form is their market default; do not add drying merely to restate that default. Culinary herbs are not part of this exception: the fresh herb is the raw commodity and the dried herb a derivative, for example `A00YH` Sage and `A017L` Sage, dry. *Camellia sinensis* does not follow this exception: fresh tea leaves are raw, while dried or fermented tea leaves are derivatives. `A04KK` is scoped to *Camellia sinensis*, not non-tea herbal infusion materials. One later example does add drying (dry camomile flowers, `A0D9D#F28.A07KG`, ChemMon 2026 p53); it is an example in a table, so the default stands. (EFSA guidance p42-43; 2015 maintenance p15)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p16-19, p24-25, p47-49, p57-58; EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p11 -->
 ## Tie-Break Rules
