@@ -7,6 +7,7 @@ select_when: >-
   reporting versus exposure hierarchies shape an unfamiliar first coding
   decision.
 sources:
+  - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
   - "EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf"
 related:
@@ -14,7 +15,7 @@ related:
   - "[[facet-coding-rules]]"
   - "[[code-string-format]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-01"
+last_updated: "2026-12-24"
 ---
 
 # FoodEx2 Overview
@@ -50,7 +51,7 @@ last_updated: "2026-12-01"
 | `M` | Generic term | Usually describes a nature without a defined origin; fallback when the detail is unknown or a detailed term is unavailable. |
 | `P` | Non-specific term | Intermediate aggregate; can give more detail than a generic term when a core term cannot be reached. |
 
-Read these roles with [[base-term-selection]]: choose the correct food type first, then the best supported detail. Distinguish unknown detail from a known food missing in the catalogue; the latter uses the missing-term workflow. Corex alone does not establish reportability in a particular hierarchy.
+Read these roles with [[base-term-selection]]: choose the correct food type first, then the best supported detail. Distinguish unknown detail (`F26.A07XD`, `unspecified`) from a known food missing in the catalogue; the latter uses the missing-term workflow. Corex alone does not establish reportability in a particular hierarchy.
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p14, 27-35 -->
 ## Hierarchies
@@ -71,7 +72,7 @@ Read these roles with [[base-term-selection]]: choose the correct food type firs
 
 - Before: `orange nectar`. After: `A03BG`. A valid FoodEx2 code can be only the base term when no extra detail is needed. (EFSA guidance p40)
 - Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. The same base term becomes more specific through added facets. (EFSA guidance p40)
-- Before: `quinoa flour` when no dedicated term exists. After: `A04KS#F26.A07XE$F27.A000R`. Use the nearest generic base term plus facets to recover the missing specificity. Facets follow the recommended increasing order; the Training slide lists `F27` first, which the string grammar also permits. See [[base-term-selection]] and [[code-string-format]]. (EFSA guidance p40, p48; Training p6)
+- Before: `quinoa flour` when no dedicated term exists. After: `A04KS#F27.A000R`. Use the nearest generic base term plus the origin facet to recover the missing specificity. The 2015 example also had `F26.A07XE`, which is no longer added when an origin facet specifies the food. See [[base-term-selection]]. (EFSA guidance p48; Training p6; 2020 maintenance p11)
 
 ## Relevant Policy
 

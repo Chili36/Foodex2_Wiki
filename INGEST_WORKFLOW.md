@@ -60,6 +60,7 @@ The goal is not perfect one-shot completeness. The goal is a durable, updateable
   - `local_policy` for project-specific scoring references or grey-area decisions
   - `diagnostic` for model logs, retrieval comparisons, and failure analyses
 - A lower-tier source can improve explanations and examples, but it must not silently override a higher-tier rule source.
+- Between EFSA documents, the latest text applies. Annual maintenance reports can contain coding rules, not only catalogue changes: read each one for rules that differ from the guidance pages, and update those pages, not only the `maintenance-*` page.
 
 ## 2. Run A Structure Scan First
 

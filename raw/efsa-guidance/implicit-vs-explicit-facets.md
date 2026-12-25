@@ -6,6 +6,7 @@ select_when: >-
   generic source with a more specific one, and avoiding redundant repetition
   of properties the base already carries.
 sources:
+  - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
   - "EFSA Supporting Publications - 2026 -  - Chemical monitoring reporting guidance  2026 data collection.pdf"
   - "FoodEx2 codification guidance_2025_12_v3.pdf"
@@ -13,7 +14,7 @@ related:
   - "[[foodex2-overview]]"
   - "[[facet-coding-rules]]"
   - "[[base-term-selection]]"
-last_updated: "2026-06-12"
+last_updated: "2026-12-24"
 ---
 
 # Implicit vs Explicit Facets
@@ -39,14 +40,14 @@ last_updated: "2026-06-12"
 
 - In VMPR workflows, explicit facets can override the implicit categorisation if they are reported, so unnecessary explicit repetition is not neutral. See [[vmpr-foodex2]] for the domain-specific overlay. (ChemMon 2026 p33)
 - When a derivative base term carries a broad implicit F27, narrow it with an explicit F27 pointing to the specific source commodity. Do not abandon the derivative base term and reconstruct the food from the raw commodity plus F28 — that violates [[policy-contract|AP-001]] and loses the derivative classification. The explicit F27 refines the implicit one; it does not replace the base term.
-- If a missing derivative can only be described by a generic derivative base and no suitable `F27` descriptor exists, `F01` may be a narrow tolerated fallback only when it clearly refers to the single source commodity and `F26.A07XE` marks the missing detailed term. Do not generalise this into ordinary `F01` use on derivatives. (ANSES guidance p49-50)
+- If a missing derivative can only be described by a generic derivative base and no suitable `F27` descriptor exists, `F01` may be a narrow tolerated fallback only when it clearly refers to the single source commodity. The `F01` then specifies the food, so `F26.A07XE` is not added. Do not generalise this into ordinary `F01` use on derivatives. (ANSES guidance p49-50; 2020 maintenance p11)
 - Exception: for acrylamide monitoring, explicit `F33` is mandatory even if the base term already carries an implicit `F33`. CHEMMON12 enforces this regardless of implicit state; the reporting context is in [[contaminants-foodex2]]. (ChemMon 2026; CHEMMON12)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p54-56 -->
 ## Worked Examples
 
-- Before: `Adriatic sturgeon meat` when only `sturgeon [meat]` exists. After: `A029E#F01.A0884$F26.A07XE`. `F01` restricts the implicit generic sturgeon source to a more specific child. (EFSA guidance p54-55)
-- Before: `glutinous rice flour`. After: `A003F#F26.A07XE$F27.A0F6M`. `F27` restricts the implicit generic rice grain source to a more specific raw commodity. (EFSA guidance p55)
+- Before: `Adriatic sturgeon meat` when only `sturgeon [meat]` exists. After: `A029E#F01.A0884`. `F01` restricts the implicit generic sturgeon source to a more specific child. The 2015 example also had `F26.A07XE`; see [[base-term-selection]]. (EFSA guidance p54-55; 2020 maintenance p11)
+- Before: `glutinous rice flour`. After: `A003F#F27.A0F6M`. `F27` restricts the implicit generic rice grain source to a more specific raw commodity. The 2015 example also had `F26.A07XE`. (EFSA guidance p55; 2020 maintenance p11)
 - Before: `risotto with asparagus`. After: `A041F#F04.A00RT`. `F04` states the characterising ingredient of a composite base term. (EFSA guidance p56)
 
 ## Relevant Policy

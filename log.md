@@ -1,9 +1,19 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 ---
 
 # Log
+
+## [2026-12-24] maintenance | Follow the latest EFSA text for F26, and restore rules lost from the 2015 guidance (#90, #91)
+
+- `F26.A07XE` (`other`) is added only when `F01`, `F27` or `F04` cannot specify a food that is not listed (2020 maintenance p11). The 2015 guidance added it every time. Changed in the rule text and the worked examples; the domoic-acid scallop list is a fixed code list and is unchanged. `F26.A07XD` (`unspecified`) is now described (2015 guidance p25).
+- `process-facets.md`: dried kangaroo meat is `A04MP#F27.A01RS`. `A01RS` Kangaroo fresh meat is now a source commodity, so the `F01` fallback of 2015 is not needed.
+- `base-term-selection.md`: when a lower ingredient outranks the composite priority order (p19), when a product is a composite (p45), what to do when no composite group fits (p49), assumptions from the national market when a hierarchy term would otherwise be needed (p57), and the later camomile example. The treatment order for meat comes from the process ordinals in EFSA's `BR_Data.csv` (group `A0EYH`), not from the 2015 guidance.
+- `ingredient-facets.md`: reporting of flavoured products is now cited to 2015 p58-59, and minor ingredients are defined (p23). That a product flavoured with a food can take a flavoured base term is marked as the wiki's interpretation; `SCHEMA.md` describes the label.
+- `INGEST_WORKFLOW.md`: the latest EFSA text applies, and maintenance reports are read for coding rules.
+- Open question: may a coder assume cow milk when the milk species of yoghurt is not stated? The market-knowledge advice on p57 is about avoiding hierarchy terms, and `A02NE` Yoghurt is not one, so EFSA does not settle it. No rule is added until a maintainer decides.
+- Still open: the other points in #90 (sections 2 and 3, precedence in `policy-contract.md`) and #91.
 
 ## [2026-12-20] service | MCP get_coding_context: document termType as the one-letter term type (#86)
 
