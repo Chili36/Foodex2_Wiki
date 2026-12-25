@@ -1,9 +1,16 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
 ---
 
 # Log
+
+## [2026-12-25] decision | Missing details: code the normal option for the market (#93)
+
+- Closes the open question of 2026-12-24 (cow milk for yoghurt when the species is not stated). Maintainer decision: an explicit EFSA rule is not needed; when you hear hooves, think horse, not zebra.
+- `base-term-selection.md` gains a general principle, marked as a wiki interpretation: when the source does not state a detail and one option is overwhelmingly the normal one in the sample's market, code it and say that it was assumed. A generic term with `F26.A07XD` is for when no such default exists or the text points elsewhere.
+- It rests on EFSA guidance p57 (market-based assumptions to reach a more detailed term) and p25 (`unspecified` is for details the coder does not know). EFSA states neither for this case, hence the label.
+- No per-food defaults are listed; the market knowledge is the coder's. The effect on coding results has not been measured.
 
 ## [2026-12-24] maintenance | Follow the latest EFSA text for F26, and restore rules lost from the 2015 guidance (#90, #91)
 
