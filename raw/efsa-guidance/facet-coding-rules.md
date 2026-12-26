@@ -106,12 +106,14 @@ Use this table to map an explicit descriptor candidate to the correct `Fxx` fami
 - EFSA rule: the other descriptors say how the calories were reduced, and should not be reported for these products without `F10.A0CRG`. They include `F10.A077C` low fat, `F10.A077D` fat free, `F10.A077H` skimmed, `F10.A077K` without added sugar, `F10.A077M` low or reduced sugar and `F10.A077L` sugar free. Name the sweetener in `F08` when it is known; EFSA calls this particularly important. (EFSA guidance p51-52)
 - Some groups already carry `F10.A0CRG`, for example `A03FV`, `A03FX` and `A044Y`. Do not repeat it there. (EFSA guidance p51; MTX 17.2)
 - Wiki interpretation, not EFSA text: EFSA bases the rule on reduced calories but also lists the lactose descriptors in the same table. A product that is only lactose free or low in lactose is not a light product, so it takes `F10.A0CQD` or `F10.A0B8N` without `F10.A0CRG`.
+- Wiki interpretation, not EFSA text: a food that is naturally low in fat or sugar is not a light product. `F10.A077C` covers `naturally or reduced`, so lean meat takes it without `F10.A0CRG`.
 - Wiki interpretation, not EFSA text: the orange nectar example on p40 has `sugar free` without `F10.A0CRG`. It illustrates the code format; for coding, follow the rule on p51.
 
-<!-- Source: EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf p14-16 -->
+<!-- Source: EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf p14-16; ChemMon 2026 p54; MTX 17.2 A07RY -->
 ## Wild, Conventional And Extensive Production
 
-- EFSA rule: add `F21.A07RY` (wild, gathered or hunted) explicitly, and only for animals that are wild, gathered or hunted. It is no longer implicit in `A01TF` Wild goose fresh meat, because meat of game geese that were not wild is coded there too. (2019 maintenance p14)
+- EFSA rule: for game meat, add `F21.A07RY` (wild, gathered or hunted) explicitly when the animal was wild or hunted, and do not add it when the animal was farmed or raised. It is no longer implicit in `A01TF` Wild goose fresh meat, because meat of game geese that were not wild is coded there too. (2019 maintenance p14; ChemMon 2026 p54)
+- `F21.A07RY` also covers plants: its scope note says that the animal or plant grew in wild conditions and was gathered or collected. Use it for berries or mushrooms gathered in the wild. (MTX 17.2 A07RY)
 - Wiki interpretation, not EFSA text: a game species name alone, such as deer or pheasant, does not show that the animal was wild. Look for wording such as `wild`, `hunted` or `shot`.
 - EFSA rule: `conventional` has two meanings with separate descriptors. `F21.A0C6Y` means non-organic production. `F21.A18FG` means extensive, non-intensive production. (2019 maintenance p15-16)
 

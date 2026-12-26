@@ -12,12 +12,13 @@ LABEL = "Wiki interpretation, not EFSA text:"
 
 RULES = [
     ("facet-coding-rules.md", ["F10.A0CRG", "F10.A077L", "should not be reported"]),
-    ("facet-coding-rules.md", ["F21.A07RY", "A01TF", "only for animals"]),
+    ("facet-coding-rules.md", ["F21.A07RY", "A01TF", "game meat", "farmed"]),
     ("facet-coding-rules.md", ["F21.A0C6Y", "F21.A18FG", "non-organic"]),
     ("process-facets.md", ["A00ZT#F28.A07GL", "A00ZT#F28.A07GX", "A011P", "dismissed"]),
     ("base-term-selection.md", ["dry pulses", "A013M", "raw commodities"]),
     ("base-term-selection.md", ["A03RX", "dismissed", "A03GB", "A03SJ"]),
     ("packaging-facets.md", ["F10.A18PX", "CHEMON83", "Do not combine"]),
+    ("packaging-facets.md", ["bisphenols", "mandatory", "CHEMON14"]),
     ("contaminants-foodex2.md", ["RF-0102-001-PPP", "CHEMON90_a", "2027"]),
     ("pesticides-foodex2.md", ["RF-0102-001-PPP", "F20.A07QE", "F20.A0F4V"]),
     ("chemical-monitoring-foodex2.md", ["not yet declared", "report it as food"]),
@@ -37,7 +38,9 @@ def test_each_efsa_rule_reaches_the_coder_and_is_labelled(page, fragments):
 
 @pytest.mark.parametrize("page,fragment", [
     ("facet-coding-rules.md", "lactose free"),
+    ("facet-coding-rules.md", "naturally low in fat"),
     ("facet-coding-rules.md", "game species name alone"),
+    ("packaging-facets.md", "Do not invent a packaging material"),
     ("packaging-facets.md", "Missing packaging information"),
     ("contaminants-foodex2.md", "records what was done to the sample"),
 ])

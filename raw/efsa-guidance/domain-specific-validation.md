@@ -53,7 +53,9 @@ last_updated: "2026-12-26"
 | Acrylamide monitoring (paramCode `RF-00000410-ORG`) | `F33` mandatory per CHEMMON12, even if the base term already carries an implicit `F33`. Legal basis: Commission Regulation (EU) 2017/2158 and Recommendation (EU) 2019/1888 |
 | Domoic acid in scallops | select `sampMatCode` and `sampMatText` from the source-provided [[domoic-acid-scallops]] lookup; include `origFishAreaCode` from FAREA wherever possible |
 | Furans or acrylamide heat-treatment reporting | `F17` should be present |
-| Bisphenol or phthalates analysis | `F19` packaging should be present |
+| Bisphenol analysis | `F19` mandatory; CHEMON14 is an error (ChemMon 2026 p98, p117) |
+| Phthalates analysis, packed food | `F19` packaging should be present (ChemMon 2026 p46) |
+| Phthalates analysis, food that was not packed | `F10.A18PX` instead of `F18` and `F19` (ChemMon 2026 p45, p134) |
 | Copper (paramCode `RF-0102-001-PPP`) | `F20` and/or `F28` needed for the sample preparation; CHEMON90_a is a warning and becomes an error in 2027. Values per domain in [[contaminants-foodex2]] and [[pesticides-foodex2]] (ChemMon 2026 p13, p41, p137) |
 | Food reported as not packed, `F10.A18PX` | do not add `F18` or `F19`; CHEMON83 is a warning (ChemMon 2026 p134) |
 | Fat-weight expression | `F07` should be present |

@@ -42,20 +42,20 @@
     "RUNTIME_RULES.md": "c580f166f1df4ea2f0fb41692dfc3edee832a664792144e7e7b6023052a143b4",
     "additives-flavourings-foodex2.md": "afc66659a0e3f9c60e1d4d83fea7f71c6c0da0ac37f35f090d24bfcd0b0f97d3",
     "anses-codification-guidance.md": "bd330052f871d2290cf65fc022bf29d4a1c4bba33659e247bc2a53c3b29f0535",
-    "base-term-selection.md": "7a0ca33c9eaa117aeca9c112a754683d49984895b964f54819ba9ec0edca1d87",
+    "base-term-selection.md": "7a4eda7cbfdd0bbae8047fe1d7fe7f5d7f77048cc7489c592283e5acb72747f7",
     "business-rules.md": "c3514b390e9bb411a8bc5a2c1cc163df8a5a63654ea1cdf6014b393ee292d20d",
     "chemical-monitoring-foodex2.md": "218c93c7a3f816aba392c72f8ed2492a8216059f2169b62795d441a96742859a",
     "code-string-format.md": "84df84c5124b018d4cdf189f2fd09b45621436f7d84f1ae1db48b8dffd5dae9f",
-    "contaminants-foodex2.md": "447cf3691eccec1bc2a398a8ba475ad8c230958ed9d697464dcaae21cfb27851",
-    "domain-specific-validation.md": "e515239381c7b532d136ed03dc8e7768c2f2a0cbcb75e242ed6f5d4cb5c43547",
+    "contaminants-foodex2.md": "cfc8f775fb91f4d65e18670ce987cd2b4defb063fed9dd7c676a5cd014596fe6",
+    "domain-specific-validation.md": "df6e40f86ecbfe1744dac44b6713b29b12f359435f3385460b01e3187aef4cb4",
     "domoic-acid-scallops.md": "7f8bb5e52581b8739ec879008f74131d40985ac2b83d09cb631fb2538b4c19c7",
-    "facet-coding-rules.md": "201beee86390be101bf9d005e127cd48e6a24b4e7ecf83032d4a7dcc1342fc0a",
+    "facet-coding-rules.md": "4f65ba8fdb4f7bf51cfde58e84900b60818c8541aae6902d84b22d76f9cfb8b5",
     "foodex2-overview.md": "a7d3de0c23b8c2e2272bfc2ef75e12aa60b01b656095113b1e45e88aeb15c233",
     "implicit-vs-explicit-facets.md": "d91ea05db3e13f10547d43ff34e6a311e072f0f67d26784b86a20d0b803835b2",
     "ingredient-facets.md": "eccc0224aff2b642f22cb94d3e3528f67161980d422d1000fba73d318cb3d0eb",
     "maintenance-2015.md": "ef42b4186ec8707c201108fa1b64a9912f71ef2a9b8aa01c21a740dc8daa01e4",
     "maintenance-2016-2018.md": "06fca64e8347f2c8d1ecfbdeb241c4d185fcfefe7f89be6a73164b1ae2f012d2",
-    "maintenance-2019.md": "edd5e657459cc5a79cc39f13f74878d8a0d35e7013b210c9475535e294578cda",
+    "maintenance-2019.md": "4c1430d39f791a1ca131762c712a8350c116913908496d15baac287a177c4bc3",
     "maintenance-2020.md": "a9f7060b7ba2a3956008be1d4237b3f5a3b9e010ec65d8f64825d1bf02ba8b1b",
     "maintenance-2021.md": "2f68546f69e670819e85cf4d488fca32af58ecd36125ee52c83cd6cb9265619e",
     "maintenance-2022.md": "e5ccaa3bcc1e10d239d932401ab774172d0036d1f017fcc5a7ce44601bd4a122",
@@ -63,8 +63,8 @@
     "maintenance-2024.md": "8cb2b32f16e6fb3e5bbd3d3472057639559c7b052b4055d550de278b9af8e4f4",
     "maintenance-2025.md": "f9e823ef8626cd6f9c531b4cabca1f3e57d3bbe9e57ede5e9c97e6746de07529",
     "maintenance-history.md": "933a73ea8dbdebd807c675308bbecb4cd620e8bbf7dc79599d6b88aab49e6d75",
-    "packaging-facets.md": "cb679f9fc4581581307b1c23f645170ea804c3c63e8132c1a669a70059da2b59",
-    "pesticides-foodex2.md": "232dd6eb56ba5d1a54aa2c9287dc1f9edd6f07da01240ec6a688a0928c485b5d",
+    "packaging-facets.md": "424ce693e0597caff6878f9b67df8b0b60a53241da7b0816024d56cb6050f391",
+    "pesticides-foodex2.md": "2f635ebe53d65983aa5e59d9e17194d53ed40590117c3455fecf6854b4130d41",
     "policy-contract.md": "0295b025d62a4d60dd6fe4a68d12d0782c964381b02638d61a98aaf18c12b9d5",
     "process-facets.md": "537acbd48e9f765b24e1b7bcc0230458360d630869eb79898b7579797e44aa3c",
     "process-validation-rules.md": "e80e55cbe3faab8e1941b9152c6d224c7a50c37ad40d4a455cd61f39aa515894",
@@ -775,7 +775,7 @@
         "process-facets.md"
       ],
       "source_files_unchanged": true,
-      "summary": "Checked revision 2 pp40 and 51-52, maintenance 2015 p17, 2016-2018 pp13-14 and 16, 2019 pp14-16, 2020 pp10-11, 2021 p9, ChemMon 2025 p33 and ChemMon 2026 pp13, 32, 41, 45, 54, 134 and 137, and the MTX 17.2 terms. Nine rules are marked as EFSA rules with their pages. Conclusions beyond the text are labelled as wiki interpretations."
+      "summary": "Checked revision 2 pp40 and 51-52, maintenance 2015 p17, 2016-2018 pp13-14 and 16, 2019 pp14-16, 2020 pp10-11, 2021 p9, ChemMon 2025 p33 and ChemMon 2026 pp13, 32, 41, 37, 45-46, 54, 98, 117, 134 and 137, and the MTX 17.2 terms. Nine rules are marked as EFSA rules with their pages. Conclusions beyond the text are labelled as wiki interpretations."
     }
   ]
 }

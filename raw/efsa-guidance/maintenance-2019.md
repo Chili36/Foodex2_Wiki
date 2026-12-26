@@ -26,7 +26,7 @@ last_updated: "2026-12-26"
 
 ## Production Method Changes
 
-- `F21.A07RY` is no longer implicit in `A01TF` Wild goose fresh meat and is added only for animals that are wild, gathered or hunted. (2019 maintenance p14)
+- `F21.A07RY` is no longer implicit in `A01TF` Wild goose fresh meat and is added explicitly when the animal was wild, gathered or hunted. (2019 maintenance p14)
 - `F21.A0C6Y` was renamed Conventional (non-organic) production, and `F21.A18FG` Extensive (non-intensive) production was added. See [[facet-coding-rules]]. (2019 maintenance p15-16)
 
 ## Release Context

@@ -34,6 +34,8 @@ last_updated: "2026-12-26"
 
 - If the query says `glass jar`, the natural split is `F18 jar` plus `F19 glass`. (ChemMon 2026 p54-55)
 - EFSA rule: food sold without packaging can be reported as `F10.A18PX` (not packed), for example `A03ZN#F10.A18PX` for an unpacked takeaway pizza. Do not combine it with `F18` or `F19`; the ChemMon check CHEMON83 warns about that. The descriptor is recommended for plasticising agents such as phthalates. (ChemMon 2026 p45, p54, p134)
+- EFSA rule: when bisphenols are analysed, `F19` is mandatory; the ChemMon check CHEMON14 gives an error without it. For phthalates in packed food, EFSA calls `F19` crucial. (ChemMon 2026 p46, p98, p117)
+- Wiki interpretation, not EFSA text: EFSA does not say how to report bisphenols in food that was not packed. CHEMON14 requires `F19`, while CHEMON83 warns against `F19` together with `F10.A18PX`. Do not invent a packaging material; code what the source says and point out the conflict.
 - Wiki interpretation, not EFSA text: use `F10.A18PX` only when the source says that the food was not packed. Missing packaging information does not mean `not packed`.
 - If the query gives only the container shape, add only `F18`; if it gives only the material, add only `F19`. (Inference from ChemMon 2026 p54-55)
 

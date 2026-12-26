@@ -66,7 +66,8 @@ These are release-specific changes, not a substitute for current catalogue mappi
 ## Worked Signals
 
 - A search term naming a regulated raw commodity in Annex I normally stays in the raw commodity branch and should use the pesticide-valid FoodEx2 candidate that maps to `MATRIX`.
-- A processed cereal, dried pulse, juice, oil, or composite should not be recoded as a raw commodity just because pesticide legislation ultimately refers to raw primary commodities. Use the correct FoodEx2 base term and, where needed, `F27` to identify the source commodity.
+- Dry pulses are themselves raw commodities, because they are harvested dry; see [[base-term-selection]]. (2016-2018 maintenance p13-14)
+- A processed cereal, juice, oil, or composite should not be recoded as a raw commodity just because pesticide legislation ultimately refers to raw primary commodities. Use the correct FoodEx2 base term and, where needed, `F27` to identify the source commodity.
 - A plant name missing from the pesticide candidate set should be coded to the nearest valid pesticide-domain generic candidate rather than to an invented species-specific code.
 
 ## Relevant Policy

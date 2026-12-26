@@ -40,7 +40,7 @@ last_updated: "2026-12-26"
 - Acrylamide monitoring is the clearest exception to normal implicit-facet cleanup: CHEMMON12 requires explicit `F33 Legislative-classes` for acrylamide results, even when the base term already has the relevant legislative class implicitly.
 - Domoic acid in scallops has a source-provided matrix lookup. Use [[domoic-acid-scallops]] to select the exact `sampMatCode` and `sampMatText`, and include `origFishAreaCode` from FAREA wherever possible.
 - Heat-treatment reporting for furans or acrylamide can require or recommend `F17 Cooking extent`.
-- Bisphenol or phthalate analysis can require or recommend `F19 Packaging-material`.
+- Bisphenol analysis requires `F19 Packaging-material` (CHEMON14, an error when missing). Phthalate analysis relies on it for packed food; food that was not packed takes `F10.A18PX` instead. See [[packaging-facets]]. (ChemMon 2026 p45-46, p98, p117)
 - Fat-weight expression can require or recommend `F07 Fat-content`.
 - Infant or baby-food reporting can require or recommend `F23 Target-consumer` when the base term does not already make the target consumer clear.
 

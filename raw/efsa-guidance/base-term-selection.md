@@ -72,7 +72,7 @@ last_updated: "2026-12-26"
 <!-- Source: EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p10-11; EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf p9 -->
 ## Foods For Sporting People
 
-- EFSA rule: the section `A03RX` Food for sporting people was dismissed from Exposure in 2020 and from Reporting in 2021. Choose the term for the food itself: cereal bars `A00EY`, sweet bars `A0EQR`, energy drinks `A03GA`, isotonic and sport drinks `A03GB`, whey protein `A02PN` or a better match. Vitamin, mineral, carnitine and creatine supplements start from `A03SJ`, with the component in `F04` and the physical form in `F03`. (2020 maintenance p10-11; 2021 maintenance p9)
+- EFSA rule: the section `A03RX` Food for sporting people was dismissed from Exposure in 2020 and from Reporting in 2021. Choose the term for the food itself: cereal bars `A00EY`, sweet bars `A0EQR`, energy drinks `A03GA`, isotonic and sport drinks `A03GB`, and for protein products whey powder `A02PN` or a better match, such as `A02PS` for whey protein. Vitamin, mineral, carnitine and creatine supplements start from `A03SJ`, with the component in `F04` and the physical form in `F03`. (2020 maintenance p10-11; 2021 maintenance p9)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p16-19, p24-25, p47-49, p57-58; EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p11 -->
 ## Tie-Break Rules
