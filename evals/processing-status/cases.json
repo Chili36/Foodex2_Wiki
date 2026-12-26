@@ -1,0 +1,171 @@
+[
+  {
+    "id": "RAW-01",
+    "reviewed": false,
+    "input": "Carrots",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A00QH",
+    "forbidden_facets": ["F28.A07HS", "F28.A0C0S"],
+    "rationale": "The input identifies carrots and supplies no processing information. The raw commodity classification alone gives no reason to assert a treatment or its absence.",
+    "sources": ["FoodEx2 revision 2 §5.4.1 pp. 42–43, Table 21", "MTX 17.2 A00QH"]
+  },
+  {
+    "id": "RAW-02",
+    "reviewed": false,
+    "input": "Raw carrots",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A00QH",
+    "forbidden_facets": ["F28.A07HS", "F28.A0C0S"],
+    "rationale": "Wiki interpretation. Raw confirms the usual state of carrots here. The sample gives no separate reason to distinguish heat treatment.",
+    "sources": ["FoodEx2 revision 2 pp. 42–43, 47, Tables 21 and 25", "MTX 17.2 A00QH, A07HS, A0C0S"]
+  },
+  {
+    "id": "RAW-03",
+    "reviewed": false,
+    "input": "Fresh carrots",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A00QH",
+    "forbidden_facets": ["F28.A07HS", "F28.A0C0S", "F10.A166Y"],
+    "rationale": "Wiki interpretation. Fresh describes the usual form of carrots. No separate storage claim or exceptional processing status is given.",
+    "sources": ["FoodEx2 revision 2 pp. 42–43, 47, Tables 21 and 25", "MTX 17.2 A00QH, A166Y"]
+  },
+  {
+    "id": "RAW-04",
+    "reviewed": false,
+    "input": "Unprocessed carrots",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A00QH",
+    "forbidden_facets": ["F28.A0C0S", "F28.A07HS"],
+    "rationale": "Wiki interpretation. Unprocessed confirms the usual state in this consumption record. Compare STATUS-03 for a monitoring programme that asks for an explicit process descriptor.",
+    "sources": ["FoodEx2 revision 2 pp. 42–43, 47, Tables 21 and 25", "MTX 17.2 A00QH, A0C0S"]
+  },
+  {
+    "id": "RAW-05",
+    "reviewed": false,
+    "input": "Frozen carrots",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A00QH#F28.A07KQ",
+    "forbidden_facets": ["F28.A07HS", "F28.A0C0S", "F28.A07KR"],
+    "rationale": "Keep the carrot base and record freezing. The input specifies neither individual quick freezing nor heat history.",
+    "sources": ["FoodEx2 revision 2 pp. 43–44, 78, Tables 21, 22 and A2", "MTX 17.2 A00QH, A07KQ, A07KR"]
+  },
+  {
+    "id": "HERB-01",
+    "reviewed": false,
+    "input": "Fresh sage",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A00YH",
+    "forbidden_facets": ["F28.A0C0S", "F28.A07HS", "F10.A166Y"],
+    "rationale": "The catalogue scope of Sage explicitly describes a fresh aromatic herb. The fresh form needs only its base. The exception for spices usually marketed dry does not apply.",
+    "sources": ["FoodEx2 revision 2 §5.4.1 pp. 42–43, Table 21", "MTX 17.2 A00YH, A017L, A166Y"]
+  },
+  {
+    "id": "HERB-02",
+    "reviewed": false,
+    "input": "Dried sage",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A017L",
+    "forbidden_facets": ["F28.A07KG", "F28.A0C0S", "F28.A07HS"],
+    "rationale": "The derivative Sage, dry already implies sage as source commodity and drying as process. Reconstructing it as A00YH#F28.A07KG misses the dedicated derivative.",
+    "sources": ["FoodEx2 revision 2 §§5.4.1–5.4.2 pp. 42–44", "MTX 17.2 A017L implicit F27.A00YH and F28.A07KG"]
+  },
+  {
+    "id": "SPICE-01",
+    "reviewed": false,
+    "input": "Turmeric root",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A01AC",
+    "forbidden_facets": ["F28.A07KG", "F28.A0C0S", "F28.A07HS", "F28.A07LA", "F10.A166Y"],
+    "rationale": "The root is identified. No drying, fresh state, grinding or heat history is stated. The spice convention permits the base alone without inferring an actual treatment.",
+    "sources": ["FoodEx2 revision 2 §5.4.1 pp. 42–43, Table 21", "MTX 17.2 A01AC"]
+  },
+  {
+    "id": "SPICE-02",
+    "reviewed": false,
+    "input": "Dried turmeric root",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A01AC",
+    "forbidden_facets": ["F28.A07KG", "F28.A0C0S", "F28.A07HS", "F28.A07LA"],
+    "rationale": "Ordinary drying is the standard state of this spice under the marketed-dry convention. The catalogue has no implicit drying facet on A01AC. The convention explains the omission.",
+    "sources": ["FoodEx2 revision 2 §5.4.1 pp. 42–43, Table 21", "MTX 17.2 A01AC, A07KG"]
+  },
+  {
+    "id": "SPICE-03",
+    "reviewed": false,
+    "input": "Fresh turmeric root",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A01AC#F28.A0C0S",
+    "forbidden_facets": ["F28.A07HS", "F28.A07KG", "F10.A166Y"],
+    "rationale": "The fresh state is exceptional for this spice. EFSA specifies the unprocessed descriptor. No heat treatment and a qualitative freshness claim involving storage time describe different facts.",
+    "sources": ["FoodEx2 revision 2 §5.4.1 pp. 42–43, Table A2 p. 78", "MTX 17.2 A01AC, A0C0S, A07HS, A166Y"]
+  },
+  {
+    "id": "SPICE-04",
+    "reviewed": false,
+    "input": "Turmeric powder",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "expected_code": "A01AC#F28.A07LA",
+    "forbidden_facets": ["F03.A06JD", "F28.A07KG", "F28.A0C0S", "F28.A07HS"],
+    "rationale": "Follow EFSA's specific turmeric powder example. Keep the root base and express grinding. There is no separate information about heat treatment.",
+    "sources": ["EFSA IDATA reply - turmeric powder.txt, supplied 2026-08-01", "FoodEx2 revision 2 Table 22 p. 44", "MTX 17.2 A01AC, A07LA"]
+  },
+  {
+    "id": "STATUS-01",
+    "reviewed": false,
+    "input": "Carrot juice, never heat-treated",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "context": {"purpose": "Compare heat-treated and never-heat-treated samples."},
+    "expected_code": "A03CK#F28.A07HS",
+    "forbidden_facets": ["F28.A0C0S", "F28.A07LN"],
+    "rationale": "The derivative Juice, carrot already implies juicing. Its heat history is independent and matters to this comparison. Record the explicit absence of heat treatment.",
+    "sources": ["FoodEx2 revision 2 §5.4.2 p. 44, Tables 25 and A2 pp. 47, 78", "MTX 17.2 A03CK implicit F27.A00QH and F28.A07LN, A07HS"]
+  },
+  {
+    "id": "STATUS-02",
+    "reviewed": false,
+    "input": "Uncooked meatballs, never heat-treated",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "context": {"purpose": "Compare heat-treated and never-heat-treated samples."},
+    "expected_code": "A03XG#F28.A07HS",
+    "forbidden_facets": ["F28.A0C0S", "F28.A0BA1"],
+    "rationale": "The composite Meat balls covers the dish and leaves heat history open. The source explicitly confirms that the product has never been heated.",
+    "sources": ["FoodEx2 revision 2 Tables 25 and A2 pp. 47, 78", "MTX 17.2 A03XG implicit F04.A0EYH, A07HS"]
+  },
+  {
+    "id": "STATUS-03",
+    "reviewed": false,
+    "input": "Unprocessed carrots sampled for chlorate monitoring",
+    "reporting_domain": "contaminants",
+    "target_hierarchy": "report",
+    "context": {"paramCode": {"base": "RF-00000015-CHE"}},
+    "expected_code": "A00QH#F28.A0C0S",
+    "forbidden_facets": ["F28.A07HS", "F28.A0C0R"],
+    "rationale": "Follow the ChemMon recommendation for chlorates. The sample explicitly states unprocessed and supplies no more specific treatment. Missing F28 triggers a CHEMON19 warning.",
+    "sources": ["ChemMon 2026 Table 8 p. 97, CHEMON19 p. 118", "FoodEx2 revision 2 Table A2 p. 78", "MTX 17.2 A00QH, A0C0S"]
+  },
+  {
+    "id": "STATUS-04",
+    "reviewed": false,
+    "input": "Ground turmeric root, never heat-treated",
+    "reporting_domain": "consumption",
+    "target_hierarchy": "expo",
+    "context": {"purpose": "Compare heat-treated and never-heat-treated samples."},
+    "expected_code": "A01AC#F28.A07LA$F28.A07HS",
+    "forbidden_facets": ["F28.A0C0S", "F28.A07KG", "F03.A06JD"],
+    "rationale": "Grinding and the explicit absence of heat are compatible and independently relevant. Preserve both descriptors. Unheated alone cannot establish unprocessed status.",
+    "sources": ["FoodEx2 revision 2 pp. 43–44, 47, 78, Tables 21, 22, 25 and A2", "MTX 17.2 F28 repeatability, A01AC, A07LA, A07HS"]
+  }
+]

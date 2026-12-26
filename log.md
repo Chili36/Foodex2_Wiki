@@ -1,9 +1,14 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-25"
+last_updated: "2026-12-26"
 ---
 
 # Log
+
+## [2026-12-26] maintenance | Processing status and fresh herbs (#95)
+
+- Clarified when a normal status adds no new information. Kept no heat treatment distinct from domain-defined unprocessed status. Retained the reporting caveat for dry camomile and the recommendation under CHEMON19.
+- Put the decision and the fresh sage and turmeric contrasts in prompt-visible sections. Added [catalogue checks](reports/issue-95/catalogue.md) and [15 proposed coding cases](evals/processing-status/README.md) for review.
 
 ## [2026-12-25] maintenance | A stated `raw` on a raw commodity, and the fresh sage example (#95)
 
