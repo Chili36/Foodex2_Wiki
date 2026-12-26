@@ -102,7 +102,8 @@ Use this table to map an explicit descriptor candidate to the correct `Fxx` fami
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p51-52; EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016-2018.pdf p18; MTX 17.2 implicit facets -->
 ## Light And Diet Products
 
-- EFSA rule: products sold as `light`, `diet` or `zero` alternatives, with less sugar or fat than the standard product, are reported with `F10.A0CRG` (light). What distinguishes them is the reduced caloric content. (EFSA guidance p51)
+- EFSA rule: no-sugar, low-sugar and reduced-fat alternatives of a standard product are reported with `F10.A0CRG` (light). They are often called `light`, `diet` or `zero`, and what distinguishes them is the reduced caloric content. (EFSA guidance p51)
+- Wiki interpretation, not EFSA text: a low-fat, low-sugar or sugar-free version of a product that normally contains more fat or sugar counts as such an alternative, even when the source does not say `light` or mention calories. Low-fat yoghurt therefore takes `F10.A0CRG` with `F10.A077C`.
 - EFSA rule: the other descriptors say how the calories were reduced, and should not be reported for these products without `F10.A0CRG`. They include `F10.A077C` low fat, `F10.A077D` fat free, `F10.A077H` skimmed, `F10.A077K` without added sugar, `F10.A077M` low or reduced sugar and `F10.A077L` sugar free. Name the sweetener in `F08` when it is known; EFSA calls this particularly important. (EFSA guidance p51-52)
 - Some groups already carry `F10.A0CRG`, for example `A03FV`, `A03FX` and `A044Y`. Do not repeat it there. (EFSA guidance p51; MTX 17.2)
 - Wiki interpretation, not EFSA text: EFSA bases the rule on reduced calories but also lists the lactose descriptors in the same table. A product that is only lactose free or low in lactose is not a light product, so it takes `F10.A0CQD` or `F10.A0B8N` without `F10.A0CRG`.

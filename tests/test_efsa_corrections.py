@@ -39,6 +39,7 @@ def test_each_efsa_rule_reaches_the_coder_and_is_labelled(page, fragments):
 @pytest.mark.parametrize("page,fragment", [
     ("facet-coding-rules.md", "lactose free"),
     ("facet-coding-rules.md", "naturally low in fat"),
+    ("facet-coding-rules.md", "even when the source does not say"),
     ("facet-coding-rules.md", "game species name alone"),
     ("packaging-facets.md", "Do not invent a packaging material"),
     ("packaging-facets.md", "Missing packaging information"),
