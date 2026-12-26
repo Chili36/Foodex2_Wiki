@@ -15,7 +15,7 @@ related:
   - "[[facet-coding-rules]]"
   - "[[code-string-format]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-24"
+last_updated: "2026-12-26"
 ---
 
 # FoodEx2 Overview
@@ -71,7 +71,7 @@ Read these roles with [[base-term-selection]]: choose the correct food type firs
 ## Worked Examples
 
 - Before: `orange nectar`. After: `A03BG`. A valid FoodEx2 code can be only the base term when no extra detail is needed. (EFSA guidance p40)
-- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. The same base term becomes more specific through added facets. (EFSA guidance p40)
+- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. The same base term becomes more specific through added facets. (EFSA guidance p40) The example shows the format; for light products see [[facet-coding-rules]].
 - Before: `quinoa flour` when no dedicated term exists. After: `A04KS#F27.A000R`. Use the nearest generic base term plus the origin facet to recover the missing specificity. The 2015 example also had `F26.A07XE`, which is no longer added when an origin facet specifies the food. See [[base-term-selection]]. (EFSA guidance p48; Training p6; 2020 maintenance p11)
 
 ## Relevant Policy

@@ -1,0 +1,590 @@
+[
+ {
+  "id": "LIGHT-P1",
+  "change": "light",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Sugar-free orange nectar",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A03BG#F10.A0CRG$F10.A077L",
+  "forbidden_facets": [],
+  "rationale": "A no-sugar alternative is a light product; sugar free only says how.",
+  "sources": [
+   "FoodEx2 revision 2 (2015) p51-52"
+  ]
+ },
+ {
+  "id": "LIGHT-P2",
+  "change": "light",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Low-fat plain yoghurt from cow's milk",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A02NG#F10.A0CRG$F10.A077C",
+  "forbidden_facets": [],
+  "rationale": "A reduced-fat alternative is a light product; low fat only says how.",
+  "sources": [
+   "FoodEx2 revision 2 (2015) p51-52"
+  ]
+ },
+ {
+  "id": "LIGHT-P3",
+  "change": "light",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Diet orange nectar, reduced calorie, sugar free",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A03BG#F10.A0CRG$F10.A077L",
+  "forbidden_facets": [],
+  "rationale": "Reduced calories are stated outright.",
+  "sources": [
+   "FoodEx2 revision 2 (2015) p51-52"
+  ]
+ },
+ {
+  "id": "LIGHT-N1",
+  "change": "light",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Low-fat mayonnaise",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A044Y",
+  "forbidden_facets": [
+   "F10.A0CRG",
+   "F10.A077C"
+  ],
+  "rationale": "The group already carries both descriptors.",
+  "sources": [
+   "FoodEx2 revision 2 (2015) p51-52",
+   "MTX 17.2 A044Y"
+  ]
+ },
+ {
+  "id": "LIGHT-N2",
+  "change": "light",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Lactose-free cow's milk",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A02LV#F10.A0CQD",
+  "forbidden_facets": [
+   "F10.A0CRG"
+  ],
+  "rationale": "Lactose free is not a reduced-calorie claim. Wiki interpretation.",
+  "sources": [
+   "FoodEx2 revision 2 (2015) p51-52"
+  ]
+ },
+ {
+  "id": "LIGHT-N3",
+  "change": "light",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Lean fresh pork",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A01RG#F10.A077C",
+  "forbidden_facets": [
+   "F10.A0CRG"
+  ],
+  "rationale": "Lean meat is naturally low in fat, not a light product. Wiki interpretation.",
+  "sources": [
+   "MTX 17.2 A077C"
+  ]
+ },
+ {
+  "id": "POTATO-P1",
+  "change": "potato",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Boiled potatoes",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A00ZT#F28.A07GL",
+  "forbidden_facets": [],
+  "rationale": "Boiling does not create a new nature; A011P is dismissed.",
+  "sources": [
+   "FoodEx2 maintenance 2015 p17",
+   "FoodEx2 maintenance 2016-2018 p16 Table 7"
+  ]
+ },
+ {
+  "id": "POTATO-P2",
+  "change": "potato",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Baked potatoes",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A00ZT#F28.A07GX",
+  "forbidden_facets": [],
+  "rationale": "A011R is dismissed; its scope note gives this code.",
+  "sources": [
+   "FoodEx2 maintenance 2015 p17",
+   "FoodEx2 maintenance 2016-2018 p16 Table 7",
+   "MTX 17.2 A011R"
+  ]
+ },
+ {
+  "id": "POTATO-N1",
+  "change": "potato",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "French fries",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A0BYV",
+  "forbidden_facets": [
+   "F28.A07GR"
+  ],
+  "rationale": "French fries keep their own group, which already carries cutting and frying.",
+  "sources": [
+   "MTX 17.2 A0BYV"
+  ]
+ },
+ {
+  "id": "PULSE-P1",
+  "change": "pulses",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Dry chickpeas",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A013M",
+  "forbidden_facets": [
+   "F28.A07KG"
+  ],
+  "rationale": "Pulses are harvested dry; the dry term is a raw commodity with implicit drying.",
+  "sources": [
+   "FoodEx2 maintenance 2016-2018 p13-14 Table 5"
+  ]
+ },
+ {
+  "id": "PULSE-P2",
+  "change": "pulses",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Boiled dry lentils",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A013Q#F28.A07GL",
+  "forbidden_facets": [
+   "F28.A07KG"
+  ],
+  "rationale": "The dry term is a raw commodity, so boiling is added to it.",
+  "sources": [
+   "FoodEx2 maintenance 2016-2018 p13-14 Table 5",
+   "FoodEx2 revision 2 (2015) p43-44 Table 22"
+  ]
+ },
+ {
+  "id": "PULSE-P3",
+  "change": "pulses",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Dry lentils, sampled for pesticide residues",
+  "reporting_domain": "pesticides",
+  "target_hierarchy": "report",
+  "expected_code": "A013Q",
+  "forbidden_facets": [
+   "F28.A07KG"
+  ],
+  "rationale": "The pesticide domain uses the same raw commodity.",
+  "sources": [
+   "FoodEx2 maintenance 2016-2018 p13-14 Table 5"
+  ]
+ },
+ {
+  "id": "PULSE-N1",
+  "change": "pulses",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Dried apricots",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A01MD",
+  "forbidden_facets": [
+   "F28.A07KG"
+  ],
+  "rationale": "Fruit dried after harvest is still a derivative.",
+  "sources": [
+   "FoodEx2 revision 2 (2015) p42 Table 21"
+  ]
+ },
+ {
+  "id": "PULSE-N2",
+  "change": "pulses",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Canned lentils",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A01BD",
+  "forbidden_facets": [
+   "F28.A0BYP"
+  ],
+  "rationale": "Canning has its own derivative group.",
+  "sources": [
+   "MTX 17.2 A01BD"
+  ]
+ },
+ {
+  "id": "WILD-P1",
+  "change": "wild",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Fresh meat from a hunted wild goose",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A01TF#F21.A07RY",
+  "forbidden_facets": [],
+  "rationale": "Wild is no longer implicit in A01TF and the source says hunted.",
+  "sources": [
+   "FoodEx2 maintenance 2019 p14"
+  ]
+ },
+ {
+  "id": "WILD-P2",
+  "change": "wild",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Lingonberries gathered in the wild",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A01FL#F21.A07RY",
+  "forbidden_facets": [],
+  "rationale": "The descriptor also covers plants gathered in the wild.",
+  "sources": [
+   "MTX 17.2 A07RY"
+  ]
+ },
+ {
+  "id": "WILD-N1",
+  "change": "wild",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Fresh red deer meat",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A01SC",
+  "forbidden_facets": [
+   "F21.A07RY"
+  ],
+  "rationale": "The species name alone does not show that the animal was wild. Wiki interpretation.",
+  "sources": [
+   "FoodEx2 maintenance 2019 p14"
+  ]
+ },
+ {
+  "id": "PROD-P1",
+  "change": "production",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Conventionally grown (non-organic) carrots",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A00QH#F21.A0C6Y",
+  "forbidden_facets": [
+   "F21.A18FG"
+  ],
+  "rationale": "Conventional in the sense of non-organic.",
+  "sources": [
+   "FoodEx2 maintenance 2019 p15-16"
+  ]
+ },
+ {
+  "id": "PROD-P2",
+  "change": "production",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Fresh beef from extensive (non-intensive) farming",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A01QX#F21.A18FG",
+  "forbidden_facets": [
+   "F21.A0C6Y"
+  ],
+  "rationale": "Extensive has its own descriptor since 2019. The scope note of A01QX names beef.",
+  "sources": [
+   "FoodEx2 maintenance 2019 p15-16"
+  ]
+ },
+ {
+  "id": "PROD-N1",
+  "change": "production",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Organic carrots",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A00QH#F21.A07SE",
+  "forbidden_facets": [
+   "F21.A0C6Y",
+   "F21.A18FG"
+  ],
+  "rationale": "Organic is a third, separate descriptor.",
+  "sources": [
+   "MTX 17.2 A07SE"
+  ]
+ },
+ {
+  "id": "SPORT-P1",
+  "change": "sports",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Isotonic drink for athletes",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A03GB",
+  "forbidden_facets": [],
+  "rationale": "The sports section is dismissed; choose the food itself.",
+  "sources": [
+   "FoodEx2 maintenance 2020 p10-11",
+   "FoodEx2 maintenance 2021 p9"
+  ],
+  "also_accepted": [
+   "A03GB#F23.A07TS"
+  ]
+ },
+ {
+  "id": "SPORT-P2",
+  "change": "sports",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Whey protein powder for athletes",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A02PS#F03.A06JD",
+  "forbidden_facets": [],
+  "rationale": "EFSA maps the dismissed protein group to whey powder or a better match. A02PS is protein isolated from whey.",
+  "sources": [
+   "FoodEx2 maintenance 2020 p10-11",
+   "FoodEx2 maintenance 2021 p9",
+   "ChemMon 2026 p37",
+   "MTX 17.2 A02PS"
+  ],
+  "also_accepted": [
+   "A02PS#F03.A06JD$F23.A07TS"
+  ]
+ },
+ {
+  "id": "SPORT-P3",
+  "change": "sports",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Creatine supplement for athletes, powder",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A03SJ#F03.A06JD$F04.A0F4P",
+  "forbidden_facets": [],
+  "rationale": "Coded as any other food supplement, starting from the section A03SJ, with component and form. A03SV Other common supplements is in that section.",
+  "sources": [
+   "FoodEx2 maintenance 2020 p10-11",
+   "FoodEx2 maintenance 2021 p9"
+  ],
+  "also_accepted": [
+   "A03SJ#F03.A06JD$F04.A0F4P$F23.A07TS",
+   "A03SV#F03.A06JD$F04.A0F4P",
+   "A03SV#F03.A06JD$F04.A0F4P$F23.A07TS"
+  ]
+ },
+ {
+  "id": "SPORT-N2",
+  "change": "sports",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Whey powder",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A02PN",
+  "forbidden_facets": [
+   "F03.A06JD",
+   "F23.A07TS"
+  ],
+  "rationale": "Ordinary whey powder is not whey protein; the powder form is implicit.",
+  "sources": [
+   "MTX 17.2 A02PN"
+  ]
+ },
+ {
+  "id": "SPORT-N1",
+  "change": "sports",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Energy drink",
+  "reporting_domain": "consumption",
+  "target_hierarchy": "expo",
+  "expected_code": "A03GA",
+  "forbidden_facets": [
+   "F23.A07TS"
+  ],
+  "rationale": "An ordinary energy drink; no sporting consumer is stated.",
+  "sources": [
+   "FoodEx2 maintenance 2020 p10-11",
+   "FoodEx2 maintenance 2021 p9"
+  ]
+ },
+ {
+  "id": "PACK-P1",
+  "change": "not-packed",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Takeaway pizza, not packed, sampled for phthalates",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A03ZN#F10.A18PX",
+  "forbidden_facets": [],
+  "rationale": "EFSA example.",
+  "sources": [
+   "ChemMon 2026 p54",
+   "ChemMon 2026 p134 CHEMON83"
+  ]
+ },
+ {
+  "id": "PACK-N1",
+  "change": "not-packed",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Takeaway pizza packed in a box of laminated paper-plastic foil, sampled for phthalates",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A03ZN#F18.A07NL$F19.A07PN",
+  "forbidden_facets": [
+   "F10.A18PX"
+  ],
+  "rationale": "EFSA example of the packed case.",
+  "sources": [
+   "ChemMon 2026 p54",
+   "ChemMon 2026 p134 CHEMON83"
+  ]
+ },
+ {
+  "id": "PACK-N2",
+  "change": "not-packed",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Pizza, sampled for phthalates",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A03ZN",
+  "forbidden_facets": [
+   "F10.A18PX"
+  ],
+  "rationale": "Missing packaging information does not mean not packed. Wiki interpretation.",
+  "sources": [
+   "ChemMon 2026 p54",
+   "ChemMon 2026 p134 CHEMON83"
+  ]
+ },
+ {
+  "id": "PACK-N3",
+  "change": "not-packed",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Orange juice in a plastic bottle, sampled for bisphenol A",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A03AM#F18.A07NM$F19.A07PR",
+  "forbidden_facets": [
+   "F10.A18PX"
+  ],
+  "rationale": "Packed food keeps F18 and F19; F19 is mandatory for bisphenols.",
+  "sources": [
+   "ChemMon 2026 p98",
+   "ChemMon 2026 p117 CHEMON14"
+  ]
+ },
+ {
+  "id": "COPPER-P1",
+  "change": "copper",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Potatoes, analysed without peel for copper",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A00ZT#F20.A07QF",
+  "forbidden_facets": [
+   "F20.A07QE"
+  ],
+  "rationale": "Contaminants preparation, as stated in the source.",
+  "sources": [
+   "ChemMon 2026 p41",
+   "ChemMon 2026 p137 CHEMON90_a"
+  ]
+ },
+ {
+  "id": "COPPER-P2",
+  "change": "copper",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Potatoes, analysed with peel for copper residues",
+  "reporting_domain": "pesticides",
+  "target_hierarchy": "report",
+  "expected_code": "A00ZT#F20.A07QE",
+  "forbidden_facets": [
+   "F20.A07QF"
+  ],
+  "rationale": "Pesticide preparation, as stated in the source.",
+  "sources": [
+   "ChemMon 2026 p41",
+   "ChemMon 2026 p137 CHEMON90_a"
+  ]
+ },
+ {
+  "id": "COPPER-N1",
+  "change": "copper",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Potatoes, sampled for cadmium",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A00ZT",
+  "forbidden_facets": [
+   "F20.A07QF",
+   "F20.A07QE"
+  ],
+  "rationale": "The preparation table is for copper only.",
+  "sources": [
+   "ChemMon 2026 p41",
+   "ChemMon 2026 p137 CHEMON90_a"
+  ]
+ },
+ {
+  "id": "FEED-P1",
+  "change": "undecided-use",
+  "kind": "positive",
+  "reviewed": false,
+  "input": "Barley grain, not yet declared as food or feed",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A000P",
+  "forbidden_facets": [],
+  "rationale": "Undecided samples are reported as food.",
+  "sources": [
+   "ChemMon 2025 p33",
+   "ChemMon 2026 p32"
+  ]
+ },
+ {
+  "id": "FEED-N1",
+  "change": "undecided-use",
+  "kind": "negative",
+  "reviewed": false,
+  "input": "Barley grain intended for animal feed",
+  "reporting_domain": "contaminants",
+  "target_hierarchy": "report",
+  "expected_code": "A05CR",
+  "forbidden_facets": [],
+  "rationale": "The use is stated, so the feed term applies.",
+  "sources": [
+   "ChemMon 2025 p33",
+   "ChemMon 2026 p32",
+   "MTX 17.2 A05CR"
+  ]
+ }
+]

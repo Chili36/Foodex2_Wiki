@@ -7,7 +7,7 @@ related:
   - "[[foodex2-overview]]"
   - "[[base-term-selection]]"
   - "[[process-facets]]"
-last_updated: "2026-08-01"
+last_updated: "2026-12-26"
 ---
 
 # Maintenance 2015
@@ -30,6 +30,7 @@ last_updated: "2026-08-01"
 
 - Term inventory and placement changed almost immediately after revision 2, even though the underlying logic stayed stable.
 - Some apparent base terms were found inconsistent with system logic and should be replaced by a raw term plus process facet pattern. This is a separate issue from the marketed-dry exception above. (2015 maintenance p17-18)
+- `A011P` Potato boiled was one of them: boiled potatoes are `A00ZT#F28.A07GL`. See [[process-facets]]. (2015 maintenance p17)
 
 ## Release Context
 

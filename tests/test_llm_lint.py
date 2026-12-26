@@ -74,6 +74,7 @@ def test_lint_payload_includes_doctor_report_and_prompt_projection() -> None:
         root=REPO_ROOT,
         page_names=["facet-coding-rules.md"],
         focus="F09 examples",
+        max_page_chars=20000,
     )
 
     assert payload["focus"] == "F09 examples"

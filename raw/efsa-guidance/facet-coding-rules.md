@@ -8,6 +8,8 @@ select_when: >-
   animal sampling or fortification — keeping only
   the few descriptors that add information the base term lacks.
 sources:
+  - "EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf"
+  - "EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016-2018.pdf"
   - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
@@ -21,7 +23,7 @@ related:
   - "[[ingredient-facets]]"
   - "[[packaging-facets]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-24"
+last_updated: "2026-12-26"
 ---
 
 # Facet Coding Rules
@@ -49,7 +51,7 @@ Use this table to map an explicit descriptor candidate to the correct `Fxx` fami
 | `F07` | Fat content | Fat-content expression when the reporting context or result basis needs it. |
 | `F08` | Sweetening agent | Non-sugar sweetener used in a sweetened product, when known and relevant. |
 | `F09` | Fortification component | Added enrichment or fortification component, such as calcium in a fortified product. |
-| `F10` | Qualitative information | Qualitative descriptors such as light, sugar-free, lactose-free, or similar non-process attributes. |
+| `F10` | Qualitative information | Qualitative descriptors such as light, sugar-free, lactose-free, or similar non-process attributes. Reduced-calorie products need `F10.A0CRG`; see Light And Diet Products below. |
 | `F11` | Alcohol content | Alcohol-content expression for alcoholic beverages when the exact or labelled alcohol percentage matters. |
 | `F12` | Dough/mass | Dough or mass characteristics of bakery products when not already implicit. |
 | `F17` | Cooking extent | Heat-treatment or cooking-extent detail when a domain rule asks for it, for example furans or acrylamide reporting. |
@@ -97,11 +99,30 @@ Use this table to map an explicit descriptor candidate to the correct `Fxx` fami
 
 - Some facets have applicability boundaries rather than a reporting-domain restriction: `F24` can apply to all food types when intended use must be represented, while `F25` applies to composite foods. `F29-F32` remain animal-domain facets and `F33` remains legislation-oriented. When those domain overlays matter, continue with [[chemical-monitoring-foodex2]], the relevant reporting-domain page, and [[domain-specific-validation]]. (EFSA guidance p35-36; FoodEx2 maintenance 2016-2018 p18 Table 8)
 
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p51-52; EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016-2018.pdf p18; MTX 17.2 implicit facets -->
+## Light And Diet Products
+
+- EFSA rule: no-sugar, low-sugar and reduced-fat alternatives of a standard product are reported with `F10.A0CRG` (light). They are often called `light`, `diet` or `zero`, and what distinguishes them is the reduced caloric content. (EFSA guidance p51)
+- Wiki interpretation, not EFSA text: a low-fat, low-sugar or sugar-free version of a product that normally contains more fat or sugar counts as such an alternative, even when the source does not say `light` or mention calories. Low-fat yoghurt therefore takes `F10.A0CRG` with `F10.A077C`.
+- EFSA rule: the other descriptors say how the calories were reduced, and should not be reported for these products without `F10.A0CRG`. They include `F10.A077C` low fat, `F10.A077D` fat free, `F10.A077H` skimmed, `F10.A077K` without added sugar, `F10.A077M` low or reduced sugar and `F10.A077L` sugar free. Name the sweetener in `F08` when it is known; EFSA calls this particularly important. (EFSA guidance p51-52)
+- Some groups already carry `F10.A0CRG`, for example `A03FV`, `A03FX` and `A044Y`. Do not repeat it there. (EFSA guidance p51; MTX 17.2)
+- Wiki interpretation, not EFSA text: EFSA bases the rule on reduced calories but also lists the lactose descriptors in the same table. A product that is only lactose free or low in lactose is not a light product, so it takes `F10.A0CQD` or `F10.A0B8N` without `F10.A0CRG`.
+- Wiki interpretation, not EFSA text: a food that is naturally low in fat or sugar is not a light product. `F10.A077C` covers `naturally or reduced`, so lean meat takes it without `F10.A0CRG`.
+- Wiki interpretation, not EFSA text: the orange nectar example on p40 has `sugar free` without `F10.A0CRG`. It illustrates the code format; for coding, follow the rule on p51.
+
+<!-- Source: EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf p14-16; ChemMon 2026 p54; MTX 17.2 A07RY -->
+## Wild, Conventional And Extensive Production
+
+- EFSA rule: for game meat, add `F21.A07RY` (wild, gathered or hunted) explicitly when the animal was wild or hunted, and do not add it when the animal was farmed or raised. It is no longer implicit in `A01TF` Wild goose fresh meat, because meat of game geese that were not wild is coded there too. (2019 maintenance p14; ChemMon 2026 p54)
+- `F21.A07RY` also covers plants: its scope note says that the animal or plant grew in wild conditions and was gathered or collected. Use it for berries or mushrooms gathered in the wild. (MTX 17.2 A07RY)
+- Wiki interpretation, not EFSA text: a game species name alone, such as deer or pheasant, does not show that the animal was wild. Look for wording such as `wild`, `hunted` or `shot`.
+- EFSA rule: `conventional` has two meanings with separate descriptors. `F21.A0C6Y` means non-organic production. `F21.A18FG` means extensive, non-intensive production. (2019 maintenance p15-16)
+
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p40, p47-48; EFSA Supporting Publications - 2026 -  - Chemical monitoring reporting guidance  2026 data collection.pdf p33-36 -->
 ## Worked Examples
 
 - Before: `orange nectar`. After: `A03BG`. No extra facets are needed when the base term already captures the intended level of detail. (EFSA guidance p40)
-- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. Add only the extra descriptors that are not implicit in `A03BG`. (EFSA guidance p40)
+- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. Add only the extra descriptors that are not implicit in `A03BG`. (EFSA guidance p40) This is the example as EFSA printed it; under Light And Diet Products above, a sugar-free nectar also takes `F10.A0CRG`.
 - Before: `cow hair sample` in VMPR. After: `A0C60#F02.A0ESP$F01.A057E`. In this special domain case, explicit `F02` and `F01` are required because the base term is intentionally generic. (ChemMon 2026 p36)
 
 ## Relevant Policy

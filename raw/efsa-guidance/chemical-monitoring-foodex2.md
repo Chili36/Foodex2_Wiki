@@ -22,7 +22,7 @@ related:
   - "[[maintenance-2024]]"
   - "[[domain-specific-validation]]"
   - "[[vmpr-legislative-mapping]]"
-last_updated: "2026-09-30"
+last_updated: "2026-12-26"
 ---
 
 # FoodEx2 In Chemical Monitoring
@@ -45,6 +45,7 @@ last_updated: "2026-09-30"
 
 ## General Rules
 
+- EFSA rule: if the sample is not yet declared or intended for use as either food or feed, report it as food. (ChemMon 2025 p33; ChemMon 2026 p32)
 - A base term is always mandatory. If implicit facets are enough, a base-term-only code is valid. The baseline rule set for that is still [[facet-coding-rules]]. (ChemMon 2025 p33; ChemMon 2026 p33)
 - Explicit facets should only add information not already covered by implicit facets. The default logic is the same as [[implicit-vs-explicit-facets]], even when ChemMon later adds reporting exceptions. (ChemMon 2025 p33; ChemMon 2026 p33)
 - For downstream legal grouping, EFSA uses both base terms and facets, including implicit ones. (ChemMon 2025 p33)

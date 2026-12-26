@@ -6,7 +6,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2020]]"
   - "[[maintenance-2022]]"
-last_updated: "2026-04-05"
+last_updated: "2026-12-26"
 ---
 
 # Maintenance 2021
@@ -16,6 +16,7 @@ last_updated: "2026-04-05"
 
 - EFSA added 91 new terms in 2021. Key additions served Avian Influenza, WGS, ASF, FAO/WHO GIFT, and smaller user requests. (2021 maintenance p3)
 - 75 terms were dismissed in some hierarchies and 1 term was deprecated. Implicit facets were updated for 3 terms. (2021 maintenance p3)
+- Food for sporting people was dismissed from Reporting as well. See [[base-term-selection]]. (2021 maintenance p9)
 - The `Birds (as animal)` section continued to expand, and `F02 Part-nature` gained 15 new terms for WGS and ASF-related coding. (2021 maintenance p3-4)
 
 ## Mapping Changes

@@ -5,6 +5,12 @@ last_updated: "2026-12-26"
 
 # Log
 
+## [2026-12-26] maintenance | Remaining EFSA corrections (#90, #91)
+
+- Added or corrected nine rules, each marked `EFSA rule:` with its page: light products need `F10.A0CRG`; boiled and baked potato are raw potato with the process, since their groups are dismissed; dry pulses are raw commodities; `F21.A07RY` is explicit for wild game; conventional and extensive production are separate descriptors; foods for sporting people are coded as the food itself; `F10.A18PX` for food that is not packed, and when `F19` is required; sample preparation for copper in the two domains; a sample not yet declared as food or feed is reported as food.
+- Conclusions that EFSA does not state are marked `Wiki interpretation, not EFSA text:`. They cover low-fat and sugar-free versions that are not called light, lactose-free and naturally lean products, bisphenols in unpacked food, game species names, missing packaging information, copper samples prepared in another way, and the orange nectar example.
+- Added [34 proposed coding cases](evals/efsa-corrections/README.md), positive and negative for each rule. Selection hints, retrieval and policy are unchanged. The meaning of term type `n` is handled separately.
+
 ## [2026-12-26] maintenance | Processing status and fresh herbs (#95)
 
 - Clarified when a normal status adds no new information. Kept no heat treatment distinct from domain-defined unprocessed status. Retained the reporting caveat for dry camomile and the recommendation under CHEMON19.
