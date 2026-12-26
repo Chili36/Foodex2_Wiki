@@ -7,6 +7,8 @@ select_when: >-
   dominant-ingredient precedence, and a generic fallback plus origin facet when
   the exact term is missing.
 sources:
+  - "EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf"
+  - "EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016-2018.pdf"
   - "reports/issue-95/catalogue.md"
   - "EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf"
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
@@ -63,8 +65,14 @@ last_updated: "2026-12-26"
 
 - Products normally available both fresh and dried, including culinary herbs, use a raw commodity for the fresh form and a derivative for the dried form. Fresh sage is `A00YH`. Use `A017L` Sage, dry for dried sage. Its implicit drying already describes the treatment.
 - Normally dry or semi-dry spices and herbal infusion materials remain raw commodities regardless of ordinary drying. Turmeric root is `A01AC` when dried or when no state is stated. For fresh turmeric root, report the exceptional fresh state with `A01AC#F28.A0C0S`. The qualitative descriptor `F10.A166Y` cannot replace the prescribed process facet. (EFSA guidance p42-43)
+- EFSA rule: dry pulses such as lentils, chickpeas and dry beans are raw commodities, not derivatives, because they are harvested dry from the plant and not dried from fresh legumes. Use the dry term, for example `A013M` Chickpeas (dry). Its drying is implicit. Fresh legumes have their own raw terms, such as `A012J` Garden peas (without pods). (2016-2018 maintenance p13-14)
 - *Camellia sinensis* follows the ordinary distinction. Fresh tea leaves are raw, while dried or fermented tea leaves are derivatives. `A04KK` is scoped to *Camellia sinensis*, excluding other herbal infusion materials. (2015 maintenance p15)
 - ChemMon 2026 p53 shows dry camomile flowers as `A0D9D#F28.A07KG` and calls the dried product unprocessed. Keep this reporting example in context. It does not establish a general requirement to add drying to all infusion materials.
+
+<!-- Source: EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p10-11; EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf p9 -->
+## Foods For Sporting People
+
+- EFSA rule: the section `A03RX` Food for sporting people was dismissed from Exposure in 2020 and from Reporting in 2021. Choose the term for the food itself: cereal bars `A00EY`, sweet bars `A0EQR`, energy drinks `A03GA`, isotonic and sport drinks `A03GB`, whey protein `A02PN` or a better match. Vitamin, mineral, carnitine and creatine supplements start from `A03SJ`, with the component in `F04` and the physical form in `F03`. (2020 maintenance p10-11; 2021 maintenance p9)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p16-19, p24-25, p47-49, p57-58; EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p11 -->
 ## Tie-Break Rules

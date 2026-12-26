@@ -17,12 +17,12 @@ related:
   - "[[domain-specific-validation]]"
   - "[[facet-coding-rules]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-09-30"
+last_updated: "2026-12-26"
 ---
 
 # FoodEx2 In Contaminants Monitoring
 
-<!-- Source: ChemMon 2026 FoodEx2 mapping section; ChemMon 2026 Table 8 introduction; ChemMon 2026 CHEMMON12; ChemMon 2026 copper sample preparation examples -->
+<!-- Source: ChemMon 2026 FoodEx2 mapping section; ChemMon 2026 Table 8 introduction; ChemMon 2026 CHEMMON12; ChemMon 2026 p13, p41, p137 copper sample preparation -->
 ## Use Only When Contaminants Context Is Active
 
 - This page is a conditional domain overlay. Use it when the request, reporting context, legal reference, parameter hierarchy, or candidate collection indicates contaminants monitoring.
@@ -63,7 +63,19 @@ These recommendations apply only to the named substance and matrix context. They
 
 ## Pesticide Contrast
 
-- Some contaminant and pesticide cases use different sample-preparation facets for the same matrix. For copper, contaminants examples include without peel, without shell, without stone, kernels without cob, roasted coffee beans, muscle with fat, and washed plant products.
+- EFSA rule: copper results (`RF-0102-001-PPP`) carry a facet for how the sample was prepared, and the preparation differs between the two domains. CHEMON90_a warns when both `F20` and `F28` are missing, and becomes an error in 2027. (ChemMon 2026 p13, p41, p137)
+
+| Copper in | Contaminants | Pesticide residues |
+| --- | --- | --- |
+| Citrus, potatoes, and miscellaneous fruits and cucurbits with inedible peel | without peel `F20.A07QF` | with peel `F20.A07QE` |
+| Chestnuts | without shell `F20.A07QD` | with shell `F20.A07QC` |
+| Stone fruits | without stone `F20.A07QK` | with stone `F20.A07QJ` |
+| Sweet corn | kernels without cob `F20.A07RF` | kernels with cob `F20.A07RE` |
+| Coffee beans | roasted `F28.A07GY` | green beans |
+| Muscle of animal origin | with fat `F20.A0F4T` | trimmable fat removed `F20.A0F4V` |
+| Other fruits, vegetables and fungi | washed `F28.A07JG` | not washed, no code |
+
+- Wiki interpretation, not EFSA text: the facet records what was done to the sample. If the source states a different preparation, code what it states. The table is for copper only.
 - These contrasts are domain-specific. If the domain is contaminants, do not borrow pesticide preparation assumptions merely because the substance also appears in pesticide legislation.
 
 ## Worked Signals

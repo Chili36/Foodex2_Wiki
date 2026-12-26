@@ -6,7 +6,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2016-2018]]"
   - "[[maintenance-2020]]"
-last_updated: "2026-04-05"
+last_updated: "2026-12-26"
 ---
 
 # Maintenance 2019
@@ -23,6 +23,11 @@ last_updated: "2026-04-05"
 - The Feed hierarchy was heavily revised against the latest Catalogue of Feed Materials. (2019 maintenance p3, p9-11)
 - New implicit attributes were added for feed provenance and mapping: `EUFeedReg`, OECD feed classification links, and IFN codes. (2019 maintenance p3)
 - `F23 Target-consumer` was amended for more detailed feed-consumer classification. (2019 maintenance p3, p11)
+
+## Production Method Changes
+
+- `F21.A07RY` is no longer implicit in `A01TF` Wild goose fresh meat and is added only for animals that are wild, gathered or hunted. (2019 maintenance p14)
+- `F21.A0C6Y` was renamed Conventional (non-organic) production, and `F21.A18FG` Extensive (non-intensive) production was added. See [[facet-coding-rules]]. (2019 maintenance p15-16)
 
 ## Release Context
 

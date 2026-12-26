@@ -6,7 +6,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2015]]"
   - "[[maintenance-2019]]"
-last_updated: "2026-04-05"
+last_updated: "2026-12-26"
 ---
 
 # Maintenance 2016-2018
@@ -20,6 +20,8 @@ last_updated: "2026-04-05"
 
 ## Structural Changes
 
+- Changed 48 dry pulse terms from derivative to raw commodity, because pulses are harvested dry. See [[base-term-selection]]. (2016-2018 maintenance p13-14)
+- Dismissed `A011P` Potato boiled, `A011R` Potato baked and `A003E` Rice grain, parboiled. See [[process-facets]]. (2016-2018 maintenance p16 Table 7)
 - Mapped FoodEx2 to legacy FoodEx via the implicit attribute `foodexOldCode`. (2016-2018 maintenance p3, p17)
 - Performed a major revision of implicit facets and candidate-coverage notes. (2016-2018 maintenance p3, p17-19)
 - Added LanguaL mappings to facet terms and created the non-reportable `FeedAddExpo` hierarchy to support feed-additive exposure work. (2016-2018 maintenance p3, p19)

@@ -13,7 +13,7 @@ related:
   - "[[code-string-format]]"
   - "[[process-facets]]"
   - "[[chemical-monitoring-foodex2]]"
-last_updated: "2026-09-30"
+last_updated: "2026-12-26"
 ---
 
 # Packaging Facets
@@ -33,6 +33,8 @@ last_updated: "2026-09-30"
 | `F19` | Material in contact with the food | `glass`, `polypropylene`, `laminated paper-plastic foil` |
 
 - If the query says `glass jar`, the natural split is `F18 jar` plus `F19 glass`. (ChemMon 2026 p54-55)
+- EFSA rule: food sold without packaging can be reported as `F10.A18PX` (not packed), for example `A03ZN#F10.A18PX` for an unpacked takeaway pizza. Do not combine it with `F18` or `F19`; the ChemMon check CHEMON83 warns about that. The descriptor is recommended for plasticising agents such as phthalates. (ChemMon 2026 p45, p54, p134)
+- Wiki interpretation, not EFSA text: use `F10.A18PX` only when the source says that the food was not packed. Missing packaging information does not mean `not packed`.
 - If the query gives only the container shape, add only `F18`; if it gives only the material, add only `F19`. (Inference from ChemMon 2026 p54-55)
 
 <!-- Source: ChemMon 2026 Table 8 p93, CHEMON15 -->

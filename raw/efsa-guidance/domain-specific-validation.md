@@ -24,7 +24,7 @@ related:
   - "[[facet-coding-rules]]"
   - "[[validation-rules]]"
   - "[[vmpr-legislative-mapping]]"
-last_updated: "2026-09-30"
+last_updated: "2026-12-26"
 ---
 
 # Domain-Specific Validation
@@ -54,6 +54,8 @@ last_updated: "2026-09-30"
 | Domoic acid in scallops | select `sampMatCode` and `sampMatText` from the source-provided [[domoic-acid-scallops]] lookup; include `origFishAreaCode` from FAREA wherever possible |
 | Furans or acrylamide heat-treatment reporting | `F17` should be present |
 | Bisphenol or phthalates analysis | `F19` packaging should be present |
+| Copper (paramCode `RF-0102-001-PPP`) | `F20` and/or `F28` needed for the sample preparation; CHEMON90_a is a warning and becomes an error in 2027. Values per domain in [[contaminants-foodex2]] and [[pesticides-foodex2]] (ChemMon 2026 p13, p41, p137) |
+| Food reported as not packed, `F10.A18PX` | do not add `F18` or `F19`; CHEMON83 is a warning (ChemMon 2026 p134) |
 | Fat-weight expression | `F07` should be present |
 | Infant products | `F23` target-consumer recommended |
 

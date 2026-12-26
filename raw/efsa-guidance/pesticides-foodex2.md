@@ -19,7 +19,7 @@ related:
   - "[[maintenance-2016-2018]]"
   - "[[maintenance-2024]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-10-01"
+last_updated: "2026-12-26"
 ---
 
 # FoodEx2 In Pesticide Residue Monitoring
@@ -42,7 +42,7 @@ last_updated: "2026-10-01"
 
 - Source-commodity facets can be decisive for processed foods. Maintenance 2016-2018 removed broad pesticide matrix codes from many RPC derivatives and simple composites, so matches to raw primary commodities may depend on `F27 Source-commodities`.
 - Do not fall back to a raw base term merely to satisfy a pesticide matrix idea. Keep the correct FoodEx2 food type, then add legally meaningful source facets when the chosen derivative or composite term requires them.
-- Pesticide and contaminants contexts can require different preparation assumptions for the same matrix. For copper, pesticide-residue examples include with-peel, with-shell, with-stone, with-cob, green coffee beans, muscle after removal of trimmable fat, and unwashed plant products where the contaminants examples differ.
+- EFSA rule: copper residues (`RF-0102-001-PPP`) carry a facet for the sample preparation: citrus, potatoes, and miscellaneous fruits and cucurbits with inedible peel `F20.A07QE` (with peel), chestnuts `F20.A07QC` (with shell), stone fruits `F20.A07QJ` (with stone), sweet corn `F20.A07RE` (with cob), muscle `F20.A0F4V` (trimmable fat removed). Coffee is green beans, and other plant products are not washed, with no code. The contaminants domain uses other values; see [[contaminants-foodex2]]. (ChemMon 2026 p41)
 
 <!-- Source: EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf p11-12, Table 1 -->
 ## Radish Leaves And Matrix Mapping Changes

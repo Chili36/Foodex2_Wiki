@@ -13,7 +13,7 @@ related:
   - "[[foodex2-overview]]"
   - "[[facet-coding-rules]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-06-12"
+last_updated: "2026-12-26"
 ---
 
 # Code String Format
@@ -36,7 +36,7 @@ last_updated: "2026-06-12"
 ## Worked Examples
 
 - Before: `orange nectar`. After: `A03BG`. Valid because the base term stands alone. (EFSA guidance p40)
-- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. `A03BG` is the base term; each facet segment starts with `Fxx.` and is separated by `$`. (EFSA guidance p40)
+- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. `A03BG` is the base term; each facet segment starts with `Fxx.` and is separated by `$`. (EFSA guidance p40) The example shows the format; for light products see [[facet-coding-rules]].
 - Before: `candied citrus peel, chocolate-coated`. After: `A01PS#F04.A034G$F27.A01QE$F28.A07HP`. This shows a base term plus three distinct facet descriptors. (EFSA guidance p56)
 
 ## Relevant Policy
