@@ -7,6 +7,9 @@ select_when: >-
   applies (heating, preservation, drying, fermentation, coating, grinding or
   milling, powder by process rather than F03, draining, popping).
 sources:
+  - "reports/issue-95/catalogue.md"
+  - "EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf"
+  - "EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf"
   - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
   - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
@@ -16,7 +19,7 @@ related:
   - "[[base-term-selection]]"
   - "[[code-string-format]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-24"
+last_updated: "2026-12-26"
 ---
 
 # Process Facets
@@ -26,6 +29,22 @@ last_updated: "2026-12-24"
 
 - Add `F28` only when the treatment makes the difference. If the derivative base term already implies the process, do not restate it. Read this together with [[base-term-selection]] when deciding whether the process belongs in the base term or in an explicit facet. (EFSA guidance p44, p46-47, p58)
 - `F13-F16` are largely deprecated; use `F28`. The general "implicit vs explicit" boundary is summarized in [[implicit-vs-explicit-facets]], and the string syntax is in [[code-string-format]]. (EFSA guidance p46-47)
+
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf pp41-44, p78 Table A2; EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf p33, pp49-50, p97, p118; reports/issue-95/catalogue.md MTX 17.2 scope notes -->
+## Raw, Unprocessed And Default Processing Status
+
+- Start with the unprocessed primary commodity. A raw commodity (`termType r`) can keep its base after a permitted treatment. Decide what the base covers from its scope, the normal form of the food and the reporting domain. A base term alone can be sufficient when its implicit information describes the sample. (EFSA guidance p41-44; ChemMon 2026 p33, p49-50)
+- Wiki interpretation, not EFSA text: omit a redundant `F28` when a stated `raw`, `uncooked`, `fresh` or `unprocessed` merely confirms the normal state of the chosen base. For ordinary raw carrots, use `A00QH` alone. Keep each genuine treatment, such as freezing in `A00QH#F28.A07KQ`. This follows the starting-point and implicit-information principles above.
+- `F28.A07HS` (Raw, no heat treatment) records absence of heat. Use it when that fact is known, relevant and otherwise missing, including on an appropriate derivative or composite. Grinding can coexist with absence of heat. Neither grinding nor the word “uncooked” alone proves that no heat was applied.
+- `F28.A0C0S` (Unprocessed) uses the reporting domain’s definition. A treatment may leave the characteristics relevant to that domain unchanged. Absence of heat alone does not establish unprocessed status. (EFSA guidance p78, Table A2; MTX 17.2 scope notes)
+- Follow explicit reporting requirements and keep recommendations distinct. For chlorate monitoring, CHEMON19 recommends reporting at least processed or unprocessed status. Omitting it triggers a warning. Prefer a more specific treatment when known. See [[contaminants-foodex2]] and [[domain-specific-validation]]. (ChemMon 2026 p97, p118)
+
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf pp42-43; EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf p15; reports/issue-95/catalogue.md MTX 17.2 -->
+## Fresh Herbs And Normally Dried Spices
+
+- For culinary herbs sold both fresh and dried, use the raw base for the fresh herb and a derivative for the dried herb. Fresh sage is `A00YH`. Dried sage is `A017L`, which already carries drying.
+- For spices and herbal infusion materials normally marketed dry or semi-dry, the raw base covers ordinary drying. Dried turmeric root is `A01AC`. Fresh turmeric root departs from that default and requires `A01AC#F28.A0C0S`. Neither `F28.A07HS` nor the qualitative freshness descriptor `F10.A166Y` substitutes for this process descriptor.
+- See [[base-term-selection]] for the separate tea rule and the ChemMon dry camomile example. (EFSA guidance p42-43; 2015 maintenance p15)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p43-44 Table 22, p52 section 5.9 -->
 ## Processes Applied Directly To Raw Commodities
@@ -89,10 +108,13 @@ This is a historical reference to the 2015 Appendix A2. Later name and hierarchy
 
 - When one of these treatments already defines a standard derivative group, do not reconstruct the food from a raw commodity plus `F28`; see Processes Applied Directly To Raw Commodities and [[base-term-selection]]. If multiple explicit processes remain plausible, check [[process-validation-rules]] before composing the final code. (EFSA guidance p44, p58; Business Rules `BR16`, `BR19`, `BR27-BR28`)
 
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p42, p56 -->
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf pp42-43, p56; reports/issue-95/catalogue.md -->
 ## Worked Examples
 
-- Before: `fresh sage`. After: `A00YH#F28.A0C0S`. Fresh spices and herbal infusion materials use `unprocessed` because dried is their market default; do not add `A0C0S` to commodities whose default is already fresh. This is the same "only add what is not implicit" rule described in [[implicit-vs-explicit-facets]]. (EFSA guidance p42-43)
+- Before: `fresh sage`. After: `A00YH`. The fresh culinary herb is the raw commodity.
+- Before: `dried sage`. After: `A017L`. The derivative includes drying.
+- Before: `fresh turmeric root`. After: `A01AC#F28.A0C0S`. Freshness here departs from the normal dried state of the spice.
+- Before: `dried turmeric root`. After: `A01AC`. Ordinary drying is the standard state. (EFSA guidance p42-43, Table 21; MTX 17.2)
 - Before: `candied citrus peel, chocolate-coated`. After: `A01PS#F04.A034G$F27.A01QE$F28.A07HP`. Add `F28.A07HP` for the coating. (EFSA guidance p56)
 - Before: `dried kangaroo meat`. After: `A04MP#F27.A01RS`. Drying is implicit in `A04MP`, so no `F28.A07KG` is added; the derivative-base choice comes from [[base-term-selection]]. The 2015 example used `F01.A0F2G` with `F26.A07XE` because kangaroo meat was not listed as a source commodity; `A01RS` Kangaroo fresh meat now is. (EFSA guidance p49; 2020 maintenance p11)
 

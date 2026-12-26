@@ -1,9 +1,19 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-25"
+last_updated: "2026-12-26"
 ---
 
 # Log
+
+## [2026-12-26] maintenance | Processing status and fresh herbs (#95)
+
+- Clarified when a normal status adds no new information. Kept no heat treatment distinct from domain-defined unprocessed status. Retained the reporting caveat for dry camomile and the recommendation under CHEMON19.
+- Put the decision and the fresh sage and turmeric contrasts in prompt-visible sections. Added [catalogue checks](reports/issue-95/catalogue.md) and [15 proposed coding cases](evals/processing-status/README.md) for review.
+
+## [2026-12-25] maintenance | A stated `raw` on a raw commodity, and the fresh sage example (#95)
+
+- `base-term-selection.md` now says that a raw commodity base term already covers a stated `raw`, and names the three cases where the state is added. Marked as a wiki interpretation: EFSA gives the parts (2015 guidance p41, p43; ChemMon 2026 p33, p49) but does not state the conclusion for `raw`.
+- Corrected the example `fresh sage` → `A00YH#F28.A0C0S` in `process-facets.md`, present since the first version. The marketed-dry exception covers spices and infusion materials; for herbs the fresh form is the raw commodity (2015 guidance p42, Table 21). The example is now fresh turmeric root, a spice in Table 21.
 
 ## [2026-12-25] decision | Missing details: code the normal option for the market (#93)
 

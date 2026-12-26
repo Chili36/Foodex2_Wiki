@@ -7,6 +7,7 @@ select_when: >-
   dominant-ingredient precedence, and a generic fallback plus origin facet when
   the exact term is missing.
 sources:
+  - "reports/issue-95/catalogue.md"
   - "EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf"
   - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
   - "EFSA Supporting Publications - 2025 -  - Chemical monitoring reporting guidance  2025 data collection.pdf"
@@ -21,7 +22,7 @@ related:
   - "[[ingredient-facets]]"
   - "[[process-facets]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-25"
+last_updated: "2026-12-26"
 ---
 
 # Base Term Selection
@@ -42,7 +43,7 @@ last_updated: "2026-12-25"
 <!-- Source: EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf p17, Table 6 -->
 - Check the selected term's reportability in the intended hierarchy. For example, maintenance 2025 made `A03PX Food for infants and young children` non-reportable in Reporting because it was too generic. Choose an applicable reportable child or other suitable reportable food base supported by the sample, rather than trying to make that generic base reportable by adding facets. This is hierarchy-specific dismissal, not global deprecation. See [[maintenance-2025]] and [[business-rules]]. (2025 maintenance p17)
 
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p14-20, p42-46, p58 -->
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p14-20, p41-46, p58; EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf p33, p49 -->
 ## Choose The Base-Term Class
 
 - Use a raw-commodity base term for primary plant or animal products. Add only treatments that do not create a new nature; if the treatment question becomes ambiguous, read this together with [[process-facets]] and [[process-validation-rules]]. (EFSA guidance p42-44)
@@ -50,10 +51,20 @@ last_updated: "2026-12-25"
 - When raw-versus-derivative status is unclear, inspect the processed or preserved branch and its scope before accepting a raw base plus `F28`. A nearby derivative branch is relevant only if it covers the actual product. A derivative missing from retrieved candidates is not evidence that none exists in the catalogue. Conversely, do not declare the candidate set incomplete solely because it lacks a derivative when the supported coding path is raw plus a permitted process. A missing species-specific term can still be covered by a generic derivative; see the missing-term rules below. (ANSES guidance p27-30; EFSA guidance p43-44, p47-49)
 - Use a composite base term for foods made by combining ingredients in a recipe. If the process changes the initial ingredients, the product is always a composite. If the ingredients are only mixed, without other significant processing, let their nature decide. For same-nature mixtures, stay on a generic raw/derivative base term and add multiple `F27`. For balanced mixed natures, move to a composite base term, then describe the characterising recipe components with [[ingredient-facets]]. (EFSA guidance p45, p49-50; Training p6)
 
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p42-43; EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf p15 -->
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf pp41-44; EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf p33, pp49-50; reports/issue-95/catalogue.md MTX 17.2 -->
+### Normal State Of A Raw Commodity
+
+- Start with the unprocessed primary commodity. Determine the normal state from the food, catalogue scope and applicable coding convention. A raw commodity can retain its base after a permitted process. (EFSA guidance p41-44)
+- Wiki interpretation, not EFSA text: if `raw`, `uncooked`, `fresh` or `unprocessed` merely confirms that normal state, omit the redundant process facet. Ordinary raw carrots need only `A00QH`. This follows the raw starting point and the principle that sufficient implicit information permits the base alone (ChemMon 2026 p33, p49).
+- If the state changes the food’s nature, check for an applicable derivative or composite first. Keep other meaningful treatments. See [[process-facets]] for `F28.A07HS` (no heat treatment) versus `F28.A0C0S` (unprocessed under the applicable domain definition). Honour separate reporting requirements and distinguish recommendations in [[domain-specific-validation]].
+
+<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf pp42-43 Table 21; EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf p15; EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf p53; reports/issue-95/catalogue.md MTX 17.2 -->
 ## Marketed-Dry Plant Exception
 
-- Drying normally creates a derivative, but spices and herbal infusion materials remain raw commodities regardless of drying because the dried form is their market default; do not add drying merely to restate that default. *Camellia sinensis* does not follow this exception: fresh tea leaves are raw, while dried or fermented tea leaves are derivatives. `A04KK` is scoped to *Camellia sinensis*, not non-tea herbal infusion materials. One later example does add drying (dry camomile flowers, `A0D9D#F28.A07KG`, ChemMon 2026 p53); it is an example in a table, so the default stands. (EFSA guidance p42-43; 2015 maintenance p15)
+- Products normally available both fresh and dried, including culinary herbs, use a raw commodity for the fresh form and a derivative for the dried form. Fresh sage is `A00YH`. Use `A017L` Sage, dry for dried sage. Its implicit drying already describes the treatment.
+- Normally dry or semi-dry spices and herbal infusion materials remain raw commodities regardless of ordinary drying. Turmeric root is `A01AC` when dried or when no state is stated. For fresh turmeric root, report the exceptional fresh state with `A01AC#F28.A0C0S`. The qualitative descriptor `F10.A166Y` cannot replace the prescribed process facet. (EFSA guidance p42-43)
+- *Camellia sinensis* follows the ordinary distinction. Fresh tea leaves are raw, while dried or fermented tea leaves are derivatives. `A04KK` is scoped to *Camellia sinensis*, excluding other herbal infusion materials. (2015 maintenance p15)
+- ChemMon 2026 p53 shows dry camomile flowers as `A0D9D#F28.A07KG` and calls the dried product unprocessed. Keep this reporting example in context. It does not establish a general requirement to add drying to all infusion materials.
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p16-19, p24-25, p47-49, p57-58; EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p11 -->
 ## Tie-Break Rules
