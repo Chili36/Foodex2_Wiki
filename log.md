@@ -15,6 +15,13 @@ last_updated: "2026-12-26"
 - `base-term-selection.md` now says that a raw commodity base term already covers a stated `raw`, and names the three cases where the state is added. Marked as a wiki interpretation: EFSA gives the parts (2015 guidance p41, p43; ChemMon 2026 p33, p49) but does not state the conclusion for `raw`.
 - Corrected the example `fresh sage` → `A00YH#F28.A0C0S` in `process-facets.md`, present since the first version. The marketed-dry exception covers spices and infusion materials; for herbs the fresh form is the raw commodity (2015 guidance p42, Table 21). The example is now fresh turmeric root, a spice in Table 21.
 
+## [2026-12-25] decision | Missing details: code the normal option for the market (#93)
+
+- Closes the open question of 2026-12-24 (cow milk for yoghurt when the species is not stated). Maintainer decision: an explicit EFSA rule is not needed; when you hear hooves, think horse, not zebra.
+- `base-term-selection.md` gains a general principle, marked as a wiki interpretation: when the source does not state a detail and one option is overwhelmingly the normal one in the sample's market, code it and say that it was assumed. A generic term with `F26.A07XD` is for when no such default exists or the text points elsewhere.
+- It rests on EFSA guidance p57 (market-based assumptions to reach a more detailed term) and p25 (`unspecified` is for details the coder does not know). EFSA states neither for this case, hence the label.
+- No per-food defaults are listed; the market knowledge is the coder's. The effect on coding results has not been measured.
+
 ## [2026-12-24] maintenance | Follow the latest EFSA text for F26, and restore rules lost from the 2015 guidance (#90, #91)
 
 - `F26.A07XE` (`other`) is added only when `F01`, `F27` or `F04` cannot specify a food that is not listed (2020 maintenance p11). The 2015 guidance added it every time. Changed in the rule text and the worked examples; the domoic-acid scallop list is a fixed code list and is unchanged. `F26.A07XD` (`unspecified`) is now described (2015 guidance p25).
