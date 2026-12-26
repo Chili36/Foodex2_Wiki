@@ -21,7 +21,7 @@ related:
   - "[[ingredient-facets]]"
   - "[[process-facets]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-24"
+last_updated: "2026-12-25"
 ---
 
 # Base Term Selection
@@ -67,6 +67,7 @@ last_updated: "2026-12-24"
 - If no composite group fits, find the right branch by similarity of use, position in the meal and expected main ingredients. Choose a similar non-hierarchy term there and add the characterising ingredients with `F04`. (EFSA guidance p49; 2020 maintenance p11)
 - If missing sample information would force a hierarchy term, make assumptions based on knowledge of the national market, as far as possible, to choose a more detailed term. (EFSA guidance p57)
 - If a generic term (`M`) is used because the details are not known, add `F26.A07XD` (`unspecified`). (EFSA guidance p25)
+- Wiki interpretation, not EFSA text: when the source does not state a detail and one option is overwhelmingly the normal one in the sample's market, code that option, and say in the reasoning that the detail was assumed. Use a generic term with `F26.A07XD` only when the market has no such default or the text points to another option. This rests on the two rules above: EFSA advises market-based assumptions to reach a more detailed term, and reserves `unspecified` for details the coder does not know.
 - For detail level within a suitable food type, use the `Corex` roles in [[foodex2-overview]] and prefer extended or core terms when they fit; use non-specific or generic terms as fallbacks only when the detailed term is missing or source detail is unavailable. (EFSA guidance p24-25, Table 12; ANSES guidance p35)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p48-50; EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf p6; EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p11 -->

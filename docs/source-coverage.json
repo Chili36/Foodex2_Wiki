@@ -42,7 +42,7 @@
     "RUNTIME_RULES.md": "c580f166f1df4ea2f0fb41692dfc3edee832a664792144e7e7b6023052a143b4",
     "additives-flavourings-foodex2.md": "afc66659a0e3f9c60e1d4d83fea7f71c6c0da0ac37f35f090d24bfcd0b0f97d3",
     "anses-codification-guidance.md": "bd330052f871d2290cf65fc022bf29d4a1c4bba33659e247bc2a53c3b29f0535",
-    "base-term-selection.md": "430fb2ee30b1a8deb688691dcae4ab4badc8be7269dffcdc658cde165c517bbd",
+    "base-term-selection.md": "ad3a0b2931cf24bec1646a988b866a8d4998d7e7c3d817e8e43cd2d1d3035677",
     "business-rules.md": "c3514b390e9bb411a8bc5a2c1cc163df8a5a63654ea1cdf6014b393ee292d20d",
     "chemical-monitoring-foodex2.md": "fdde5a1691e4217e9808dbd3deb70e544609beb3791ca01fda9d91bd79063157",
     "code-string-format.md": "1d1539777aaf3680dbba4fdcc14361a247ddd6518f7a656d66df9120aa95d6e4",
@@ -720,6 +720,16 @@
       ],
       "source_files_unchanged": true,
       "summary": "F26.A07XE now follows 2020 maintenance p11, and rules lost from revision 2 (p17, p19, p23, p25, p45, p49, p57-59) were added (#90, #91). Read against the cited source pages. The resolved findings on these pages (COV-007, COV-009, COV-010, COV-011, M25-002, M25-003, DIV-001) were rechecked and still hold; no finding was reopened. The rest of #90 and #91 is open. After a second reading against the cited pages, one conclusion about flavoured base terms was marked as the wiki's interpretation, the p57 advice was limited to hierarchy terms, and the meat order was cited to BR_Data.csv."
+    },
+    {
+      "reviewed_at": "2026-12-25",
+      "report": "log.md",
+      "review_comment": "https://github.com/Chili36/Foodex2_Wiki/issues/93",
+      "changed_pages_reviewed": [
+        "base-term-selection.md"
+      ],
+      "source_files_unchanged": true,
+      "summary": "One bullet added to base-term-selection.md: when a detail is not stated and one option is overwhelmingly the normal one in the sample's market, code it and say it was assumed (#93). It is marked as a wiki interpretation because revision 2 p57 gives the market-knowledge advice only for hierarchy terms and p25 only describes when 'unspecified' is used; both pages were read against the bullet. No other text on the page changed, so the resolved findings on it (COV-010, M25-002, DIV-001) are unaffected; no finding was reopened."
     }
   ]
 }
