@@ -17,7 +17,7 @@ related:
   - "[[term-type-facet-constraints]]"
   - "[[implicit-vs-explicit-facets]]"
   - "[[maintenance-2024]]"
-last_updated: "2026-09-30"
+last_updated: "2026-12-28"
 ---
 
 # FoodEx2 In VMPR Monitoring
@@ -27,12 +27,12 @@ last_updated: "2026-09-30"
 
 - This page is a conditional domain overlay. Use it when the request, reporting context, legal reference, parameter hierarchy, or candidate collection indicates veterinary medicinal product residue monitoring.
 - Typical activation signals include VMPR, VETDRUG, veterinary drug residues, Regulation (EU) No 37/2010, `vmprParam`, `vmprCls`, VetDrugRes, Plan 3, or a VMPR-domain FoodEx2 candidate set.
-- Do not apply VMPR explicit-facet requirements to ordinary all-domain FoodEx2 coding unless the domain is active.
+- Do not apply VMPR facet requirements to ordinary all-domain FoodEx2 coding unless the domain is active.
 
 ## Core VMPR Requirements
 
-- For standard VMPR animal-product matrices, `F01 Source` and `F02 Part-nature` must be present. This is stricter than ordinary FoodEx2 coding because VMPR category mapping can use explicit facets to override implicit categorisation.
-- For processed derivatives under VMPR, `F01` may need to be added explicitly because the animal source is not always implicit on processed terms such as dried egg or milk powder.
+- EFSA rule: `F01 Source` and `F02 Part-nature` must be present, implicit or explicit. Most base terms already carry both as implicit facets, and then the requirement is met: pig kidney is just `A01YM`, with `F01` pig and `F02` kidney implicit. Write out only a facet the base term does not carry, or a more specific one that the sample states. Feed, water and processed composite food have their own rules. (ChemMon 2026 p33, p52)
+- EFSA rule: derivatives and processed products such as dried egg and milk powder do not carry `F01`, so add it: dried cattle milk is `A02PJ#F01.A057E`. (ChemMon 2026 p33)
 - Wild animal VMPR samples require `F21.A07RY` (`Wild, gathered or hunted`).
 - Non-food animal matrices use `A0C60 Non-food animal-related matrices` with explicit `F01 Source` and `F02 Part-nature`.
 
@@ -73,10 +73,10 @@ last_updated: "2026-09-30"
 - Blood, serum, or plasma biological sample in VMPR: keep `A0C60` as the base; attach `F02.A06AL` for blood, `F02.A0CEY` for blood serum, or `F02.A0CEX` for plasma, plus the catalogue-confirmed `F01` source animal.
 - For VMPR non-food biological sample rows, keep `A0C60` as the base and attach the catalogue-confirmed `F02` descriptor for the sampled matrix plus the relevant explicit `F01` animal source.
 - Feed for pigs: use a feed base term with pig target-consumer, for example `A0BBB#F23.A07VC` when that base term is the correct feed candidate.
-- Wild deer meat in VMPR: add `F21.A07RY` when the wild status is known and not implicit.
+- Hunted deer, fresh meat, in VMPR: `A01SA#F21.A07RY`. `F01` deer and `F02` meat are implicit and are not written out. (ChemMon 2026 p53)
 
 ## Relevant Policy
 
 - [[term-type-facet-constraints]] still controls facet legality by term type.
-- [[implicit-vs-explicit-facets]] explains why VMPR is exceptional: explicit facets can affect classification and are not neutral repetition.
+- [[implicit-vs-explicit-facets]] explains when an explicit facet adds information. In VMPR an explicit facet replaces the implicit one in EFSA's classification, so repetition is not neutral.
 - [[domain-specific-validation]] contains the validation checks that enforce VMPR mandatory facets.

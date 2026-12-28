@@ -24,7 +24,7 @@ related:
   - "[[facet-coding-rules]]"
   - "[[validation-rules]]"
   - "[[vmpr-legislative-mapping]]"
-last_updated: "2026-12-26"
+last_updated: "2026-12-28"
 ---
 
 # Domain-Specific Validation
@@ -42,10 +42,10 @@ last_updated: "2026-12-26"
 
 | Context | Rule |
 | --- | --- |
-| VMPR standard animal products | `F01` and `F02` mandatory |
-| VMPR processed or derivative products | explicit `F01` mandatory |
+| VMPR standard animal products | `F01` and `F02` mandatory, implicit or explicit; write out only what the base term lacks (ChemMon 2026 p33) |
+| VMPR processed or derivative products | explicit `F01` mandatory, because these base terms do not carry it (ChemMon 2026 p33) |
 | VMPR wild or hunted samples | explicit `F21.A07RY` needed to trigger the `Wild` mapping |
-| Base term `A0C60` non-food animal matrices | `F01` and `F02` mandatory |
+| Base term `A0C60` non-food animal matrices | explicit `F01` and `F02` mandatory, because `A0C60` has no implicit facets (ChemMon 2026 p36) |
 | VMPR Plan 3 processed imports | one `F33` mandatory |
 | VMPR feed with implicit `F23.A07VF` | select the appropriate explicit sheep/goat child in [[vmpr-foodex2]]; the broad implicit facet is insufficient (ChemMon 2026 p36) |
 | VMPR edible casings | use `A0F1J`; explicitly supply `F27` when including the source commodity; see [[vmpr-foodex2]] (ChemMon 2026 p36-37) |
