@@ -108,7 +108,7 @@ def _resolve_pages(store: WikiStore, page_names: list[str], *, all_pages: bool) 
     return resolved
 
 
-def _page_lint_payload(store: WikiStore, page: WikiPage, *, max_page_chars: int) -> dict[str, Any]:
+def _page_lint_payload(store: WikiStore, page: WikiPage) -> dict[str, Any]:
     category = store.page_category(page.name)
     return {
         "page_name": page.name,
@@ -120,7 +120,7 @@ def _page_lint_payload(store: WikiStore, page: WikiPage, *, max_page_chars: int)
         "backlinks": store.page_backlinks(page.name)["backlinks"],
         "prompt_facing": category in PROMPT_CONTEXT_PAGE_CATEGORIES,
         "prompt_projection": store.prompt_content_for_context_pack(page),
-        "raw_content": _truncate(page.content, max_page_chars),
+        "raw_content": page.content,
     }
 
 
@@ -130,10 +130,19 @@ def build_lint_payload(
     page_names: list[str] | None = None,
     all_pages: bool = False,
     focus: str | None = None,
-    max_page_chars: int = 12000,
+    max_page_chars: int | None = None,
 ) -> dict[str, Any]:
     store = WikiStore(root)
     selected_pages = _resolve_pages(store, page_names or [], all_pages=all_pages)
+    pages = [store.read_page(name) for name in selected_pages]
+    if max_page_chars is not None:
+        for page in pages:
+            if len(page.content) > max_page_chars:
+                raise WikiLintError(
+                    f"{page.name} has {len(page.content)} characters, exceeding "
+                    f"--max-page-chars {max_page_chars}. Raise or omit the limit "
+                    "to review the full page."
+                )
     doctor_report = run_doctor(root)
     graph = store.graph_data()
     log_page = store.read_page("log.md")
@@ -149,14 +158,7 @@ def build_lint_payload(
         "graph_summary": graph["summary"],
         "wiki_index": store.read_page("index.md").content,
         "recent_log": _truncate(log_page.content, 12000),
-        "pages": [
-            _page_lint_payload(
-                store,
-                store.read_page(page_name),
-                max_page_chars=max_page_chars,
-            )
-            for page_name in selected_pages
-        ],
+        "pages": [_page_lint_payload(store, page) for page in pages],
     }
 
 
@@ -205,6 +207,13 @@ class AnthropicWikiLinter:
         report = _response_text(_get_block_value(response, "content", []))
         if not report:
             raise WikiLintError(self._empty_report_message(stop_reason))
+        if stop_reason not in ("end_turn", "stop", "stop_sequence"):
+            message = f"LLM lint returned an incomplete report (stop_reason={stop_reason!r})."
+            if stop_reason == "max_tokens":
+                message += " Raise --max-tokens or select fewer pages and retry."
+            elif stop_reason == "model_context_window_exceeded":
+                message += " Select fewer pages and retry."
+            raise WikiLintError(message)
         timing = [
             {
                 "call_number": 1,
@@ -294,7 +303,14 @@ def main(argv: list[str] | None = None) -> int:
             f"otherwise {DEFAULT_LINT_MAX_TOKENS}."
         ),
     )
-    parser.add_argument("--max-page-chars", type=int, default=12000)
+    parser.add_argument(
+        "--max-page-chars",
+        type=int,
+        help=(
+            "Fail before calling the model if any selected page exceeds this length. "
+            "By default, review full pages without a character limit."
+        ),
+    )
     parser.add_argument(
         "--thinking",
         action=argparse.BooleanOptionalAction,
@@ -314,19 +330,18 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path(args.root)
-    payload = build_lint_payload(
-        root=root,
-        page_names=args.page,
-        all_pages=args.all_pages,
-        focus=args.focus,
-        max_page_chars=args.max_page_chars,
-    )
-
-    if args.dry_run:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
-        return 0
-
     try:
+        payload = build_lint_payload(
+            root=root,
+            page_names=args.page,
+            all_pages=args.all_pages,
+            focus=args.focus,
+            max_page_chars=args.max_page_chars,
+        )
+        if args.dry_run:
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+            return 0
+
         result = AnthropicWikiLinter(
             model=args.model,
             max_tokens=args.max_tokens,

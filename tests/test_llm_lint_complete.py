@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+from wiki_api import llm_lint
+from wiki_api.wiki_store import WikiStore
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_all_pages_reach_the_linter_intact() -> None:
+    store = WikiStore(REPO_ROOT)
+    expected = {
+        name: store.read_page(name).content for name in store.allowed_page_names()
+    }
+    client = Mock()
+    client.messages.create.return_value = {
+        "stop_reason": "end_turn",
+        "content": [{"type": "text", "text": "## Verdict\n\nNo findings."}],
+        "usage": {},
+    }
+
+    payload = llm_lint.build_lint_payload(root=REPO_ROOT, all_pages=True)
+    llm_lint.AnthropicWikiLinter(client=client, model="fake").run(payload)
+
+    client.messages.create.assert_called_once()
+    message = client.messages.create.call_args.kwargs["messages"][0]
+    sent = json.loads(message["content"])
+    pages = {page["page_name"]: page["raw_content"] for page in sent["pages"]}
+    assert pages == expected
+    assert sent["recent_log"] == expected["log.md"][:12000].rstrip() + "\n\n[TRUNCATED]"
+
+
+def test_cli_default_and_exact_limit_keep_full_page(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    page = WikiStore(REPO_ROOT).read_page("facet-coding-rules.md")
+    args = ["--root", str(REPO_ROOT), "--page", page.name, "--dry-run"]
+    for limit in ([], ["--max-page-chars", str(len(page.content))]):
+        assert llm_lint.main(args + limit) == 0
+        payload = json.loads(capsys.readouterr().out)
+        assert payload["pages"][0]["raw_content"] == page.content
+
+
+def test_explicit_limit_blocks_call_before_any_page_is_sent(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    page = WikiStore(REPO_ROOT).read_page("log.md")
+    client_factory = Mock(
+        side_effect=AssertionError("Unexpected client initialization")
+    )
+    monkeypatch.setattr(llm_lint, "build_messages_client", client_factory)
+    args = [
+        "--root",
+        str(REPO_ROOT),
+        "--page",
+        "index.md",
+        "--page",
+        page.name,
+        "--max-page-chars",
+        str(len(page.content) - 1),
+    ]
+    assert llm_lint.main(args) == 1
+    client_factory.assert_not_called()
+    out, err = capsys.readouterr()
+    assert not out
+    assert page.name in err
+    assert str(len(page.content)) in err
+    assert "--max-page-chars" in err
+
+
+@pytest.mark.parametrize(
+    "reason", ["max_tokens", "model_context_window_exceeded", "refusal"]
+)
+def test_linter_rejects_partial_report_even_when_it_has_text(reason: str) -> None:
+    client = Mock()
+    client.messages.create.return_value = {
+        "stop_reason": reason,
+        "content": [{"type": "text", "text": "## Findings\n\n1. A page is missing"}],
+        "usage": {},
+    }
+    with pytest.raises(llm_lint.WikiLintError, match=reason):
+        llm_lint.AnthropicWikiLinter(client=client, model="fake").run({})

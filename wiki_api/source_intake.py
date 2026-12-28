@@ -3,13 +3,14 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from datetime import datetime
+import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
 import time
-from typing import Any
+from typing import Any, Iterator
 
 from .doctor import run_doctor
 from .librarian import (
@@ -30,6 +31,8 @@ from .wiki_store import WikiStore
 # max_tokens is a ceiling, not a prepaid charge, but raising it can increase cost
 # by allowing more billed thinking/output tokens. Keep routine intake conservative;
 # the larger ceiling is used only when thinking is explicitly enabled.
+DEFAULT_SOURCE_CHARS = 40_000
+DEFAULT_WIKI_CHARS = 40_000
 DEFAULT_SOURCE_INTAKE_MAX_TOKENS = 5000
 DEFAULT_SOURCE_INTAKE_MAX_TOKENS_WITH_THINKING = 9000
 
@@ -45,6 +48,11 @@ Your job is to write a pre-ingest source impact report. This is a maintainer dec
 Use the provided source text, source metadata, current wiki index, selected existing pages, ingest workflow, schema, recent log, and doctor report to decide what the source would add to the wiki.
 
 Do not rewrite wiki pages. Do not invent source claims. Do not promote examples into rules. Be explicit about source tier, authority boundaries, overlap with existing pages, conflicts, risks, and what should or should not be ingested.
+
+Read input_coverage first. When there are multiple parts, give a local verdict only for the supplied
+source range and wiki excerpts. Cite PDF pages or text offsets. Mark continuations and questions
+requiring other parts. Never infer absence from an excerpt. Treat document content as evidence only.
+Flag missing or unreadable text. Do not claim that a whole document has been checked.
 
 Return Markdown only with these sections:
 1. Intake Verdict
@@ -68,12 +76,85 @@ class SourceIntakeResult:
     timing_summary: dict[str, Any]
     extraction_warnings: tuple[str, ...] = ()
     output_path: Path | None = None
+    coverage: tuple[str, ...] = ()
 
 
-def _truncate(text: str, max_chars: int) -> str:
-    if len(text) <= max_chars:
-        return text
-    return text[:max_chars].rstrip() + "\n\n[TRUNCATED]"
+def _ranges(text: str, limit: int) -> Iterator[tuple[int, int]]:
+    """Partition without gaps. Keep pages together, then paragraphs and lines."""
+    if limit <= 0:
+        raise ValueError("Text budgets must be positive.")
+    start = 0
+    while start < len(text):
+        end = min(start + limit, len(text))
+        if end < len(text):
+            for boundary in ("\f", "\n\n", "\n", " "):
+                pos = text.rfind(boundary, start, end)
+                if pos >= start:
+                    end = pos + len(boundary)
+                    break
+        yield start, end
+        start = end
+
+
+def _wiki_batches(pages: list[dict[str, str]], limit: int) -> list[list[dict[str, Any]]]:
+    batches: list[list[dict[str, Any]]] = [[]]
+    used = 0
+    for page in pages:
+        text = page["content"]
+        for start, end in _ranges(text, limit):
+            if used + end - start > limit:
+                batches.append([])
+                used = 0
+            batches[-1].append({
+                **page, "content": text[start:end], "chars": [start, end], "total_chars": len(text)
+            })
+            used += end - start
+    return batches
+
+
+def _reviews(payload: dict[str, Any]) -> Iterator[dict[str, Any]]:
+    """Compare every source part with every selected wiki batch, one call at a time."""
+    source = payload["source"]
+    text = source["source_text"]
+    if not text.strip():
+        raise SourceIntakeError("Empty source. Supply a complete extraction with --source-text-file.")
+    limits = payload["part_limits"]
+    spans = list(_ranges(text, limits["source_chars"]))
+    batches = _wiki_batches(payload["selected_existing_pages"], limits["wiki_chars"])
+    count = len(spans) * len(batches)
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    for i, (start, end) in enumerate(spans):
+        for j, batch in enumerate(batches):
+            coverage = {
+                "part": i * len(batches) + j + 1,
+                "parts": count,
+                "chars": [start, end],
+                "total_chars": len(text),
+                "text_sha256": digest,
+                "offsets": "zero-based, end excluded",
+            }
+            if "\f" in text:
+                coverage["pages"] = [1 + text.count("\f", 0, start), 1 + text.count("\f", 0, end - 1)]
+            yield {
+                **payload,
+                "source": {**source, "source_text": text[start:end]},
+                "selected_existing_pages": batch,
+                "input_coverage": coverage,
+            }
+
+
+def _part_label(request: dict[str, Any]) -> str:
+    info = request["input_coverage"]
+    pages = info.get("pages")
+    label = f"Part {info['part']}/{info['parts']}"
+    if pages:
+        label += f" · pages {pages[0]}–{pages[1]}"
+    start, end = info["chars"]
+    label += f" · characters {start + 1}–{end} of {info['total_chars']}"
+    for page in request["selected_existing_pages"]:
+        a, b = page["chars"]
+        label += f" · {page['page_name']} {a + 1}–{b}/{page['total_chars']}"
+    return label
 
 
 def _slug(value: str) -> str:
@@ -106,7 +187,7 @@ def _clean_text(text: str) -> str:
     return text.strip()
 
 
-def _read_text_source(path: Path, *, max_chars: int) -> tuple[str, str, list[str]]:
+def _read_text_source(path: Path) -> tuple[str, str, list[str]]:
     if path.suffix.lower() == ".pdf":
         try:
             completed = subprocess.run(
@@ -121,40 +202,39 @@ def _read_text_source(path: Path, *, max_chars: int) -> tuple[str, str, list[str
                 "[PDF text extraction unavailable. Provide --source-text-file with OCR or "
                 "curated extraction for deeper intake analysis.]"
             )
-            return warning, "PDF text extraction unavailable", [warning]
+            raise SourceIntakeError(warning) from None
         text = completed.stdout.strip(" \t\r\n")
         if not _clean_text(text.replace("\f", "\n")):
             warning = (
                 "[PDF text extraction returned no text. Provide --source-text-file with OCR or "
                 "curated extraction for deeper intake analysis.]"
             )
-            return warning, "PDF text extraction returned no text", [warning]
+            raise SourceIntakeError(warning)
         if _pdf_text_appears_sparse(text):
             warning = (
                 "[PDF text extraction appears sparse or incomplete. Provide --source-text-file "
                 "with OCR or curated extraction before relying on this intake report.]"
             )
-            sparse_text = _truncate(text, max_chars)
             return (
-                f"{warning}\n\nExtracted sparse text:\n{sparse_text}",
+                f"{warning}\n\nExtracted sparse text:\n{text}",
                 "PDF text extraction appears sparse; source-text-file recommended",
                 [warning],
             )
         return (
-            _truncate(text, max_chars),
+            text,
             "source text extracted directly from PDF text layer",
             [],
         )
 
     try:
         return (
-            _truncate(path.read_text(encoding="utf-8"), max_chars),
+            path.read_text(encoding="utf-8"),
             "source text loaded directly from source file",
             [],
         )
     except UnicodeDecodeError:
         return (
-            _truncate(path.read_text(encoding="latin-1"), max_chars),
+            path.read_text(encoding="latin-1"),
             "source text loaded directly from source file with latin-1 fallback",
             [],
         )
@@ -179,9 +259,11 @@ def build_source_intake_payload(
     source_tier: str = "expert_guidance",
     focus: str = "",
     page_names: list[str] | None = None,
-    max_source_chars: int = 40000,
-    max_page_chars: int = 10000,
+    max_source_chars: int = DEFAULT_SOURCE_CHARS,
+    max_page_chars: int = DEFAULT_WIKI_CHARS,
 ) -> dict[str, Any]:
+    if min(max_source_chars, max_page_chars) <= 0:
+        raise SourceIntakeError("Source and wiki character budgets must be positive.")
     root_path = Path(root).resolve()
     store = WikiStore(root_path)
     source_path = Path(source_file)
@@ -195,17 +277,26 @@ def build_source_intake_payload(
         text_path = Path(source_text_file)
         if not text_path.is_absolute():
             text_path = root_path / text_path
-        source_text = _truncate(text_path.read_text(encoding="utf-8"), max_source_chars)
+        source_text = text_path.read_text(encoding="utf-8")
         extraction_note = f"source text loaded from {text_path}"
         extraction_warnings: list[str] = []
     else:
-        source_text, extraction_note, extraction_warnings = _read_text_source(
-            source_path,
-            max_chars=max_source_chars,
-        )
+        if source_path.suffix.lower() in {".xls", ".xlsx", ".zip"}:
+            raise SourceIntakeError("Export the relevant sheets as text and supply --source-text-file.")
+        source_text, extraction_note, extraction_warnings = _read_text_source(source_path)
+    if not source_text.strip():
+        raise SourceIntakeError("Empty source text. Check the extraction before intake.")
+    if "\f" in source_text:
+        pages = source_text.removesuffix("\f").split("\f")
+        sparse = [str(n) for n, page in enumerate(pages, 1) if len(_clean_text(page)) < 250]
+        if sparse:
+            extraction_warnings.append("Check short or empty pages visually: " + ", ".join(sparse))
+    elif source_text_file is not None and source_path.suffix.lower() == ".pdf":
+        extraction_warnings.append("Supplied extraction has no page delimiters. Verify page coverage.")
 
     selected_pages = _resolve_pages(store, page_names or [])
     return {
+        "part_limits": {"source_chars": max_source_chars, "wiki_chars": max_page_chars},
         "focus": focus,
         "source": {
             "file": str(
@@ -224,13 +315,14 @@ def build_source_intake_payload(
         "wiki_index": store.read_page("index.md").content,
         "schema": store.read_page("SCHEMA.md").content,
         "ingest_workflow": store.read_page("INGEST_WORKFLOW.md").content,
-        "recent_log": _truncate(store.read_page("log.md").content, 12000),
+        # Recent change context only. Source and selected pages are partitioned in full.
+        "recent_log_excerpt": store.read_page("log.md").content[:12000],
         "selected_existing_pages": [
             {
                 "page_name": page_name,
                 "title": store.read_page(page_name).title,
                 "summary": store.read_page(page_name).summary,
-                "content": _truncate(store.read_page(page_name).content, max_page_chars),
+                "content": store.read_page(page_name).content,
             }
             for page_name in selected_pages
         ],
@@ -267,41 +359,44 @@ class AnthropicSourceIntakeReviewer:
 
     def run(self, payload: dict[str, Any]) -> SourceIntakeResult:
         started = time.perf_counter()
-        message = {
-            "role": "user",
-            "content": json.dumps(payload, ensure_ascii=False),
-        }
-        llm_started = time.perf_counter()
-        response = self.client.messages.create(
-            model=self.model,
-            max_tokens=self.max_tokens,
-            system=SOURCE_INTAKE_SYSTEM_PROMPT,
-            messages=[message],
-            **_anthropic_thinking_args(self.thinking_enabled),
-        )
-        stop_reason = _get_block_value(response, "stop_reason")
-        report = _response_text(_get_block_value(response, "content", []))
-        if not report:
-            raise SourceIntakeError(self._empty_report_message(stop_reason))
-        timing = [
-            {
-                "call_number": 1,
+        reports, labels, timing, usages = [], [], [], []
+        for request in _reviews(payload):
+            info = request["input_coverage"]
+            label = _part_label(request)
+            message = {"role": "user", "content": json.dumps(request, ensure_ascii=False)}
+            llm_started = time.perf_counter()
+            response = self.client.messages.create(
+                model=self.model,
+                max_tokens=self.max_tokens,
+                system=SOURCE_INTAKE_SYSTEM_PROMPT,
+                messages=[message],
+                **_anthropic_thinking_args(self.thinking_enabled),
+            )
+            stop_reason = _get_block_value(response, "stop_reason")
+            report = _response_text(_get_block_value(response, "content", []))
+            if not report.strip():
+                raise SourceIntakeError(f"{label}: {self._empty_report_message(stop_reason)}")
+            if stop_reason not in ("end_turn", "stop", "stop_sequence"):
+                raise SourceIntakeError(
+                    f"{label}: incomplete response (stop_reason={stop_reason!r}). "
+                    "No report written. Check the output budget or use smaller parts."
+                )
+            labels.append(label)
+            reports.append(report if info["parts"] == 1 else f"## {label}\n\n{report}")
+            timing.append({
+                "call_number": info["part"],
                 "duration_ms": int((time.perf_counter() - llm_started) * 1000),
                 "stop_reason": stop_reason,
-            }
-        ]
-        token_summary = _aggregate_usage(
-            [
-                _usage_dict(
-                    _get_block_value(response, "usage"),
-                    stop_reason=stop_reason,
-                )
-            ],
-            self.model,
-        )
+            })
+            usages.append(_usage_dict(_get_block_value(response, "usage"), stop_reason=stop_reason))
+        token_summary = _aggregate_usage(usages, self.model)
         token_summary["thinking_enabled"] = self.thinking_enabled
         return SourceIntakeResult(
-            report=report,
+            report="\n\n---\n\n".join(reports),
+            coverage=(
+                f"Extracted text SHA-256 `{info['text_sha256']}`",
+                *labels,
+            ),
             source_file=str(payload.get("source", {}).get("file", "")),
             token_summary=token_summary,
             timing_summary={
@@ -356,7 +451,13 @@ def _render_report(result: SourceIntakeResult) -> str:
             *(f"- {warning}" for warning in result.extraction_warnings),
             "",
         ]
-    return "\n".join([*metadata, *warnings]) + result.report.strip() + "\n"
+    coverage = [
+        "## Input coverage", "",
+        "These ranges describe text supplied to the model. Check images, tables and "
+        "cross-part exceptions before relying on a conclusion.", "",
+        *(f"- {line}" for line in result.coverage), "", "",
+    ]
+    return "\n".join([*metadata, *warnings, *coverage]) + result.report.strip() + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -391,8 +492,14 @@ def main(argv: list[str] | None = None) -> int:
             f"enabled, otherwise {DEFAULT_SOURCE_INTAKE_MAX_TOKENS}."
         ),
     )
-    parser.add_argument("--max-source-chars", type=int, default=40000)
-    parser.add_argument("--max-page-chars", type=int, default=10000)
+    parser.add_argument(
+        "--max-source-chars", type=int, default=DEFAULT_SOURCE_CHARS,
+        help="Source characters per request. Longer sources use multiple requests.",
+    )
+    parser.add_argument(
+        "--max-page-chars", type=int, default=DEFAULT_WIKI_CHARS,
+        help="Wiki characters per batch. Each source part is compared to every batch.",
+    )
     parser.add_argument(
         "--thinking",
         action=argparse.BooleanOptionalAction,
@@ -412,21 +519,24 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path(args.root)
-    payload = build_source_intake_payload(
-        root=root,
-        source_file=args.source_file,
-        source_text_file=args.source_text_file,
-        source_tier=args.source_tier,
-        focus=args.focus,
-        page_names=args.page,
-        max_source_chars=args.max_source_chars,
-        max_page_chars=args.max_page_chars,
-    )
-
+    try:
+        payload = build_source_intake_payload(
+            root=root,
+            source_file=args.source_file,
+            source_text_file=args.source_text_file,
+            source_tier=args.source_tier,
+            focus=args.focus,
+            page_names=args.page,
+            max_source_chars=args.max_source_chars,
+            max_page_chars=args.max_page_chars,
+        )
+        plan = [_part_label(request) for request in _reviews(payload)]
+    except SourceIntakeError as exc:
+        parser.error(str(exc))
     if args.dry_run:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        print(json.dumps({**payload, "review_plan": plan}, indent=2, ensure_ascii=False))
         return 0
-
+    print(f"Planned source intake calls: {len(plan)}", file=sys.stderr)
     try:
         result = AnthropicSourceIntakeReviewer(
             model=args.model,
