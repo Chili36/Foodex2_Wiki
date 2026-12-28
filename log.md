@@ -1,9 +1,16 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-26"
+last_updated: "2026-12-28"
 ---
 
 # Log
+
+## [2026-12-28] maintenance | VMPR: F01 and F02 may be implicit or explicit (#98)
+
+- `vmpr-foodex2.md`, `chemical-monitoring-foodex2.md` and `domain-specific-validation.md` said that `F01` and `F02` must be present without saying that an implicit facet is enough (ChemMon 2026 p33, p52, p53). A coder then repeated facets the base term already has.
+- They now say: present, implicit or explicit, and write out only what the base term lacks. Still written out: `F01` on derivatives and processed products, and both on `A0C60`.
+- `implicit-vs-explicit-facets.md` says that a facet inherited from a parent term is implicit, also when the catalogue shows it only in `allFacets`.
+- Selection hints, retrieval and policy are unchanged.
 
 ## [2026-12-26] maintenance | Remaining EFSA corrections (#90, #91)
 

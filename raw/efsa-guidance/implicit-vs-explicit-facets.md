@@ -14,7 +14,7 @@ related:
   - "[[foodex2-overview]]"
   - "[[facet-coding-rules]]"
   - "[[base-term-selection]]"
-last_updated: "2026-12-24"
+last_updated: "2026-12-28"
 ---
 
 # Implicit vs Explicit Facets
@@ -38,6 +38,7 @@ last_updated: "2026-12-24"
 | Derivative (broad group) | `F27 Source-commodities` (broad) | the derivative group covers multiple source commodities and the specific one is known; add explicit F27 to narrow, do not fall back to raw + F28 |
 | Composite | `F04 Ingredient` | characterising ingredients must be stated or a mixed-nature product is coded as composite |
 
+- A facet inherited from a parent term is implicit too. The catalogue shows it in `allFacets` but not always in `implicitFacets`; this is most common for `F02 Part-nature`. Example: `A01YM` Pig kidney has `F02` kidney only in `allFacets`, and EFSA counts it as implicit. (ChemMon 2026 p52; MTX 17.2)
 - In VMPR workflows, explicit facets can override the implicit categorisation if they are reported, so unnecessary explicit repetition is not neutral. See [[vmpr-foodex2]] for the domain-specific overlay. (ChemMon 2026 p33)
 - When a derivative base term carries a broad implicit F27, narrow it with an explicit F27 pointing to the specific source commodity. Do not abandon the derivative base term and reconstruct the food from the raw commodity plus F28 — that violates [[policy-contract|AP-001]] and loses the derivative classification. The explicit F27 refines the implicit one; it does not replace the base term.
 - If a missing derivative can only be described by a generic derivative base and no suitable `F27` descriptor exists, `F01` may be a narrow tolerated fallback only when it clearly refers to the single source commodity. The `F01` then specifies the food, so `F26.A07XE` is not added. Do not generalise this into ordinary `F01` use on derivatives. (ANSES guidance p49-50; 2020 maintenance p11)

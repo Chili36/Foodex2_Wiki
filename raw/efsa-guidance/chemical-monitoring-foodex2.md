@@ -22,7 +22,7 @@ related:
   - "[[maintenance-2024]]"
   - "[[domain-specific-validation]]"
   - "[[vmpr-legislative-mapping]]"
-last_updated: "2026-12-26"
+last_updated: "2026-12-28"
 ---
 
 # FoodEx2 In Chemical Monitoring
@@ -52,8 +52,8 @@ last_updated: "2026-12-26"
 
 ## VMPR-Specific Rules
 
-- For VMPR, `F01 Source` and `F02 Part-nature` must be present, except for the feed/water and processed-composite cases described by ChemMon. That overlays the normal term-type rules in [[term-type-facet-constraints]]. (ChemMon 2025 p33-36; ChemMon 2026 p33-36)
-- For processed derivatives under VMPR, `F01` may need to be added explicitly because it is not always implicit on processed terms such as dried egg or milk powder. This is a ChemMon exception to the default implicit logic in [[implicit-vs-explicit-facets]]. (ChemMon 2025 p33; ChemMon 2026 p33)
+- For VMPR, `F01 Source` and `F02 Part-nature` must be present, implicit or explicit, except for the feed/water and processed-composite cases described by ChemMon. Most base terms already carry both; write out only what the base term lacks, as described in [[vmpr-foodex2]]. (ChemMon 2025 p33-36; ChemMon 2026 p33-36)
+- For derivatives and processed products under VMPR, such as dried egg or milk powder, add `F01`: these base terms do not carry it. (ChemMon 2025 p33; ChemMon 2026 p33)
 - Wild-animal VMPR samples require `F21.A07RY` (`Wild, gathered or hunted`). In the downstream ETL mapping this sets `Wild=1`, and that wild route supersedes the ordinary game route in the final legislative grouping. See [[vmpr-legislative-mapping]]. (ChemMon 2025 p34; ChemMon 2026 p33; VMPR mapping p5-6)
 - Feed and water VMPR coding depends on `F23 Target-consumer`; conflicting explicit `F23` values can force classification to `Other`. (ChemMon 2025 p34-36; ChemMon 2026 p33-36)
 - Non-food animal matrices use the generic base term `A0C60` plus explicit `F02` and `F01`; this includes non-food VMPR biological samples such as urine, retina, hair, blood, blood serum, and plasma. Whole blood remains a structural grey area because FoodEx2 also has food-chain blood terms; see [[vmpr-foodex2]] for the context-dependent boundary. (ChemMon 2025 p36; ChemMon 2026 p36; FoodEx2 maintenance 2021 p2, p10)
