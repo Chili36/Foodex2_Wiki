@@ -16,3 +16,6 @@ reports/wiki-ask-evals/
 reports/wiki-judge-evals/
 evals/coverage/reports/*
 !evals/coverage/reports/summary.json
+
+# Local EFSA evidence, downloaded publications and unpublished assessment results
+reports/publication-monitor/
