@@ -1,6 +1,6 @@
 ---
 title: "Maintenance Workflow"
-last_updated: "2026-09-30"
+last_updated: "2026-12-28"
 sources:
   - "PROJECT_CONTEXT.md"
   - "KNOWLEDGE_ARCHITECTURE.md"
@@ -65,6 +65,9 @@ The doctor treats these as hard errors:
 - a prompt-facing page category that produces no prompt content
 - a non-prompt page category that unexpectedly produces prompt content
 - a graph orphan with no incoming or outgoing links
+- an unregistered accepted source, unexpected source hash, broken statement link, missing primary PDF locator, unlabelled rule unit or missing page source
+
+Before accepting a revision, use [the publication review](docs/publication-monitor.md) and [the rule register](docs/rule-register.md) to inspect active, historical and proposed changes separately. Check the linked rules and operational pages. Run the register and strict doctor again after editing. Recheck old findings and their resolution quotes before refreshing saved evidence. A current fingerprint only identifies the reviewed files.
 
 The doctor treats unresolved source references as warnings by default. Some source names are historical aliases or virtual references to validator and documentation layers, so warnings should be reviewed but should not block every maintenance pass unless a maintainer explicitly runs with `--strict-warnings`.
 
@@ -196,7 +199,7 @@ The scheduled job is a monitor. It reports drift; it does not change files.
 
 The LLM-maintenance role is useful after deterministic checks have made the repo mechanically healthy.
 
-Run a targeted lint pass with:
+Preview a targeted lint pass with `--dry-run`. The plan reports the number of calls and requested output budget. Every chosen page is included in full. An explicit `--max-page-chars` that is too small fails before a call. Add `--include-log` for the whole log. Lint uses one request, so choose fewer whole pages if the model cannot accept it. To run the review, use
 
 ```bash
 python -m wiki_api.llm_lint --page facet-coding-rules.md --focus "F09 examples"
@@ -205,14 +208,12 @@ python -m wiki_api.llm_lint --page facet-coding-rules.md --focus "F09 examples"
 For a broader but higher-token review, run:
 
 ```bash
-python -m wiki_api.llm_lint --all-pages --max-page-chars 6000
+python -m wiki_api.llm_lint --all-pages
 ```
 
 Reports are written under `reports/` by default. They are review artifacts, not source-of-truth wiki pages.
 
-LLM lint is an offline semantic review task, but adaptive thinking is off by default
-because thinking tokens are billed output. Enable it for a difficult review with
-`--thinking` or `WIKI_LINT_THINKING=1`; routine passes use the smaller output ceiling.
+LLM lint uses the configured model and can incur charges. Adaptive thinking is opt-in through `--thinking` or `WIKI_LINT_THINKING=1`. Both review commands accept `--max-tokens`. Anthropic requires an output allowance. Set `WIKI_ANTHROPIC_MAX_TOKENS` to override its defaults. Incomplete model outputs fail the review.
 
 Use an LLM to read:
 

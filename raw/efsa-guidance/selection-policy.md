@@ -1,9 +1,12 @@
 ---
 title: "Selection Skeleton Policy"
-last_updated: "2026-07-29"
+last_updated: "2026-12-28"
 source_tier: "local_policy"
 sources:
   - "docs/superpowers/specs/2026-07-05-selection-skeleton-design.md"
+  - "EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf"
+  - "EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf"
+  - "business_rules.md"
 related:
   - "[[RUNTIME_RULES]]"
   - "[[base-term-selection]]"
@@ -115,30 +118,36 @@ keywords or term types to page filenames.
 
 ### Reading The Candidate List
 
+<!-- rule: SEL-001 wiki+core:24-25+m2019:8 retrieval policy depends=TYPE-001 -->
 - Candidate `termType` values follow the FoodEx2 term-type model:
   `r` raw commodity, `d` derivative, `c` composite, `s` simple composite,
-  `h` hierarchy, `g` generic or group, `f` facet descriptor, and
-  `n` non-specific.
+  `g` broad or mixed, `f` facet descriptor and `n` natural source.
+  Detail level (Corex) is separate. `H` marks hierarchy, `M` generic
+  and `P` non-specific terms. (EFSA guidance p24-25, 2019 maintenance p8)
+<!-- rule: SEL-002 wiki retrieval policy depends=POL-003,POL-008 -->
 - A candidate set that mixes raw and derivative terms for the same
   commodity means the coder must decide which descriptive details are
   already implicit in a derivative base and which need explicit facets.
   Prefer pages whose selection hints cover implicit-versus-explicit
   reasoning and raw-versus-derivative process boundaries.
-- Hierarchy, group, facet, or non-specific terms in the candidate list are
-  traps: they are discouraged or invalid as reportable base terms, and the
-  coder must be steered toward a legal specific term. When such candidates
-  appear, prefer pages whose hints cover base-term legality and term-type
-  constraints.
+<!-- rule: SEL-003 wiki+core:24-25,57+br retrieval policy depends=TYPE-002,TYPE-003 -->
+- When eligibility is unclear, prefer guidance on the candidate's scope,
+  detail and reportability in the target hierarchy. Neither `g` nor `n`
+  alone disqualifies a candidate. Facet terms cannot be bases. Prefer a
+  reportable non-hierarchy term supported by the food description.
 
 ### Reading The Context
 
+<!-- rule: SEL-004 wiki retrieval policy depends=POL-010 -->
 - An explicit reporting domain in the case context activates exactly that
   domain's overlay thinking. Never select overlay pages for domains the
   case does not signal; with no domain signal, the all-domain default
   applies and no overlay page belongs in the pack.
+<!-- rule: SEL-005 wiki retrieval policy depends=POL-010 -->
 - One overlay is usually enough. Prefer the page specific to the signalled
   domain over umbrella monitoring overlays, and do not spend pack slots on
   both unless the case genuinely spans several domains.
+<!-- rule: SEL-006 wiki retrieval policy -->
 - Processing, packaging, ingredient, mixture, or physical-state details in
   the query or deconstructed query are real coding work. Prefer pages
   whose hints cover those facet families and the validation rules that
@@ -146,6 +155,7 @@ keywords or term types to page filenames.
 
 ### Completeness Rubric
 
+<!-- rule: SEL-007 wiki retrieval policy -->
 A FoodEx2 code will be constructed from the pack you assemble. The pack
 must let the coder resolve the food type, the best reportable base term,
 which facets are legal and needed, and how the construction will be
@@ -156,6 +166,7 @@ specific case makes difficult, then choose the
 pages whose selection hints address those difficulties. Do not pad the
 pack with pages the case does not need.
 
+<!-- rule: SEL-008 wiki retrieval policy -->
 Every constructed code faces validation, even when the query never
 mentions it. A pack that says nothing about how the construction will be
 checked is incomplete: include the pages whose hints cover validating the

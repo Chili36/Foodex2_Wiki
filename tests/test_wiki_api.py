@@ -687,7 +687,6 @@ def test_related_summary_expansion_ranks_against_question() -> None:
         ["packaging-facets.md"],
         query="How should I construct the FoodEx2 code string syntax?",
         max_neighbors=1,
-        max_total_chars=8000,
     )
 
     assert [block["page_name"] for block in blocks] == ["code-string-format.md"]
@@ -698,7 +697,6 @@ def test_related_summary_expansion_never_introduces_domain_overlays() -> None:
         ["pesticides-foodex2.md", "base-term-selection.md"],
         query="Anything to consider? Reporting domain: pesticides.",
         max_neighbors=5,
-        max_total_chars=8000,
     )
 
     assert blocks
@@ -1012,37 +1010,18 @@ def test_ask_rag_hydrates_only_the_primary_overlay_of_the_named_domain(monkeypat
     assert sent["contaminants-foodex2.md"] != "Contaminant sample matrices."
 
 
-def test_ask_rag_skeleton_keeps_limit_by_trimming_lowest_ranked_optional_pages(monkeypatch) -> None:
-    retrieved = _fake_wiki_context(
-        [
-            ("process-facets.md", "Process facets."),
-            ("maintenance-2015.md", "History."),
-            ("foodex2-overview.md", "Overview."),
-            ("code-string-format.md", "Facet string syntax."),
-        ]
-    )
+def test_rag_backfill_does_not_evict_the_only_retrieved_domain_page(monkeypatch) -> None:
+    retrieved = _fake_wiki_context([("vmpr-foodex2.md", "Plan 3 whey.")])
     monkeypatch.setattr(app_module, "retrieve_qdrant_ask_context", lambda **_: retrieved)
-
-    response = request("POST", "/wiki/ask-rag", json={"question": "How do I code dried tea?", "limit": 3})
-
+    response = request("POST", "/wiki/ask-rag", json={
+        "question": "Whey in Plan 3?", "reporting_domain": "vmpr", "limit": 1,
+    })
     assert response.status_code == 200
     payload = response.json()
-    assert payload["pages_used"] == [
-        "RUNTIME_RULES.md",
-        "base-term-selection.md",
-        "facet-coding-rules.md",
-        "term-type-facet-constraints.md",
-    ]
-    skeleton = payload["trace"]["selection_skeleton"]
-    # Lowest-ranked optional pages go first; a non-default facet member is optional.
-    assert skeleton["trimmed"] == [
-        "code-string-format.md",
-        "foodex2-overview.md",
-        "maintenance-2015.md",
-        "process-facets.md",
-    ]
-    assert skeleton["reporting_domain"] is None
-    assert skeleton["dropped_domain_overlays"] == []
+    assert "vmpr-foodex2.md" in payload["pages_used"]
+    assert "base-term-selection.md" in payload["pages_used"]
+    assert payload["trace"]["selection_skeleton"]["trimmed"] == []
+    assert payload["trace"]["selection_skeleton"]["retrieval_limit"] == 1
 
 
 def test_ask_rag_skeleton_can_be_disabled_and_unknown_domain_filters_nothing(monkeypatch) -> None:
@@ -1406,7 +1385,7 @@ def test_policy_pack_uses_librarian_response() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert len(payload["guiding_principles"]) >= 4
-    assert payload["policy_contract"]["policy_version"] == "2026-12-01-v0.12"
+    assert payload["policy_contract"]["policy_version"] == "2026-12-28-v0.13"
     assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
     assert payload["policy_contract"]["anti_patterns"][0]["id"] == "AP-001"
     assert "business-rules.md BR19" in payload["policy_contract"]["binding_rules"][0]["derived_from"]
@@ -1465,7 +1444,7 @@ def test_context_pack_returns_only_pages_and_trace() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert len(payload["guiding_principles"]) >= 4
-    assert payload["policy_contract"]["policy_version"] == "2026-12-01-v0.12"
+    assert payload["policy_contract"]["policy_version"] == "2026-12-28-v0.13"
     assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
     assert payload["guiding_principles"][2].startswith("FoodEx2 prefers modular description")
     assert payload["pages_used"] == [
@@ -1493,25 +1472,25 @@ def test_context_pack_returns_only_pages_and_trace() -> None:
     assert "index.md" not in pages_by_name
     runtime_content = pages_by_name["RUNTIME_RULES.md"]["content"]
     assert runtime_content is not None
-    assert not runtime_content.startswith("# Runtime Rules")
-    assert "compact prompt-facing rules file" not in runtime_content
-    assert "Use it as the always-on runtime layer" not in runtime_content
+    assert runtime_content.startswith("# Runtime Rules")
+    assert "compact prompt-facing rules file" in runtime_content
+    assert "Use it as the always-on runtime layer" in runtime_content
     assert "## Core Decision Order" in runtime_content
     assert "Treat reporting-domain overlays as opt-in" in runtime_content
     assert "Treat returned wiki pages as coding knowledge" in runtime_content
     assert "candidate list is retrieval evidence" in runtime_content
     assert "Do not invent FoodEx2 codes from memory" in runtime_content
     assert "mark the candidate set incomplete" in runtime_content
-    assert "## Supporting Pages By Signal" not in runtime_content
+    assert "## Supporting Pages By Signal" in runtime_content
     assert "Worked Examples" not in runtime_content
     base_content = pages_by_name["base-term-selection.md"]["content"]
     assert base_content is not None
-    assert not base_content.startswith("# Base Term Selection")
+    assert base_content.startswith("# Base Term Selection")
     assert "## Start With Food Type" in base_content
-    assert "## Worked Examples" not in base_content
-    assert "kangaroo fresh fat tissue" not in base_content
-    assert "## Relevant Policy" not in base_content
-    assert "## Relevant Business Rules" not in base_content
+    assert "## Worked Examples" in base_content
+    assert "kangaroo fresh fat tissue" in base_content
+    assert "## Relevant Policy" in base_content
+    assert "## Relevant Business Rules" in base_content
     assert "[[" not in base_content
     assert app_module.selector_runner.calls[0]["candidates"] == [
         {
@@ -1544,7 +1523,7 @@ def test_context_pack_accepts_per_request_local_selector_override(monkeypatch) -
     assert response.status_code == 200
     assert captured == {
         "model": "lmstudio:fixture-selector",
-        "max_pages": 7,
+        "max_pages": None,
         "reasoning_effort": "low",
         "scope": "coding",
     }
@@ -1727,7 +1706,7 @@ def test_solve_returns_final_code_and_stage_traces() -> None:
     )
     assert response.status_code == 200
     payload = response.json()
-    assert payload["policy_contract"]["policy_version"] == "2026-12-01-v0.12"
+    assert payload["policy_contract"]["policy_version"] == "2026-12-28-v0.13"
     assert payload["solution"]["constructedCode"] == "A044C#F04.A00VV$F04.A00GZ$F18.A07NN$F19.A07PF"
     assert payload["solution"]["validationCheck"]["passes"] is True
     assert payload["solution"]["confidence"] == 5
@@ -1859,9 +1838,11 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     solve_description = payload["paths"]["/wiki/solve"]["post"]["description"]
 
     assert "`candidate_hints`" in context_description
-    assert context_props["max_pages"]["default"] == 7
-    assert context_props["max_pages"]["minimum"] == 4
-    assert ask_props["max_pages"]["default"] == 7
+    for props, minimum in ((context_props, 4), (ask_props, 1)):
+        budget = props["max_pages"]
+        assert budget.get("default") is None
+        number = next(t for t in budget["anyOf"] if t["type"] == "integer")
+        assert number["minimum"] == minimum and "maximum" not in number
     assert ask_props["use_graph_expansion"]["default"] is False
     assert "remaining" in ask_props["use_graph_expansion"]["description"]
     assert "choose and return prompt-ready context pages" in context_description
@@ -1874,7 +1855,7 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
 
 def test_policy_contract_is_loaded_from_markdown_source() -> None:
     contract = build_policy_contract()
-    assert contract["policy_version"] == "2026-12-01-v0.12"
+    assert contract["policy_version"] == "2026-12-28-v0.13"
     assert contract["constitution"][0]["id"] == "C01"
     assert contract["decision_procedure"][0]["name"] == "determine_food_type"
     assert contract["anti_patterns"][0]["id"] == "AP-001"
@@ -1959,3 +1940,66 @@ def test_ask_rag_rejects_conflicting_reporting_domains(monkeypatch) -> None:
     assert response.status_code == 422
     assert "conflicts" in response.json()["detail"]
     assert calls == []
+
+
+def test_search_rules_without_a_model_or_catalogue():
+    response = request("GET", "/wiki/rules", params={
+        "q": "CHEMON90_a", "status": "pending", "source": "cm2026", "review": "2027"
+    })
+    assert response.status_code == 200
+    data = response.json()
+    assert data["count"] == 1
+    assert data["rules"][0]["id"] == "OCC-024"
+    assert data["sources"]["cm2026"]["edition"] == "2026"
+    assert not app_module.answerer_runner.calls
+
+
+def test_ask_preserves_explicit_scope_and_inline_labels():
+    payload = {"question": "Package details?", "reporting_domain": "contaminants", "collection_year": 2026}
+    assert request("POST", "/wiki/ask", json=payload).status_code == 200
+    run = app_module.answerer_runner.calls[-1]
+    assert run["question"] == "Collection year: 2026. Reporting domain: contaminants. Package details?"
+    evidence = next(p["content"] for p in run["pages"] if p["page_name"] == "packaging-facets.md")
+    assert "PKG-007 · ChemMon 2026" in evidence
+    assert "contaminants · requirement · error" in evidence
+    assert "PKG-019 · ChemMon 2026" in evidence
+    assert "contaminants · recommendation" in evidence
+    response = request("POST", "/wiki/ask", json={
+        "question": "Reporting domain: pesticides. Package?", "reporting_domain": "vmpr",
+    })
+    assert response.status_code == 422
+
+
+def test_full_selection_reaches_context_and_ask_without_a_page_budget() -> None:
+    pages = [
+        "base-term-selection.md", "implicit-vs-explicit-facets.md", "ingredient-facets.md",
+        "packaging-facets.md", "process-facets.md", "code-string-format.md",
+        "term-type-facet-constraints.md", "facet-coding-rules.md", "business-rules.md",
+        "validation-rules.md", "process-validation-rules.md", "structural-validation.md",
+    ]
+
+    class WideSelection(FakeSelector):
+        def run(self, payload):
+            result = super().run(payload)
+            assert self.max_pages is None
+            return PageSelectionResult(pages, [], result.token_summary, result.timing_summary)
+
+    app_module.selector_runner = WideSelection()
+    app_module.ask_selector_runner = WideSelection()
+    pack = request("POST", "/wiki/context-pack", json={"search_term": "wide test"})
+    assert pack.status_code == 200
+    assert pack.json()["pages_used"] == ["RUNTIME_RULES.md", *pages]
+    assert pack.json()["trace"]["prompt_projection"]["omitted_sections"] == []
+    answer = request("POST", "/wiki/ask", json={"question": "wide test"})
+    assert answer.status_code == 200
+    assert answer.json()["pages_used"] == pages
+    assert [page["page_name"] for page in app_module.answerer_runner.calls[-1]["pages"]] == pages
+
+
+def test_viewer_can_read_source_labels_without_changing_raw_markdown() -> None:
+    url = "/wiki/pages/contaminants-foodex2.md"
+    raw = request("GET", url).json()["content"]
+    rendered = request("GET", url, params={"show_rules": True}).json()["content"]
+    assert "<!-- rule: OCC-022" in raw
+    assert "[OCC-022 · ChemMon 2026" in rendered
+    assert "<!--" not in rendered

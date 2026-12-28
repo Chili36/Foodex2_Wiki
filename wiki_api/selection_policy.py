@@ -124,7 +124,7 @@ def load_selector_guidance(store: WikiStore) -> str:
             continue
         if in_section and line.startswith("## "):
             break
-        if in_section:
+        if in_section and not line.startswith("<!-- rule:"):
             collected.append(line)
     guidance = "\n".join(collected).strip()
     if not guidance:

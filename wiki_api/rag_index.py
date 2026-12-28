@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import os
+import re
 from pathlib import Path
 import uuid
 from typing import Any
@@ -112,7 +113,7 @@ def build_wiki_rag_manifest(
         "embedding_model": embedding_model,
         "embedding_dimension": embedding_dimension,
         "chunking": {
-            "strategy": "markdown-heading-sections-with-paragraph-splitting",
+            "strategy": "markdown-sections-with-complete-rules-and-table-rows",
             "max_chars": max_chars,
             "categories": sorted(chunk_set.categories),
         },
@@ -421,31 +422,60 @@ def _split_markdown_sections(content: str) -> list[tuple[str, str]]:
     ]
 
 
+def _pack_units(
+    units: list[str], *, separator: str, max_chars: int, prefix: str = ""
+) -> list[str]:
+    """Pack whole units, repeating the prefix on every part, including oversized units."""
+    parts: list[str] = []
+    current: list[str] = []
+    size = len(prefix)
+    for unit in units:
+        if current and size + len(separator) + len(unit) > max_chars:
+            parts.append(prefix + separator.join(current))
+            current = []
+            size = len(prefix)
+        size += len(unit) + (len(separator) if current else 0)
+        current.append(unit)
+    if current:
+        parts.append(prefix + separator.join(current))
+    return parts
+
+
+_RULE_LABEL = re.compile(r"\[[A-Z][A-Z0-9_-]+ · [^\n]+\]")
+_TABLE_DIVIDER = re.compile(r"\|(?:\s*:?-+:?\s*\|)+")
+
+
 def _split_long_text(text: str, *, max_chars: int) -> list[str]:
+    """Use max_chars as a target. Never cut a code, an attributed rule or a table row."""
+    if max_chars < 1:
+        raise ValueError("max_chars must be positive")
     if len(text) <= max_chars:
         return [text]
 
-    parts: list[str] = []
-    current: list[str] = []
-    current_len = 0
-    paragraphs = [paragraph for paragraph in text.split("\n\n") if paragraph.strip()]
+    blocks: list[str] = []
+    paragraphs = iter(p for p in text.split("\n\n") if p.strip())
     for paragraph in paragraphs:
-        paragraph_len = len(paragraph) + 2
-        if current and current_len + paragraph_len > max_chars:
-            parts.append("\n\n".join(current).strip())
-            current = []
-            current_len = 0
-        if paragraph_len > max_chars:
-            for start in range(0, len(paragraph), max_chars):
-                chunk = paragraph[start : start + max_chars].strip()
-                if chunk:
-                    parts.append(chunk)
-            continue
-        current.append(paragraph)
-        current_len += paragraph_len
-    if current:
-        parts.append("\n\n".join(current).strip())
-    return parts
+        # rules.render puts a table's citation on its own line above the header.
+        label = ""
+        if _RULE_LABEL.fullmatch(paragraph):
+            label = paragraph + "\n\n"
+            paragraph = next(paragraphs, "")
+        lines = paragraph.splitlines()
+        if (
+            len(lines) > 2
+            and lines[0].startswith("|")
+            and _TABLE_DIVIDER.fullmatch(lines[1].strip())
+        ):
+            header = label + "\n".join(lines[:2]) + "\n"
+            blocks.extend(_pack_units(
+                lines[2:], separator="\n", prefix=header, max_chars=max_chars,
+            ))
+        elif len(paragraph) > max_chars and not label and not _RULE_LABEL.search(paragraph):
+            # Also used for raw workbook rows and extracted PDF lines.
+            blocks.extend(_pack_units(lines, separator="\n", max_chars=max_chars))
+        else:
+            blocks.append(label + paragraph)
+    return _pack_units(blocks, separator="\n\n", max_chars=max_chars)
 
 
 def _qdrant_headers() -> dict[str, str]:

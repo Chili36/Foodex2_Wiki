@@ -38,9 +38,9 @@ Markdown is the authored source of truth. Qdrant collections, graph views, and A
 
 - Page selector: `jev-1.13.0` (TypeSafe)
 - Answerer for `/wiki/ask` and `/wiki/ask-rag`: `claude-sonnet-5-5`
-- Default page budget: 7 pages
+- The selector keeps all relevant picks unless the caller sets `max_pages`.
 - `/wiki/ask` graph expansion: off
-- `/wiki/context-pack`: strict final page cap, including `RUNTIME_RULES.md`
+- For `/wiki/context-pack`, an explicit budget includes `RUNTIME_RULES.md` and the three required roles.
 - `/wiki/ask`: `index.md` is available to the selector as catalogue metadata but is not returned as answer evidence
 - Anthropic selector prompts: stable instructions, tools, and page catalogue use five-minute prompt caching
 
@@ -76,7 +76,8 @@ in `.env.example` selects Jev independently of the shared librarian model.
 Jev requires `TYPESAFE_API_KEY`; missing credentials or invalid provider responses
 return an actionable error. It only selects pages.
 
-Sonnet 5.5 answers allow 8,192 output tokens for thinking plus the final JSON.
+Model APIs with optional output budgets use their own defaults. Anthropic requires a positive allowance. Set `WIKI_ANTHROPIC_MAX_TOKENS` to specify it across the service and maintenance tools. An explicit allowance is never doubled.
+By default Sonnet 5.5 answers allow 8,192 output tokens for thinking plus the final JSON.
 A token-limited response is retried once with up to 16,384 tokens; request
 usage and timing include both attempts. A second truncation returns a clear
 service error. `/wiki/ask` forwards `answerer_reasoning_effort` to Anthropic
@@ -106,7 +107,6 @@ curl -s http://127.0.0.1:8010/wiki/ask \
   -H 'Content-Type: application/json' \
   -d '{
     "question": "What should I consider when reporting sheep urine?",
-    "max_pages": 7,
     "include_page_content": false
   }'
 ```
@@ -141,7 +141,13 @@ For wiki retrieval, `retrieval_strategy: "diverse_pages"` treats `limit` as a un
 
 Use `/wiki/context-pack` when another model will do the principal reasoning. It returns `RUNTIME_RULES.md`, selected guidance pages, the policy contract, and trace metadata without synthesizing a final answer.
 
-All three surfaces enforce their configured page budget. Related-page expansion on `/wiki/ask` is opt-in and cannot exceed `max_pages`.
+Page selection, literal search and context delivery have no default result cap. Optional `max_pages` or search `limit` values set a budget. A coding pack needs at least four slots for runtime, base, facet and validation. Graph expansion is opt-in. Selected coding pages include the complete body, with worked examples, source references and appendices. Larger contexts can cost more. Model context windows and caller-side tool limits still apply.
+
+The experimental vector route uses `limit` for nearest results (default seven). Required pages are added separately, so a required backfill cannot evict the only domain evidence.
+
+## Source and rule tracking
+
+[Search the rule register](docs/rule-register.md) offline or use `GET /wiki/rules?topic=copper`. Each entry identifies its source, scope, location, status and type. The [publication monitor](docs/publication-monitor.md) links changed evidence back to affected statements. The [December review](reports/guidance-repair/2026-12-28/review.md) records corrections and outstanding disagreements. Controlled terminology stays in the catalogue service.
 
 ## Qdrant RAG
 
@@ -237,7 +243,7 @@ log.md                 Chronological knowledge-base changes
 ## Updating the Wiki
 
 1. Preserve new source documents under `foodex2_docs/`.
-2. Update concise topic pages under `raw/efsa-guidance/` with source attribution.
+2. Register accepted editions, then update the relevant statement evidence and dependent guidance in Markdown.
 3. Update `index.md` when pages are added, removed, renamed, or re-scoped.
 4. Record material semantic changes in `log.md`.
 5. Rebuild the Qdrant wiki index if prompt-facing Markdown changed.

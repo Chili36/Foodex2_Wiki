@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 from typing import Any
 
+from . import rules
 from .wiki_store import split_frontmatter
 
 
@@ -137,6 +138,20 @@ def build_policy_contract() -> dict[str, Any]:
                 "derived_from": derived_from,
             }
         )
+
+    # Attach the same short references to structured output as to page text.
+    definitions = rules.sources(REPO_ROOT)
+    lines = body.splitlines()
+    by_section = {
+        "Constitution": constitution, "Decision Procedure": decision_procedure,
+        "Binding Rules": binding_rules, "Tie-Break Rules": tie_break_rules,
+        "Anti-Patterns": anti_patterns,
+    }
+    for section, items in by_section.items():
+        units = [u for u in rules.units(body) if u.section == section]
+        for unit, item in zip(units, items, strict=True):
+            marker = rules.parse(lines[unit.line - 2], definitions)
+            item["provenance"] = rules.label(marker, definitions)
 
     return {
         "policy_version": version_match.group("version"),

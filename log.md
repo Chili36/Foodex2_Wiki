@@ -5,6 +5,12 @@ last_updated: "2026-12-28"
 
 # Log
 
+## [2026-12-28] maintenance | Source identity, audit corrections and complete evidence
+
+- Registered the sources, locations, scope and status of statements across 35 Markdown files. The [December review](reports/guidance-repair/2026-12-28/review.md) records the affected guidance, disagreements and pending 2027 checks.
+- Added an offline register, source labels in coding packs, search by rule and publication checks that trace changed evidence to affected statements. The catalogue and validator remain separate.
+- Removed default page and text cutoffs from wiki delivery. Selected pages keep their worked examples and appendices. Intake compares complete ranges, and lint and intake support the full log on request. The experimental index groups intact rules and rows. Future provider costs can increase with more evidence.
+
 ## [2026-12-28] maintenance | VMPR: F01 and F02 may be implicit or explicit (#98)
 
 - `vmpr-foodex2.md`, `chemical-monitoring-foodex2.md` and `domain-specific-validation.md` said that `F01` and `F02` must be present without saying that an implicit facet is enough (ChemMon 2026 p33, p52, p53). A coder then repeated facets the base term already has.

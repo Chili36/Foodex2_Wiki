@@ -38,10 +38,10 @@ CLOSING_INSTRUCTIONS = (
 MODEL_COST_NOTE = (
     " Context selection and guidance answers use the API's configured model providers and can incur cost."
 )
-QueryText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)]
+QueryText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 PageName = Annotated[
     str,
-    StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*\.md$", max_length=160),
+    StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*\.md$"),
 ]
 
 
@@ -49,17 +49,17 @@ class CandidateHint(BaseModel):
     """Minimal catalogue evidence, without caller-controlled model settings."""
 
     model_config = ConfigDict(extra="forbid")
-    code: Annotated[str, Field(min_length=1, max_length=80)]
-    name: Annotated[str, Field(min_length=1, max_length=500)]
+    code: Annotated[str, Field(min_length=1)]
+    name: Annotated[str, Field(min_length=1)]
     termType: Annotated[
         str,
         Field(
             min_length=1,
-            max_length=20,
             description=(
                 "One-letter FoodEx2 term type, not the catalogue's type name: "
                 "r raw commodity, d derivative, c composite, s simple composite, "
-                "h hierarchy, g generic or group, f facet descriptor, n non-specific."
+                "g broad or mixed, f facet descriptor, n natural source. "
+                "Hierarchy (H) and non-specific (P) are detail levels."
             )
         ),
     ]
@@ -106,8 +106,8 @@ def create_server(
     With model_tools=False only FREE_TOOLS are registered, and the instructions describe only them.
     """
     api_url = validate_api_url(api_url)
-    if not math.isfinite(timeout_seconds) or not 1 <= timeout_seconds <= 600:
-        raise ValueError("MCP timeout must be between 1 and 600 seconds.")
+    if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
+        raise ValueError("MCP timeout must be finite and positive.")
 
     server = MCPServer(
         "foodex2-knowledge",
@@ -186,9 +186,9 @@ def create_server(
     )
     async def search_guidance(
         query: QueryText,
-        limit: Annotated[int, Field(ge=1, le=20)] = 10,
+        limit: Annotated[int, Field(ge=1)] | None = None,
     ) -> dict[str, Any]:
-        return await request("GET", "/wiki/search", params={"q": query, "limit": limit})
+        return await request("GET", "/wiki/search", params={"q": query, **({"limit": limit} if limit is not None else {})})
 
     @server.tool(
         description=page_description,
@@ -203,17 +203,17 @@ def create_server(
     @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=True))
     async def get_coding_context(
         search_term: QueryText,
-        candidate_hints: Annotated[list[CandidateHint], Field(max_length=50)] = [],
+        candidate_hints: list[CandidateHint] = [],
         context: dict[str, Any] | None = None,
         deconstructed_query: dict[str, Any] | None = None,
-        max_pages: Annotated[int, Field(ge=4, le=10)] = 7,
+        max_pages: Annotated[int, Field(ge=4)] | None = None,
     ) -> dict[str, Any]:
         """Get evidence for your own FoodEx2 coding reasoning; uses the API's model page selector.
 
         Returns mandatory RUNTIME_RULES.md, selected prompt-ready guidance, policy contract,
         sources and trace. max_pages includes the runtime page and all mandatory backfills.
         Supply only known candidate codes/names/termTypes; termType is the one-letter
-        term type (r, d, c, s, h, g, f or n), not its name. Set context.reporting_domain
+        term type (r, d, c, s, g, f or n), not its name. Set context.reporting_domain
         only when explicitly known. Does not construct or validate a final FoodEx2 code.
         """
         return await request(
@@ -224,7 +224,7 @@ def create_server(
                 "candidate_hints": [item.model_dump() for item in candidate_hints],
                 "context": context or {},
                 "deconstructed_query": deconstructed_query or {},
-                "max_pages": max_pages,
+                **({"max_pages": max_pages} if max_pages is not None else {}),
                 "include_page_content": True,
             },
         )
@@ -232,7 +232,7 @@ def create_server(
     @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=True))
     async def ask_guidance(
         question: QueryText,
-        max_pages: Annotated[int, Field(ge=1, le=10)] = 7,
+        max_pages: Annotated[int, Field(ge=1)] | None = None,
     ) -> dict[str, Any]:
         """Get a concise, cited FoodEx2 guidance brief using the API's selector and answer model.
 
@@ -245,7 +245,7 @@ def create_server(
             "/wiki/ask",
             json={
                 "question": question,
-                "max_pages": max_pages,
+                **({"max_pages": max_pages} if max_pages is not None else {}),
                 "include_page_content": False,
                 "use_graph_expansion": False,
             },

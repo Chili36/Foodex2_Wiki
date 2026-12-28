@@ -10,6 +10,11 @@ from wiki_api.librarian import ANSWERER_OUTPUT_SCHEMA, AnthropicFoodEx2Answerer
 ANSWER = json.dumps({"answer": "Complete answer.", "citations": ["base-term-selection.md"]})
 
 
+@pytest.fixture(autouse=True)
+def clear_token_override(monkeypatch):
+    monkeypatch.delenv("WIKI_ANTHROPIC_MAX_TOKENS", raising=False)
+
+
 def response(text=ANSWER, reason="end_turn", output=30):
     return {
         "stop_reason": reason,
@@ -81,7 +86,7 @@ def test_lmstudio_effort_still_uses_its_own_parameter():
     kwargs = client.messages.create.call_args.kwargs
     assert kwargs["reasoning_effort"] == "low"
     assert "output_config" not in kwargs
-    assert kwargs["max_tokens"] == 2500
+    assert "max_tokens" not in kwargs
 
 
 @pytest.mark.parametrize("effort", ["low", "medium"])
@@ -96,3 +101,68 @@ def test_default_model_routes_requested_effort_to_anthropic(monkeypatch, effort)
     runner.run(question="question", pages=[])
     assert client.messages.create.call_args.kwargs["model"] == "claude-sonnet-5-5"
     assert client.messages.create.call_args.kwargs["output_config"]["effort"] == effort
+
+
+@pytest.mark.parametrize("explicit", [None, 42])
+def test_configured_budgets_are_never_increased(monkeypatch, explicit):
+    monkeypatch.setenv("WIKI_ANTHROPIC_MAX_TOKENS", "50")
+    runner, client = answerer(response(reason="max_tokens"), max_tokens=explicit)
+    with pytest.raises(RuntimeError, match="output limit"):
+        runner.run(question="question", pages=[])
+    assert client.messages.create.call_count == 1
+    assert client.messages.create.call_args.kwargs["max_tokens"] == (explicit or 50)
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "invalid"])
+def test_invalid_anthropic_budget_fails_before_invocation(monkeypatch, value):
+    monkeypatch.setenv("WIKI_ANTHROPIC_MAX_TOKENS", value)
+    with pytest.raises(ValueError, match="positive integer"):
+        answerer(response())
+
+
+@pytest.mark.parametrize("reason", [None, "model_context_window_exceeded", "pause_turn", "refusal"])
+def test_unfinished_response_never_supplies_an_answer(reason):
+    runner, client = answerer(response(reason=reason))
+    with pytest.raises(RuntimeError, match="Incomplete model response"):
+        runner.run(question="question", pages=[])
+    assert client.messages.create.call_count == 1
+
+
+@pytest.mark.parametrize("model, field", [
+    ("gpt-test", "max_output_tokens"),
+    ("gemini-test", "maxOutputTokens"),
+    ("lmstudio:local", "max_tokens"),
+])
+@pytest.mark.parametrize("budget", [None, 128])
+def test_optional_budgets_and_incomplete_provider_responses(monkeypatch, model, field, budget):
+    import wiki_api.librarian as module
+
+    monkeypatch.setenv("OPENAI_API_KEY", "fake")
+    monkeypatch.setenv("GEMINI_API_KEY", "fake")
+    monkeypatch.setenv("WIKI_ANTHROPIC_MAX_TOKENS", "42")
+    complete = True
+
+    def fake_post(*, url, headers, payload):
+        body = payload.get("generationConfig", payload)
+        if budget is None:
+            assert field not in body
+        else:
+            assert body[field] == budget
+        if model.startswith("gpt"):
+            return {"output_text": ANSWER, "status": "completed" if complete else "incomplete"}
+        if model.startswith("gemini"):
+            return {"candidates": [{
+                "content": {"parts": [{"text": ANSWER}]},
+                "finishReason": "STOP" if complete else "MAX_TOKENS",
+            }]}
+        return {"choices": [{
+            "message": {"content": ANSWER},
+            "finish_reason": "stop" if complete else "length",
+        }]}
+
+    monkeypatch.setattr(module, "_http_post_json", fake_post)
+    runner = module.JsonFoodEx2Answerer(model=model, max_tokens=budget)
+    assert runner.run(question="question", pages=[]).answer == "Complete answer."
+    complete = False
+    with pytest.raises(RuntimeError, match="Incomplete model response"):
+        runner.run(question="question", pages=[])

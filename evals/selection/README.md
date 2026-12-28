@@ -46,7 +46,12 @@ Conventions:
   triage), not an automatic error.
 - `candidate_hints` `termType` follows the FoodEx2 term-type codes verified in
   `term-type-facet-constraints.md`: `r` raw commodity, `d` derivative, `c` composite,
-  `s` simple composite, `f` facet term (`h`/`g` hierarchy/group, `n` non-specific).
+  `s` simple composite, `f` facet term, `g` broad or mixed, `n` natural source.
+  Assess detail (`H` hierarchy, `M` generic, `P` non-specific) and target-hierarchy
+  reportability separately. A type of `g` or `n` alone cannot disqualify a base.
+  Historical case SEL-0037 uses a deprecated milk group and a descriptor outside
+  F27. Retain its selection labels for comparisons and use the pizza and basil
+  example in `term-type-facet-constraints.md` to isolate BR04.
 
 ## Labeling Rubric
 

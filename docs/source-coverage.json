@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "reviewed_at": "2026-10-09",
-  "reviewed_by": "Codex source-to-wiki semantic review; not human-approved",
-  "scope": "Targeted comparison of ChemMon 2026 FoodEx2 sections and Table 8, selected foundational and maintenance definitions, plus the maintenance 2025 PDF and its operational coding changes. Targeted physical-division versus derivative-production and BR13 repair review, retaining prior resolved findings after inspecting the changed pages.",
-  "limitations": "Scoped audit, not an exhaustive review of all 21 sources. Maintenance 2025 Appendix A/B spreadsheets are outside the PDF ingest. Other uninspected material is not counted as a gap or as covered. The 2026-10-09 review does not inspect the full current MTX catalogue or authenticate the complete user-reported EFSA correspondence.",
-  "report": "reports/guidance-repair/2026-10-09/review.md",
+  "reviewed_at": "2026-12-28",
+  "reviewed_by": "Codex source-to-wiki semantic review",
+  "scope": "Reviewed coding consequences of the 21 local source files, including 730 physical PDF pages screened, against guidance, maintenance, validation, selection and runtime material.",
+  "limitations": "Earlier findings retain their original scope. See the register for conflicts and pending forecasts. No completeness claim for OCR, missing supplements, historical releases or live agent performance.",
+  "report": "reports/guidance-repair/2026-12-28/review.md",
   "source_roles": {
     "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf": "Foundational formal guidance; interpret with subsequent maintenance and reporting-domain exceptions.",
     "foodex2_docs/EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf": "Formal historical change record; useful for definitions and changes, not a current catalogue snapshot.",
@@ -18,61 +18,75 @@
     "foodex2_docs/EFSA Supporting Publications - 2025 -  - FoodEx2 maintenance 2024.pdf": "Formal historical change record; useful for definitions and changes, not a current catalogue snapshot.",
     "foodex2_docs/EFSA Supporting Publications - 2025 - Chemical monitoring reporting guidance  2025 data collection.pdf": "Historical annual reporting edition; consult for 2025 context, use the supplied 2026 edition for this audit.",
     "foodex2_docs/EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf": "Primary reporting guidance for the supplied 2026 edition; only FoodEx2-relevant sections are in this audit.",
-    "foodex2_docs/FoodEx2 codification guidance_2025_12_v3.pdf": "Supporting expert guidance (ANSES); sparse text layer requires rendered-page/OCR review; not independently audited here.",
+    "foodex2_docs/FoodEx2 codification guidance_2025_12_v3.pdf": "Supporting coding conventions and examples. Reviewed using OCR and selected rendered pages.",
     "foodex2_docs/FoodEx2-presentation-1-180926.pdf": "Historical supporting training (2018); no mandatory ingestion and no uncorroborated operational rules.",
     "foodex2_docs/FoodEx2-presentation-2-181003.pdf": "Historical supporting training (2018); no mandatory ingestion and no uncorroborated operational rules.",
-    "foodex2_docs/Guidance VMPR mapping to legislative products.pdf": "Domain mapping reference; retained, not independently audited in this pass.",
-    "foodex2_docs/Reportable Scallops list of FoodEx2 codes - MTX.xlsx": "Source scallop lookup; not independently audited here.",
-    "foodex2_docs/business_rules.md": "Validator rule reference; version-specific; not independently audited here.",
-    "foodex2_docs/domoic_acid_scallops_mtx.csv": "Derived scallop lookup; no obligation to create multiple wiki pages; not independently audited here.",
+    "foodex2_docs/Guidance VMPR mapping to legislative products.pdf": "VMPR legislative mapping within the reporting domain.",
+    "foodex2_docs/Reportable Scallops list of FoodEx2 codes - MTX.xlsx": "Supplied lookup table. All 60 rows compared.",
+    "foodex2_docs/business_rules.md": "Version-specific local validator notes. Check against definitions, versions and actual behaviour.",
+    "foodex2_docs/domoic_acid_scallops_mtx.csv": "Transcription of the same workbook. No independent authority.",
     "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf": "Formal release-specific catalogue change record for MTX 16.1-17.0; interpret current coding with current catalogue and validator evidence.",
-    "foodex2_docs/EFSA IDATA reply - turmeric powder.txt": "EFSA IDATA helpdesk reply (supplied 2026-08-01) coding turmeric powder as A01AC#F28.A07LA. Adopted as practical guidance: an identified food described as powder, covered by its raw base, is coded as grinding (decision on https://github.com/Chili36/Foodex2_Wiki/issues/82)."
+    "foodex2_docs/EFSA IDATA reply - turmeric powder.txt": "Supplied case-specific turmeric powder response. Broader conclusions are local interpretations."
   },
   "source_snapshot": {
+    "foodex2_docs/EFSA IDATA reply - turmeric powder.txt": "710efb1c07d2e76c0496d9c2274512aace230555839c65faa5e3ccc36bfd27f8",
     "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf": "26fb6badf3855c8fa885b527b896250a86d7c305ad782adedd446a7af1ce49d5",
+    "foodex2_docs/EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf": "bafaf3776dfb17e3532a016d00c687c56710ac13214fa4227a9448ca285cad10",
+    "foodex2_docs/EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf": "98a38c1b310848f0564d2d5848fe3ed1997f87110bdc040231754f65ab931e46",
     "foodex2_docs/EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016‐2018.pdf": "4803f77332f109eef1e858aa327e997628fa40869d52898d017b8357d2d40879",
+    "foodex2_docs/EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf": "926509bd2012c459cb46f01c004adc5de638e990b9262b5d1cb25feaecff9fd6",
     "foodex2_docs/EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf": "4a4f3954fc7b31bebfe89bf0da60b1767794b44c88ce8417a2044944126ebee7",
+    "foodex2_docs/EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf": "f8a7e804bb91e3bc5bce0bfd503b6e1ad2f702f251eaaf887c9bae690c9704b3",
+    "foodex2_docs/EFSA Supporting Publications - 2023 -  - FoodEx2 maintenance 2022.pdf": "cd8a4c47d857c1966606e7dfd1cfc0fa65ee503c5029356757791b5b6fc0b559",
+    "foodex2_docs/EFSA Supporting Publications - 2024 -  - FoodEx2 maintenance 2023.pdf": "dd2b9eba2f54a26ce23155f92968c83330b52388fa97e9a0c9b43233c496a509",
+    "foodex2_docs/EFSA Supporting Publications - 2025 -  - FoodEx2 maintenance 2024.pdf": "3cbdefb949ba89e599cb88d2a148cc8eb0fcf9b4bd1882e41b93a586bd794c9e",
+    "foodex2_docs/EFSA Supporting Publications - 2025 - Chemical monitoring reporting guidance  2025 data collection.pdf": "4de531aa95678c80c6d329d5bc37bd0ec13ec4be658cd127141421ad0a93d408",
+    "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf": "15e19e0769232b6a51e81c67b40db68496b4af3f70402c3c518b57e5361260de",
     "foodex2_docs/EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf": "136110a309f6c8d1fffd340c3e50b025bdf0909b0627c8c9d87ed94b57433f71",
+    "foodex2_docs/FoodEx2 codification guidance_2025_12_v3.pdf": "e4e8d8427f534c53f35736640f2f8c1bc292c38e768a243978e49a4cf03c0da1",
     "foodex2_docs/FoodEx2-presentation-1-180926.pdf": "4654b5018de5650f9b28257e60b478ceb3f45f766c2632cd20d32c5608d85d38",
     "foodex2_docs/FoodEx2-presentation-2-181003.pdf": "fe40b28ef6fe6820f6c07c84e4ef5bd51f76e8e88a5e143683f3f806f922df49",
-    "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf": "15e19e0769232b6a51e81c67b40db68496b4af3f70402c3c518b57e5361260de",
-    "foodex2_docs/EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf": "bafaf3776dfb17e3532a016d00c687c56710ac13214fa4227a9448ca285cad10"
+    "foodex2_docs/Guidance VMPR mapping to legislative products.pdf": "9cd867cfe0735b728330930f7fa970ae1ace555b627c5f1ccc6bc200204e1d25",
+    "foodex2_docs/Reportable Scallops list of FoodEx2 codes - MTX.xlsx": "e5131b8e1c73573163e28e7424a0e2e5bce7d5f1c8d1f37ecedc5059e03cfa40",
+    "foodex2_docs/business_rules.md": "7add80c951fe99850d993776fd1a3075b6a7ef787f686a2358b417df22afc767",
+    "foodex2_docs/domoic_acid_scallops_mtx.csv": "a3608189e7c19b3d9bc1ec5a15becb10be2119334f0a75948be553deb7a8f886"
   },
   "wiki_snapshot": {
-    "RUNTIME_RULES.md": "c580f166f1df4ea2f0fb41692dfc3edee832a664792144e7e7b6023052a143b4",
-    "additives-flavourings-foodex2.md": "afc66659a0e3f9c60e1d4d83fea7f71c6c0da0ac37f35f090d24bfcd0b0f97d3",
-    "anses-codification-guidance.md": "bd330052f871d2290cf65fc022bf29d4a1c4bba33659e247bc2a53c3b29f0535",
-    "base-term-selection.md": "7a4eda7cbfdd0bbae8047fe1d7fe7f5d7f77048cc7489c592283e5acb72747f7",
-    "business-rules.md": "c3514b390e9bb411a8bc5a2c1cc163df8a5a63654ea1cdf6014b393ee292d20d",
-    "chemical-monitoring-foodex2.md": "6268622a966ad38f1a56fcf36d8db4a500c83a08d5bff6eaae2effbd5ef17655",
-    "code-string-format.md": "84df84c5124b018d4cdf189f2fd09b45621436f7d84f1ae1db48b8dffd5dae9f",
-    "contaminants-foodex2.md": "cfc8f775fb91f4d65e18670ce987cd2b4defb063fed9dd7c676a5cd014596fe6",
-    "domain-specific-validation.md": "b5f907c67b70adce29a860c3669a393b14bf521601a9184f3fc0c35a7a840bce",
-    "domoic-acid-scallops.md": "7f8bb5e52581b8739ec879008f74131d40985ac2b83d09cb631fb2538b4c19c7",
-    "facet-coding-rules.md": "df8b9201ce2c45624b3e3c5cea7ff5bd8f7fc134d199e8dbe5cd98f37f4820df",
-    "foodex2-overview.md": "a7d3de0c23b8c2e2272bfc2ef75e12aa60b01b656095113b1e45e88aeb15c233",
-    "implicit-vs-explicit-facets.md": "077467bc881d37614f3f3dfcd53d352562812cca5bc8cebba282c45e35b41af8",
-    "ingredient-facets.md": "eccc0224aff2b642f22cb94d3e3528f67161980d422d1000fba73d318cb3d0eb",
-    "maintenance-2015.md": "ef42b4186ec8707c201108fa1b64a9912f71ef2a9b8aa01c21a740dc8daa01e4",
-    "maintenance-2016-2018.md": "06fca64e8347f2c8d1ecfbdeb241c4d185fcfefe7f89be6a73164b1ae2f012d2",
-    "maintenance-2019.md": "4c1430d39f791a1ca131762c712a8350c116913908496d15baac287a177c4bc3",
-    "maintenance-2020.md": "a9f7060b7ba2a3956008be1d4237b3f5a3b9e010ec65d8f64825d1bf02ba8b1b",
-    "maintenance-2021.md": "2f68546f69e670819e85cf4d488fca32af58ecd36125ee52c83cd6cb9265619e",
-    "maintenance-2022.md": "e5ccaa3bcc1e10d239d932401ab774172d0036d1f017fcc5a7ce44601bd4a122",
-    "maintenance-2023.md": "077d0bca0db91867ef170a8be63d424b72300b3e0551d637355fdb8dbd55daa1",
-    "maintenance-2024.md": "8cb2b32f16e6fb3e5bbd3d3472057639559c7b052b4055d550de278b9af8e4f4",
-    "maintenance-2025.md": "f9e823ef8626cd6f9c531b4cabca1f3e57d3bbe9e57ede5e9c97e6746de07529",
-    "maintenance-history.md": "933a73ea8dbdebd807c675308bbecb4cd620e8bbf7dc79599d6b88aab49e6d75",
-    "packaging-facets.md": "424ce693e0597caff6878f9b67df8b0b60a53241da7b0816024d56cb6050f391",
-    "pesticides-foodex2.md": "2f635ebe53d65983aa5e59d9e17194d53ed40590117c3455fecf6854b4130d41",
-    "policy-contract.md": "0295b025d62a4d60dd6fe4a68d12d0782c964381b02638d61a98aaf18c12b9d5",
-    "process-facets.md": "537acbd48e9f765b24e1b7bcc0230458360d630869eb79898b7579797e44aa3c",
-    "process-validation-rules.md": "e80e55cbe3faab8e1941b9152c6d224c7a50c37ad40d4a455cd61f39aa515894",
-    "structural-validation.md": "2c344a23d25a9c6dda20cf36098713a909a52dc21e62907e03ed4a8ab0332e77",
-    "term-type-facet-constraints.md": "ccfcf5417a08184390b0971ac56b60723856aed9ea593f91cee9f5be1882245a",
-    "validation-rules.md": "7474643538a26df0bb446cd073584739e1c2c24a3eabeab5716f7b16b8560078",
-    "vmpr-foodex2.md": "9e1cbfae894064006b5ef2b265f847971b14138323c951f56a5dbbf7832d21ac",
-    "vmpr-legislative-mapping.md": "718ca98dd9edb614557a3a796dde9cead49b7d29f51134a176e176528caf9d30"
+    "RUNTIME_RULES.md": "bb074c4824aab71af532dfad7a80d21f049f75c53507ab68b319f3f0f1d7c4f7",
+    "additives-flavourings-foodex2.md": "5139767b049b2723d9552d5e222b5c46f5bb912fe128666ebfade251285ec60a",
+    "anses-codification-guidance.md": "385fac12330fe3f0681257d2b36ea5f194757758b6794a717249e8f75a2f6300",
+    "base-term-selection.md": "70e43f2aa9e17c2e9f0110cedfeb7627ab13f9f4e584982c9300868099877b81",
+    "business-rules.md": "acbda724ce39a9109ac3b88aa6040caf2bd3238c0c59bd4b8a1a622dd11a567f",
+    "chemical-monitoring-foodex2.md": "3dd91e7dbded45eb3dce095992a52ccd2b39ce45fe26ecbb670eea8562a335df",
+    "code-string-format.md": "e06f6b9b15be7813b1f5e7a7c1257485a28435c2e7a5e815ffa7edfbbf21594b",
+    "contaminants-foodex2.md": "a4977dabc35eaea7b5cd6d515f89dd4436f1d597e07da1f438fa9ae6a6ca9c81",
+    "domain-specific-validation.md": "a2ff5beb8d65b83fe19fd42544052a3bb3a5980846db163a14a46c27819accae",
+    "domoic-acid-scallops.md": "214a2b1ce1b3578f7c82773e98c0f67f876d109abc2c261b9445dd328d8f1e64",
+    "facet-coding-rules.md": "b987de8c9c9df5c8d9ba99430ed71f9d0d5e792232b644bf525dcb19002f16b1",
+    "foodex2-overview.md": "944a3e5a98a010d438b4016d5105dc0619cec3a43c5bb4b169ec03ef6669a895",
+    "implicit-vs-explicit-facets.md": "b3ec4beb51b325d9f3aaa859f466b72e9c9f2561cdb3c1ba1faddf53528224b1",
+    "ingredient-facets.md": "0500818f2653e2fed42c85eba6297edd74a60f0135b51c2fc64a5b960ae99cba",
+    "maintenance-2015.md": "b5c7547e15ce56c6675fca5f5934d27ad59ae80dc73578a338d07fdcb3a0d763",
+    "maintenance-2016-2018.md": "9192d2866c14a84e8af14889a51767a7a528a9e7ac56b79615187ad0bfeb3998",
+    "maintenance-2019.md": "5b6a97cabc7ece9149ad37212393121f495b2e9036ba0a91aa75e4ec74c34a59",
+    "maintenance-2020.md": "0ae48673e2ef84fe64789163ce7a79ab92e39af4e160227e9fc07975ec6787d5",
+    "maintenance-2021.md": "034c88b8922812eeed3de13b39a69c5ec48120abe64dc24b97ceb25a04e93fa5",
+    "maintenance-2022.md": "dd2ae6623a0da09671b897388bd62265aa3462bc2c414992e2460d5b195985cb",
+    "maintenance-2023.md": "bd3554a3ca750664fa50ea9b8d669125570c09e6bee8fee72083e649b58cbbb3",
+    "maintenance-2024.md": "adcf0e30374cee3f9bf602e6450dd4e3b0e51581f688ca961ac4d5a449e62a78",
+    "maintenance-2025.md": "09855ba52469bfb0367d0f11c7acd2e3960276fc216c5f9e8445a11518231465",
+    "maintenance-history.md": "5dd680411d7b360fa2dd7e21bb3b8051e2a043d90fca9a8618173a0fec89147e",
+    "packaging-facets.md": "a309acabec9e6f3697e47ef7e716d6bbeccce2685232dd63551e8c0c8588adb7",
+    "pesticides-foodex2.md": "b6db7d122253619ad4cd6880e73e2e563cbd7ff55a8b4e8d57969094d7db9b01",
+    "policy-contract.md": "ad87a89656ba3d2b71136aafd5a709e8da5193950cd22bd82ec36551bced3083",
+    "process-facets.md": "c002d62b27d98f2f69248d2b4d50212cc804d9a8863b9b8f62fff28fb1ad5d98",
+    "process-validation-rules.md": "29e64b2e08b12fbd6c99682d05aecda50712e049336dc71191b5c5cd6fca5f84",
+    "selection-policy.md": "116ac65341487d1c2d1d2371371054b6cd56638c47ff4c305b4c525dacb542f1",
+    "structural-validation.md": "02b3ee1d4c75e9d67afbe3b711d7045514b2730db7f5515652c729a8e9d176eb",
+    "term-type-facet-constraints.md": "ac791ba6fd2867c9db2deecd6525ebcbce70d7de431fafcbe9b434f3f83cb39b",
+    "validation-rules.md": "1e2cdd88ef913aa61e81ee4c1429a22d3aea207616950fae14a7d26bf2eae167",
+    "vmpr-foodex2.md": "cdf608bfadde5908d3d5071a7aef749f3b648363348a03b3ca2633bc5ae7d423",
+    "vmpr-legislative-mapping.md": "f9b1879f79735cbca1890eda89a214eec8ebe598924df18bbbc22d7e1fdd4dd7"
   },
   "inspected_source_ranges": [
     {
@@ -119,6 +133,111 @@
       "source": "foodex2_docs/EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf",
       "pages": "15",
       "method": "Text review to preserve the marketed-dry exception and Camellia split."
+    },
+    {
+      "source": "foodex2_docs/EFSA IDATA reply - turmeric powder.txt",
+      "pages": "file",
+      "method": "December 2026 screening for coding consequences. text"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf",
+      "pages": "1-90",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf",
+      "pages": "1-24",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf",
+      "pages": "1-12",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016‐2018.pdf",
+      "pages": "1-23",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf",
+      "pages": "1-20",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf",
+      "pages": "1-19",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf",
+      "pages": "1-15",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2023 -  - FoodEx2 maintenance 2022.pdf",
+      "pages": "1-21",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2024 -  - FoodEx2 maintenance 2023.pdf",
+      "pages": "1-22",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2025 -  - FoodEx2 maintenance 2024.pdf",
+      "pages": "1-23",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2025 - Chemical monitoring reporting guidance  2025 data collection.pdf",
+      "pages": "1-145",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf",
+      "pages": "1-21",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf",
+      "pages": "1-158",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/FoodEx2 codification guidance_2025_12_v3.pdf",
+      "pages": "1-95",
+      "method": "December 2026 screening for coding consequences. OCR for request checks. Native layer and rendered pages also examined in the audit."
+    },
+    {
+      "source": "foodex2_docs/FoodEx2-presentation-1-180926.pdf",
+      "pages": "1-15",
+      "method": "December 2026 screening for coding consequences. OCR for request checks. Native layer and rendered pages also examined in the audit."
+    },
+    {
+      "source": "foodex2_docs/FoodEx2-presentation-2-181003.pdf",
+      "pages": "1-21",
+      "method": "December 2026 screening for coding consequences. OCR for request checks. Native layer and rendered pages also examined in the audit."
+    },
+    {
+      "source": "foodex2_docs/Guidance VMPR mapping to legislative products.pdf",
+      "pages": "1-6",
+      "method": "December 2026 screening for coding consequences. pdftotext -layout"
+    },
+    {
+      "source": "foodex2_docs/Reportable Scallops list of FoodEx2 codes - MTX.xlsx",
+      "pages": "file",
+      "method": "December 2026 screening for coding consequences. sheet export"
+    },
+    {
+      "source": "foodex2_docs/business_rules.md",
+      "pages": "file",
+      "method": "December 2026 screening for coding consequences. text"
+    },
+    {
+      "source": "foodex2_docs/domoic_acid_scallops_mtx.csv",
+      "pages": "file",
+      "method": "December 2026 screening for coding consequences. text"
     }
   ],
   "findings": [
@@ -776,6 +895,51 @@
       ],
       "source_files_unchanged": true,
       "summary": "Checked revision 2 pp40 and 51-52, maintenance 2015 p17, 2016-2018 pp13-14 and 16, 2019 pp14-16, 2020 pp10-11, 2021 p9, ChemMon 2025 p33 and ChemMon 2026 pp13, 32, 41, 37, 45-46, 54, 98, 117, 134 and 137, and the MTX 17.2 terms. Nine rules are marked as EFSA rules with their pages. Conclusions beyond the text are labelled as wiki interpretations."
+    },
+    {
+      "reviewed_at": "2026-12-28",
+      "report": "reports/guidance-repair/2026-12-28/review.md",
+      "previous_report": "reports/guidance-repair/2026-10-09/review.md",
+      "previous_reviewed_at": "2026-10-09",
+      "changed_pages_reviewed": [
+        "RUNTIME_RULES.md",
+        "additives-flavourings-foodex2.md",
+        "anses-codification-guidance.md",
+        "base-term-selection.md",
+        "business-rules.md",
+        "chemical-monitoring-foodex2.md",
+        "code-string-format.md",
+        "contaminants-foodex2.md",
+        "domain-specific-validation.md",
+        "domoic-acid-scallops.md",
+        "facet-coding-rules.md",
+        "foodex2-overview.md",
+        "implicit-vs-explicit-facets.md",
+        "ingredient-facets.md",
+        "maintenance-2015.md",
+        "maintenance-2016-2018.md",
+        "maintenance-2019.md",
+        "maintenance-2020.md",
+        "maintenance-2021.md",
+        "maintenance-2022.md",
+        "maintenance-2023.md",
+        "maintenance-2024.md",
+        "maintenance-2025.md",
+        "maintenance-history.md",
+        "packaging-facets.md",
+        "pesticides-foodex2.md",
+        "policy-contract.md",
+        "process-facets.md",
+        "process-validation-rules.md",
+        "selection-policy.md",
+        "structural-validation.md",
+        "term-type-facet-constraints.md",
+        "validation-rules.md",
+        "vmpr-foodex2.md",
+        "vmpr-legislative-mapping.md"
+      ],
+      "source_files_unchanged": true,
+      "summary": "Compared all 21 source file digests with the December source audit. Rechecked 20 resolution excerpts for 19 earlier findings. The live rule register tracks conflicts and pending forecasts separately."
     }
   ]
 }

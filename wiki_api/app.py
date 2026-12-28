@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from . import rules
 from .librarian import (
     AnthropicFoodEx2Answerer,
     AnthropicFoodEx2Solver,
@@ -89,7 +90,7 @@ def get_selector_runner(
         kwargs: dict[str, Any] = {
             "store": store,
             "model": resolved_model,
-            "max_pages": max_pages or 7,
+            "max_pages": max_pages,
             "catalog_scope": scope,
         }
         if infer_model_provider(resolved_model) == "typesafe":
@@ -153,7 +154,7 @@ class CandidateHint(BaseModel):
 
     code: str = Field(description="FoodEx2 code.")
     name: str = Field(description="FoodEx2 display name.")
-    termType: str = Field(description="FoodEx2 term type such as r, d, c, s, h, g, or f.")
+    termType: str = Field(description="FoodEx2 term type such as r, d, c, s, g, f, or n. H is a detail level.")
 
 
 class CandidateFacet(BaseModel):
@@ -169,7 +170,7 @@ class CandidateTrimmed(BaseModel):
 
     code: str = Field(description="FoodEx2 code.")
     name: str = Field(description="FoodEx2 display name.")
-    termType: str = Field(description="FoodEx2 term type such as r, d, c, s, h, g, or f.")
+    termType: str = Field(description="FoodEx2 term type such as r, d, c, s, g, f, or n. H is a detail level.")
     coverageText: str | None = Field(
         default=None,
         description="Optional candidate coverage text used for base-term and facet reasoning.",
@@ -196,7 +197,7 @@ class SolveCandidate(BaseModel):
 
     code: str = Field(description="FoodEx2 code.")
     name: str = Field(description="FoodEx2 display name.")
-    termType: str = Field(description="FoodEx2 term type such as r, d, c, s, h, g, or f.")
+    termType: str = Field(description="FoodEx2 term type such as r, d, c, s, g, f, or n. H is a detail level.")
     coverageText: str | None = Field(
         default=None,
         description="Optional candidate coverage text from retrieval.",
@@ -230,17 +231,16 @@ class CommonRequestFields(BaseModel):
     search_term: str
     deconstructed_query: dict[str, Any] = Field(default_factory=dict)
     context: dict[str, Any] = Field(default_factory=dict)
-    max_pages: int = Field(default=6, ge=1, le=10)
+    max_pages: int | None = Field(default=None, ge=1)
     include_page_content: bool = True
 
 
 class ContextPackRequest(CommonRequestFields):
-    max_pages: int = Field(
-        default=7,
+    max_pages: int | None = Field(
+        default=None,
         ge=4,
-        le=10,
         description=(
-            "Strict cap on pages returned, including RUNTIME_RULES.md and any "
+            "Optional page budget. By default keep every selected page. If set, include RUNTIME_RULES.md and any "
             "deterministic skeleton backfills."
         ),
     )
@@ -340,8 +340,26 @@ class WikiSearchResponse(BaseModel):
 
 
 class AskSelectionRequest(BaseModel):
+    reporting_domain: str | None = Field(
+        default=None, description="Optional explicit domain for selection and the answer."
+    )
+    collection_year: int | None = Field(
+        default=None, gt=0, description="Applicable reporting collection, if known."
+    )
+
+    @model_validator(mode="after")
+    def _apply_reporting_context(self):
+        domain = (self.reporting_domain or "").strip().lower()
+        stated = detect_reporting_domain(self.question)
+        if domain and stated and domain != stated:
+            raise ValueError("Conflicting reporting domains in question and request")
+        self.question = question_with_reporting_domain(self.question, self.reporting_domain)
+        if self.collection_year:
+            self.question = f"Collection year: {self.collection_year}. {self.question}"
+        return self
+
     question: str = Field(min_length=1, description="The user's FoodEx2 coding question.")
-    max_pages: int = Field(default=7, ge=1, le=10)
+    max_pages: int | None = Field(default=None, ge=1)
     include_page_content: bool = True
     selector_model: str | None = Field(
         default=None,
@@ -420,7 +438,7 @@ class AskRagRequest(BaseModel):
             "markdown chunks or `source` for raw source-document chunks."
         ),
     )
-    limit: int = Field(default=7, ge=1, le=20)
+    limit: int = Field(default=7, ge=1, description="Number of nearest results requested from Qdrant.")
     retrieval_strategy: Literal["legacy_topk", "diverse_pages"] | None = Field(
         default=None,
         description=(
@@ -437,8 +455,8 @@ class AskRagRequest(BaseModel):
             "Wiki mode only. Apply the selection-policy skeleton to retrieved "
             "pages: put RUNTIME_RULES.md first, backfill any missing base-term, "
             "facet or validation role default, and drop overlays owned by other "
-            "domains when a reporting domain is named. `limit` stays the cap on "
-            "non-runtime pages."
+            "domains when a reporting domain is named. `limit` controls retrieval. "
+            "Required pages are added without displacing retrieved evidence."
         ),
     )
     hydrate_domain_overlay: bool = Field(
@@ -446,8 +464,8 @@ class AskRagRequest(BaseModel):
         description=(
             "Wiki mode with the skeleton only. When a reporting domain is named "
             "and retrieval returns a chunk of that domain's primary overlay page, "
-            "send the whole page instead of its chunks (about 1.2-1.7k extra "
-            "tokens). Set false to keep retrieved chunks only."
+            "send the whole page. This can increase token use. "
+            "Set false to keep retrieved chunks only."
         ),
     )
     reporting_domain: str | None = Field(
@@ -486,7 +504,7 @@ class AskRagRequest(BaseModel):
         ge=1,
         description="Optional embedding output dimension override.",
     )
-    timeout_seconds: float = Field(default=180.0, gt=0, le=600)
+    timeout_seconds: float = Field(default=180.0, gt=0, allow_inf_nan=False)
 
     @model_validator(mode="before")
     @classmethod
@@ -634,6 +652,7 @@ class PolicyPackBody(BaseModel):
 
 
 class ConstitutionRule(BaseModel):
+    provenance: str
     id: str
     text: str
     priority: int
@@ -641,6 +660,7 @@ class ConstitutionRule(BaseModel):
 
 
 class DecisionProcedureStep(BaseModel):
+    provenance: str
     step: int
     name: str
     instruction: str
@@ -648,6 +668,7 @@ class DecisionProcedureStep(BaseModel):
 
 
 class BindingRule(BaseModel):
+    provenance: str
     id: str
     when: str
     must: str | None = None
@@ -658,6 +679,7 @@ class BindingRule(BaseModel):
 
 
 class TieBreakRule(BaseModel):
+    provenance: str
     id: str
     when: str
     prefer: str
@@ -665,6 +687,7 @@ class TieBreakRule(BaseModel):
 
 
 class AntiPattern(BaseModel):
+    provenance: str
     id: str
     pattern: str
     reject: bool = True
@@ -871,10 +894,10 @@ def _search_score(page: WikiPage, terms: list[str]) -> tuple[int, list[str], lis
 
     if matches and len(matches) == len(terms):
         score += 60
-    return score, matches, snippets[:3]
+    return score, matches, snippets
 
 
-def _search_wiki(query: str, *, limit: int) -> WikiSearchResponse:
+def _search_wiki(query: str, *, limit: int | None) -> WikiSearchResponse:
     normalized_query = query.strip()
     terms = _parse_search_terms(normalized_query)
     if not terms:
@@ -956,11 +979,10 @@ def _expand_related_summaries(
     selected_page_names: list[str],
     *,
     query: str,
-    max_neighbors: int,
-    max_total_chars: int,
+    max_neighbors: int | None,
 ) -> list[dict[str, Any]]:
     """Return question-ranked related summaries within an explicit slot budget."""
-    if max_neighbors <= 0:
+    if max_neighbors is not None and max_neighbors <= 0:
         return []
 
     already_selected = set(selected_page_names)
@@ -1003,9 +1025,8 @@ def _expand_related_summaries(
     ranked_candidates.sort(key=lambda item: item[:3])
 
     blocks: list[dict[str, Any]] = []
-    total_chars = 0
     for _, _, _, neighbor in ranked_candidates:
-        if len(blocks) >= max_neighbors:
+        if max_neighbors is not None and len(blocks) >= max_neighbors:
             break
         summary_text = neighbor.summary or "(no summary available; see full page for details)"
         content = (
@@ -1013,10 +1034,7 @@ def _expand_related_summaries(
             f"Title: {neighbor.title}\n"
             f"{summary_text}"
         )
-        if total_chars + len(content) > max_total_chars and blocks:
-            break
         blocks.append({"page_name": neighbor.name, "content": content, "expansion": True})
-        total_chars += len(content)
     return blocks
 
 
@@ -1120,6 +1138,29 @@ def get_index() -> dict[str, Any]:
     }
 
 
+@app.get("/wiki/rules", summary="Search the current Markdown rule register without a model call")
+def get_rules(
+    q: str = "", source: str = "", family: str = "", scope: str = "",
+    kind: str = "", status: str = "", collection: str = "", severity: str = "",
+    review: str = "", topic: str = "", id: str = "",
+) -> dict:
+    try:
+        definitions, rows = rules.read_register(store.root)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(status_code=503, detail=f"Rule register unavailable: {exc}") from exc
+    selected = list(rules.select(
+        rows, q=q, source=source, family=family, scope=scope, kind=kind,
+        status=status, collection=collection, severity=severity, review=review, topic=topic, id=id,
+    ))
+    used = {e["source"] for row in selected for e in row["evidence"]}
+    return {
+        "knowledge_revision": store.knowledge_revision(),
+        "sources": {k: v for k, v in definitions.items() if k in used},
+        "count": len(selected),
+        "rules": selected,
+    }
+
+
 @app.get("/wiki/pages")
 def list_pages() -> dict[str, Any]:
     pages = [
@@ -1148,7 +1189,7 @@ def list_pages() -> dict[str, Any]:
 )
 def search_wiki(
     q: str = Query(min_length=1, description="Text or quoted phrase to find."),
-    limit: int = Query(default=20, ge=1, le=50),
+    limit: int | None = Query(default=None, ge=1),
 ) -> WikiSearchResponse:
     return _search_wiki(q, limit=limit)
 
@@ -1175,10 +1216,9 @@ def get_rag_status(
     max_chars: int = Query(
         default=DEFAULT_WIKI_CHUNK_MAX_CHARS,
         ge=200,
-        le=20000,
         description="Chunk max length used by the markdown indexer.",
     ),
-    timeout_seconds: float = Query(default=30.0, gt=0, le=180),
+    timeout_seconds: float = Query(default=30.0, gt=0, allow_inf_nan=False),
 ) -> WikiRagStatusResponse:
     return WikiRagStatusResponse(
         **get_wiki_rag_status(
@@ -1195,7 +1235,9 @@ def get_rag_status(
 
 
 @app.get("/wiki/pages/{page_name}")
-def get_page(page_name: str, include_content: bool = Query(default=True)) -> dict[str, Any]:
+def get_page(
+    page_name: str, include_content: bool = Query(default=True), show_rules: bool = False,
+) -> dict[str, Any]:
     try:
         page = store.read_page(page_name)
     except FileNotFoundError as exc:
@@ -1207,7 +1249,9 @@ def get_page(page_name: str, include_content: bool = Query(default=True)) -> dic
         "source_tier": page.source_tier,
         "sources": page.sources,
         "related": page.related,
-        "content": page.content if include_content else None,
+        "content": (
+            store.clean_content_for_model(page) if show_rules else page.content
+        ) if include_content else None,
         "knowledge_revision": store.knowledge_revision(),
     }
 
@@ -1404,13 +1448,15 @@ def ask_question(request: AskRequest) -> AskResponse:
     graph_expansion_start = time.perf_counter()
     expansion_blocks: list[dict[str, Any]] = []
     selected_page_count = len(dict.fromkeys(selection_result.pages_used))
-    remaining_page_slots = max(request.max_pages - selected_page_count, 0)
-    if request.use_graph_expansion and remaining_page_slots:
+    remaining_page_slots = (
+        max(request.max_pages - selected_page_count, 0)
+        if request.max_pages is not None else None
+    )
+    if request.use_graph_expansion and remaining_page_slots != 0:
         expansion_blocks = _expand_related_summaries(
             selection_result.pages_used,
             query=request.question,
             max_neighbors=remaining_page_slots,
-            max_total_chars=8000,
         )
     graph_expansion_ms = int((time.perf_counter() - graph_expansion_start) * 1000)
 
@@ -1653,7 +1699,8 @@ def ask_question_rag(request: AskRagRequest) -> AskResponse:
         pages=pages,
         trace={
             "index_used": False,
-            "max_pages": request.limit,
+            "retrieval_limit": request.limit,
+            "max_pages": None,
             "selection_method": f"qdrant {request.retrieval_mode} retrieval + answerer",
             "retrieval": context["retrieval"],
             "selection_skeleton": skeleton_trace,
@@ -1776,7 +1823,7 @@ def create_policy_pack(request: PolicyPackRequest) -> PolicyPackResponse:
     )
     runner = get_librarian_runner()
     if request.max_pages != runner.max_pages:
-        # v1 keeps the wrapper and prompt caps aligned.
+        runner = copy(runner)
         runner.max_pages = request.max_pages
     payload = {
         "search_term": request.search_term,
@@ -1909,7 +1956,7 @@ def create_context_pack(request: ContextPackRequest) -> ContextPackResponse:
     skeleton = enforce_skeleton(
         selection_result.pages_used,
         selection_policy,
-        max_pages=request.max_pages - 1,
+        max_pages=request.max_pages - 1 if request.max_pages is not None else None,
     )
     for backfill in skeleton.backfilled:
         logger.info(
@@ -1960,17 +2007,8 @@ def create_context_pack(request: ContextPackRequest) -> ContextPackResponse:
             "prompt_projection": {
                 "content_mode": "classification_prompt",
                 "omitted_page_categories": ["maintenance", "orientation"],
-                "omitted_page_scaffolding": ["page titles", "page preambles"],
-                "omitted_sections": [
-                    "Appendix A2 Codes",
-                    "Authority",
-                    "How To Use This Page During Ingest",
-                    "Orientation",
-                    "Relevant Business Rules",
-                    "Relevant Policy",
-                    "Supporting Pages By Signal",
-                    "Worked Examples",
-                ],
+                "omitted_page_scaffolding": [],
+                "omitted_sections": [],
             },
             "skeleton_enforcement": {
                 "policy_version": selection_policy.skeleton_version,
@@ -2037,6 +2075,7 @@ def solve_foodex2(request: SolveRequest) -> SolveResponse:
 
     librarian = get_librarian_runner()
     if request.max_pages != librarian.max_pages:
+        librarian = copy(librarian)
         librarian.max_pages = request.max_pages
     solver = get_solver_runner()
     plain_candidates = _plain_models(request.candidates)

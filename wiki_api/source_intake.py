@@ -22,17 +22,19 @@ from .librarian import (
     _get_block_value,
     _resolve_model,
     _response_text,
+    _token_budget,
     _usage_dict,
     build_messages_client,
+    resolve_max_tokens,
 )
 from .wiki_store import WikiStore
 
 
-# max_tokens is a ceiling, not a prepaid charge, but raising it can increase cost
-# by allowing more billed thinking/output tokens. Keep routine intake conservative;
-# the larger ceiling is used only when thinking is explicitly enabled.
+# Per-request batch sizes. Neither limits the source or page length.
 DEFAULT_SOURCE_CHARS = 40_000
 DEFAULT_WIKI_CHARS = 40_000
+# Anthropic Messages requires a positive output allowance. Optional providers
+# choose their own unless the caller explicitly requests a budget.
 DEFAULT_SOURCE_INTAKE_MAX_TOKENS = 5000
 DEFAULT_SOURCE_INTAKE_MAX_TOKENS_WITH_THINKING = 9000
 
@@ -45,7 +47,7 @@ SOURCE_INTAKE_SYSTEM_PROMPT = """You are the FoodEx2 wiki source-intake reviewer
 
 Your job is to write a pre-ingest source impact report. This is a maintainer decision aid, not an operational wiki rule and not a final FoodEx2 coding answer.
 
-Use the provided source text, source metadata, current wiki index, selected existing pages, ingest workflow, schema, recent log, and doctor report to decide what the source would add to the wiki.
+Use the provided source text, source metadata, current wiki index, selected existing pages, ingest workflow, schema, and doctor report to decide what the source would add to the wiki.
 
 Do not rewrite wiki pages. Do not invent source claims. Do not promote examples into rules. Be explicit about source tier, authority boundaries, overlap with existing pages, conflicts, risks, and what should or should not be ingested.
 
@@ -259,6 +261,7 @@ def build_source_intake_payload(
     source_tier: str = "expert_guidance",
     focus: str = "",
     page_names: list[str] | None = None,
+    include_log: bool = False,
     max_source_chars: int = DEFAULT_SOURCE_CHARS,
     max_page_chars: int = DEFAULT_WIKI_CHARS,
 ) -> dict[str, Any]:
@@ -295,6 +298,10 @@ def build_source_intake_payload(
         extraction_warnings.append("Supplied extraction has no page delimiters. Verify page coverage.")
 
     selected_pages = _resolve_pages(store, page_names or [])
+    # Treat a requested log like any other selected page. Its text goes through
+    # lossless batching instead of being copied into every request as context.
+    if include_log and "log.md" not in selected_pages:
+        selected_pages.append("log.md")
     return {
         "part_limits": {"source_chars": max_source_chars, "wiki_chars": max_page_chars},
         "focus": focus,
@@ -315,16 +322,14 @@ def build_source_intake_payload(
         "wiki_index": store.read_page("index.md").content,
         "schema": store.read_page("SCHEMA.md").content,
         "ingest_workflow": store.read_page("INGEST_WORKFLOW.md").content,
-        # Recent change context only. Source and selected pages are partitioned in full.
-        "recent_log_excerpt": store.read_page("log.md").content[:12000],
         "selected_existing_pages": [
             {
-                "page_name": page_name,
-                "title": store.read_page(page_name).title,
-                "summary": store.read_page(page_name).summary,
-                "content": store.read_page(page_name).content,
+                "page_name": page.name,
+                "title": page.title,
+                "summary": page.summary,
+                "content": page.content,
             }
-            for page_name in selected_pages
+            for page in map(store.read_page, selected_pages)
         ],
     }
 
@@ -344,20 +349,25 @@ class AnthropicSourceIntakeReviewer:
             "WIKI_LIBRARIAN_MODEL",
             default="claude-sonnet-4-6",
         )
-        self.client = client or build_messages_client(self.model)
+        self.client = client
         self.thinking_enabled = (
             _env_bool("WIKI_INTAKE_THINKING", default=False)
             if thinking_enabled is None
             else thinking_enabled
         )
-        if max_tokens is not None:
-            self.max_tokens = max_tokens
-        elif self.thinking_enabled:
-            self.max_tokens = DEFAULT_SOURCE_INTAKE_MAX_TOKENS_WITH_THINKING
-        else:
-            self.max_tokens = DEFAULT_SOURCE_INTAKE_MAX_TOKENS
+        try:
+            self.max_tokens = resolve_max_tokens(
+                self.model,
+                max_tokens,
+                DEFAULT_SOURCE_INTAKE_MAX_TOKENS_WITH_THINKING
+                if self.thinking_enabled
+                else DEFAULT_SOURCE_INTAKE_MAX_TOKENS,
+            )
+        except ValueError as exc:
+            raise SourceIntakeError(str(exc)) from exc
 
     def run(self, payload: dict[str, Any]) -> SourceIntakeResult:
+        client = self.client or build_messages_client(self.model)
         started = time.perf_counter()
         reports, labels, timing, usages = [], [], [], []
         for request in _reviews(payload):
@@ -365,9 +375,9 @@ class AnthropicSourceIntakeReviewer:
             label = _part_label(request)
             message = {"role": "user", "content": json.dumps(request, ensure_ascii=False)}
             llm_started = time.perf_counter()
-            response = self.client.messages.create(
+            response = client.messages.create(
                 model=self.model,
-                max_tokens=self.max_tokens,
+                **_token_budget(self.max_tokens),
                 system=SOURCE_INTAKE_SYSTEM_PROMPT,
                 messages=[message],
                 **_anthropic_thinking_args(self.thinking_enabled),
@@ -376,10 +386,15 @@ class AnthropicSourceIntakeReviewer:
             report = _response_text(_get_block_value(response, "content", []))
             if not report.strip():
                 raise SourceIntakeError(f"{label}: {self._empty_report_message(stop_reason)}")
-            if stop_reason not in ("end_turn", "stop", "stop_sequence"):
+            if stop_reason not in ("end_turn", "stop"):
+                hint = (
+                    "Check --max-tokens or the provider output capacity."
+                    if stop_reason in ("max_tokens", "length")
+                    else "Check the provider response and input size."
+                )
                 raise SourceIntakeError(
                     f"{label}: incomplete response (stop_reason={stop_reason!r}). "
-                    "No report written. Check the output budget or use smaller parts."
+                    f"No report written. {hint}"
                 )
             labels.append(label)
             reports.append(report if info["parts"] == 1 else f"## {label}\n\n{report}")
@@ -391,6 +406,7 @@ class AnthropicSourceIntakeReviewer:
             usages.append(_usage_dict(_get_block_value(response, "usage"), stop_reason=stop_reason))
         token_summary = _aggregate_usage(usages, self.model)
         token_summary["thinking_enabled"] = self.thinking_enabled
+        token_summary["max_output_tokens_per_call"] = self.max_tokens
         return SourceIntakeResult(
             report="\n\n---\n\n".join(reports),
             coverage=(
@@ -415,7 +431,7 @@ class AnthropicSourceIntakeReviewer:
             "Source intake produced no report text "
             f"(stop_reason={stop_reason!r}, max_tokens={self.max_tokens})."
         )
-        if stop_reason == "max_tokens":
+        if stop_reason in ("max_tokens", "length"):
             if self.thinking_enabled:
                 return (
                     base
@@ -481,13 +497,20 @@ def main(argv: list[str] | None = None) -> int:
         default=[],
         help="Existing wiki page likely affected by the source. May be repeated.",
     )
+    parser.add_argument(
+        "--include-log",
+        action="store_true",
+        help="Compare the source with the complete log.md as a batched page. "
+             "Use --dry-run to see the additional calls.",
+    )
     parser.add_argument("--model", default=None, help="Override model. Defaults to WIKI_INTAKE_MODEL.")
     parser.add_argument(
         "--max-tokens",
         type=int,
         default=None,
         help=(
-            "Output token ceiling. Defaults to "
+            "Optional positive output token budget per call. Anthropic requires one "
+            "and defaults to WIKI_ANTHROPIC_MAX_TOKENS or "
             f"{DEFAULT_SOURCE_INTAKE_MAX_TOKENS_WITH_THINKING} when thinking is "
             f"enabled, otherwise {DEFAULT_SOURCE_INTAKE_MAX_TOKENS}."
         ),
@@ -527,22 +550,30 @@ def main(argv: list[str] | None = None) -> int:
             source_tier=args.source_tier,
             focus=args.focus,
             page_names=args.page,
+            include_log=args.include_log,
             max_source_chars=args.max_source_chars,
             max_page_chars=args.max_page_chars,
         )
-        plan = [_part_label(request) for request in _reviews(payload)]
     except SourceIntakeError as exc:
         parser.error(str(exc))
-    if args.dry_run:
-        print(json.dumps({**payload, "review_plan": plan}, indent=2, ensure_ascii=False))
-        return 0
-    print(f"Planned source intake calls: {len(plan)}", file=sys.stderr)
     try:
-        result = AnthropicSourceIntakeReviewer(
+        reviewer = AnthropicSourceIntakeReviewer(
             model=args.model,
             max_tokens=args.max_tokens,
             thinking_enabled=args.thinking,
-        ).run(payload)
+        )
+        plan = [_part_label(request) for request in _reviews(payload)]
+        settings = {
+            "calls": len(plan),
+            "model": reviewer.model,
+            "max_output_tokens_per_call": reviewer.max_tokens,
+        }
+        if args.dry_run:
+            preview = {**payload, "review_plan": plan, "settings": settings}
+            print(json.dumps(preview, indent=2, ensure_ascii=False))
+            return 0
+        print("Planned source intake", json.dumps(settings), file=sys.stderr)
+        result = reviewer.run(payload)
     except SourceIntakeError as exc:
         print(f"Source intake failed: {exc}", file=sys.stderr)
         return 1

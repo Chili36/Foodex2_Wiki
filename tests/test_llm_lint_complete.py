@@ -33,7 +33,27 @@ def test_all_pages_reach_the_linter_intact() -> None:
     sent = json.loads(message["content"])
     pages = {page["page_name"]: page["raw_content"] for page in sent["pages"]}
     assert pages == expected
-    assert sent["recent_log"] == expected["log.md"][:12000].rstrip() + "\n\n[TRUNCATED]"
+    assert "recent_log" not in sent
+    assert sum(page["page_name"] == "log.md" for page in sent["pages"]) == 1
+
+
+def test_log_opt_in_preserves_default_pages_and_deduplicates(capsys):
+    args = ["--root", str(REPO_ROOT), "--dry-run", "--max-tokens", "24000"]
+    log = WikiStore(REPO_ROOT).read_page("log.md").content
+    assert llm_lint.main(args) == 0
+    default = json.loads(capsys.readouterr().out)
+    assert default["settings"]["max_output_tokens_per_call"] == 24000
+    assert default["settings"]["calls"] == 1
+    assert "recent_log" not in default
+    assert "log.md" not in default["selected_pages"]
+
+    for selection in ([], ["--page", "log.md"], ["--all-pages"]):
+        assert llm_lint.main(args + selection + ["--include-log"]) == 0
+        payload = json.loads(capsys.readouterr().out)
+        if not selection:
+            assert payload["selected_pages"] == [*default["selected_pages"], "log.md"]
+        assert [p["raw_content"] for p in payload["pages"] if p["page_name"] == "log.md"] == [log]
+        assert "recent_log" not in payload
 
 
 def test_cli_default_and_exact_limit_keep_full_page(

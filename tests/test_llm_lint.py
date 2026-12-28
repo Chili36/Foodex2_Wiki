@@ -74,7 +74,6 @@ def test_lint_payload_includes_doctor_report_and_prompt_projection() -> None:
         root=REPO_ROOT,
         page_names=["facet-coding-rules.md"],
         focus="F09 examples",
-        max_page_chars=20000,
     )
 
     assert payload["focus"] == "F09 examples"
@@ -82,8 +81,11 @@ def test_lint_payload_includes_doctor_report_and_prompt_projection() -> None:
     assert payload["selected_pages"] == ["facet-coding-rules.md"]
     assert payload["pages"][0]["page_name"] == "facet-coding-rules.md"
     assert payload["pages"][0]["prompt_facing"] is True
+    assert payload["pages"][0]["raw_content"] == (
+        REPO_ROOT / "raw/efsa-guidance/facet-coding-rules.md"
+    ).read_text(encoding="utf-8")
     assert "Worked Examples" in payload["pages"][0]["raw_content"]
-    assert "Worked Examples" not in payload["pages"][0]["prompt_projection"]
+    assert "Worked Examples" in payload["pages"][0]["prompt_projection"]
     assert "# Index" in payload["wiki_index"]
 
 
@@ -425,3 +427,59 @@ def test_source_indexer_returns_empty_pdf_pages_when_ocr_unavailable(
     monkeypatch.setattr(source_index.shutil, "which", lambda name: None)
 
     assert source_index._pdf_pages(pdf_path) == []
+
+
+@pytest.mark.parametrize("runner", [AnthropicWikiLinter, AnthropicSourceIntakeReviewer])
+@pytest.mark.parametrize("explicit", [None, 7911])
+def test_local_maintenance_review_has_only_explicit_output_limits(runner, explicit, monkeypatch):
+    monkeypatch.setenv("WIKI_ANTHROPIC_MAX_TOKENS", "50")
+    client = FakeAnthropicClient(_response(text="No findings."))
+    review = runner(client=client, model="lmstudio:local", max_tokens=explicit)
+    result = review.run({
+        "source": {"source_text": "Full source."},
+        "part_limits": {"source_chars": 50, "wiki_chars": 50},
+        "selected_existing_pages": [],
+    })
+    kwargs = client.messages.calls[0]
+    if explicit is None:
+        assert "max_tokens" not in kwargs
+    else:
+        assert kwargs["max_tokens"] == explicit
+    assert result.token_summary["max_output_tokens_per_call"] == explicit
+
+
+@pytest.mark.parametrize("runner,error", [
+    (AnthropicWikiLinter, WikiLintError),
+    (AnthropicSourceIntakeReviewer, SourceIntakeError),
+])
+def test_provider_budget_is_configurable_and_invalid_budget_never_calls(runner, error, monkeypatch):
+    monkeypatch.delenv("WIKI_LLM_PROVIDER", raising=False)
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    monkeypatch.setenv("WIKI_ANTHROPIC_MAX_TOKENS", "16123")
+    client = FakeAnthropicClient(_response(text="No findings."))
+    assert runner(client=client, model="claude-test").max_tokens == 16123
+    assert runner(client=client, model="claude-test", max_tokens=100).max_tokens == 100
+    with pytest.raises(error):
+        runner(client=client, model="claude-test", max_tokens=0)
+    monkeypatch.setenv("WIKI_ANTHROPIC_MAX_TOKENS", "-42")
+    with pytest.raises(error):
+        runner(client=client, model="claude-test")
+    assert client.messages.calls == []
+
+
+@pytest.mark.parametrize("reason", ["length", "stop_sequence", None])
+@pytest.mark.parametrize("runner,error", [
+    (AnthropicWikiLinter, WikiLintError),
+    (AnthropicSourceIntakeReviewer, SourceIntakeError),
+])
+def test_incomplete_maintenance_responses_do_not_become_reports(runner, error, reason):
+    response = _response(text="A partial finding")
+    response["stop_reason"] = reason
+    client = FakeAnthropicClient(response)
+    with pytest.raises(error, match="incomplete"):
+        runner(client=client, model="lmstudio:local").run({
+            "source": {"source_text": "Full source."},
+            "part_limits": {"source_chars": 50, "wiki_chars": 50},
+            "selected_existing_pages": [],
+        })
+    assert len(client.messages.calls) == 1

@@ -31,7 +31,9 @@ def test_discovery_exposes_only_the_four_read_only_tools():
             assert tool.output_schema is not None
             assert not {"selector_model", "answerer_model", "api_url"} & tool.input_schema["properties"].keys()
         budget = tools["get_coding_context"].input_schema["properties"]["max_pages"]
-        assert (budget["minimum"], budget["maximum"], budget["default"]) == (4, 10, 7)
+        number = next(t for t in budget["anyOf"] if t["type"] == "integer")
+        assert number["minimum"] == 4 and "maximum" not in number
+        assert budget.get("default") is None
 
     asyncio.run(run())
 
@@ -140,10 +142,10 @@ def test_model_tools_preserve_api_contract_and_request_budgets(monkeypatch):
     ("get_guidance_page", {"page_name": "../../.env"}),
     ("get_guidance_page", {"page_name": "https://example.com"}),
     ("search_guidance", {"query": "   "}),
-    ("search_guidance", {"query": "BR13", "limit": 21}),
+    ("search_guidance", {"query": "BR13", "limit": 0}),
     ("get_coding_context", {"search_term": "apple", "max_pages": 3}),
     ("get_coding_context", {"search_term": "apple", "candidate_hints": [{"code": "x", "name": "x", "termType": "r", "extra": True}]}),
-    ("ask_guidance", {"question": "apple", "max_pages": 11}),
+    ("ask_guidance", {"question": "apple", "max_pages": 0}),
 ])
 def test_invalid_arguments_never_reach_api(name, arguments):
     def fail(request):
@@ -297,8 +299,31 @@ def test_candidate_hint_term_type_is_documented_without_narrowing_accepted_value
             term_type = tool.input_schema["$defs"]["CandidateHint"]["properties"]["termType"]
             # Narrowing to the letters would break callers that work today (#88).
             assert "enum" not in term_type
-            assert (term_type["minLength"], term_type["maxLength"]) == (1, 20)
+            assert term_type["minLength"] == 1 and "maxLength" not in term_type
             assert "One-letter" in term_type["description"]
             assert "one-letter" in tool.description
+
+    asyncio.run(run())
+
+
+def test_uncapped_requests_reach_the_wiki_intact():
+    seen = []
+
+    def record(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"ok": True})
+
+    async def run():
+        hints = [{"code": f"A{i:04}", "name": "a" * 1000, "termType": "r"} for i in range(90)]
+        async with Client(create_server(timeout_seconds=900, transport=httpx.MockTransport(record))) as client:
+            response = await client.call_tool(
+                "get_coding_context", {"search_term": "x" * 30000, "candidate_hints": hints},
+            )
+            assert not response.is_error
+            assert seen[0]["candidate_hints"] == hints
+            assert len(seen[0]["search_term"]) == 30000
+            assert "max_pages" not in seen[0]
+            await client.call_tool("ask_guidance", {"question": "domain?", "max_pages": 40})
+            assert seen[1]["max_pages"] == 40
 
     asyncio.run(run())

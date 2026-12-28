@@ -1,6 +1,6 @@
 ---
 title: "Wiki Schema"
-last_updated: "2026-07-04"
+last_updated: "2026-12-28"
 sources:
   - "PROJECT_CONTEXT.md"
   - "KNOWLEDGE_ARCHITECTURE.md"
@@ -150,9 +150,9 @@ Preferred fields:
 - `sources`
 - `related`
 
-Optional fields:
+Operational and maintenance pages also require `source_tier`.
 
-- `source_tier`
+Optional fields:
 - `source_inspiration`
 - `select_when`
 - other page-specific metadata when clearly useful
@@ -162,7 +162,7 @@ Field meanings:
 - `title`: human-readable page title
 - `last_updated`: ISO date string
 - `sources`: canonical backing sources for the page
-- `source_tier`: optional authority level for the page's primary source basis; allowed values are `authoritative_rule`, `expert_guidance`, `local_policy`, and `diagnostic`
+- `source_tier` describes the page as a whole. A page that mixes authorities uses `mixed`. The source for each statement is recorded separately.
 - `related`: nearest neighboring wiki pages
 - `select_when`: required on every prompt-facing page (categories `runtime`, `guidance`, `validation`, `domain_overlay`); a candidate-aware selection hint answering "in what coding situations does this page change the outcome?"
 
@@ -173,7 +173,7 @@ Field meanings:
 Writing rules:
 
 - Use situation vocabulary: describe the coding decision or ambiguity the page resolves, not the page's topic label.
-- Keep it to roughly 60 words or fewer, and under 400 characters. The doctor rejects anything over 400 characters.
+- Keep the hint concise while retaining the conditions that distinguish the page. There is no character limit.
 - Write complete sentences, not a keyword list or a mapping.
 - Only prompt-facing pages (`runtime`, `guidance`, `validation`, `domain_overlay` categories) carry `select_when`. Orientation and maintenance pages do not need it.
 - Sibling pages must stay distinguishable — two validation pages, for example, should each name what they uniquely resolve rather than both saying "validation matters."
@@ -196,16 +196,17 @@ select_when: "Select when the query mentions scallops"          # query keyword
 select_when: "If termType is d, select implicit-vs-explicit"    # termType→page rule
 ```
 
-The doctor (`wiki_api/doctor.py`, check `selection_metadata`) fails any prompt-facing page missing `select_when`, and fails any `select_when` longer than 400 characters.
+The doctor (`wiki_api/doctor.py`, check `selection_metadata`) fails any prompt-facing page missing `select_when`.
 
 ## Source Tiers
 
-Use source tiers only when the authority distinction matters. Do not add them mechanically to every old page.
+Use `mixed` for several kinds of evidence, `authoritative_rule` for a formal rule source, `expert_guidance` for supporting guidance, `local_policy` for project choices and `diagnostic` for observations. A page tier cannot make every sentence on a page binding.
 
-- `authoritative_rule`: EFSA catalogue, EFSA business rules, official validator behaviour, ChemMon reporting guidance, legislation, or other sources that can define validation/reporting obligations.
-- `expert_guidance`: official institutional or expert FoodEx2 guidance, training, or coding guides that explain conventions, examples, and interpretation but should not override authoritative rules.
-- `local_policy`: project-specific reference decisions, scoring conventions, or grey-area choices that are useful for this wiki but not official FoodEx2 rules.
-- `diagnostic`: model logs, retrieval comparisons, failure analyses, and tool observations used to improve the system but not to create rules directly.
+## Statement Evidence
+
+Follow [the rule register](docs/rule-register.md) on every guidance, validation, reporting, maintenance and runtime page. Keep one stable identifier per authored statement, with source, location, scope and type. Cite physical PDF pages. Split a recommendation from an obligation and a local inference from its evidence. Keep comparison rows and the conditions of a numbered business rule together where they have one basis. Keep page sources in sync with all cited files.
+
+FoodEx2 definitions, annual changes, reporting instructions, validator behaviour, correspondence, supporting material and wiki decisions have separate source families. First match the scope and collection. A later forecast alone never changes an active warning into an error. Preserve conflicts and earlier editions explicitly. Use external catalogue and validator tools to establish current eligibility and implementation behaviour.
 
 ## Wiki Interpretations
 
@@ -214,7 +215,7 @@ A conclusion that goes further than its source must be visible as the wiki's own
 - Put it in its own bullet that starts with `Wiki interpretation, not EFSA text:`.
 - Do not place it before or inside a source citation that does not state it.
 - Say what it rests on when that is not obvious, for example a scope note.
-- Do not use it for a question the sources leave open. Record that in `log.md` or an issue until a maintainer decides.
+- Do not use it for a question the sources leave open. Keep the competing evidence together in a `conflict` entry and record the follow-up in `log.md`.
 
 ## Section Conventions
 

@@ -228,11 +228,54 @@ def test_dry_run_shows_calls_and_never_opens_client(wiki, monkeypatch, capsys):
                 "guide.txt",
                 "--max-source-chars",
                 "12",
+                "--max-tokens",
+                "26000",
                 "--dry-run",
             ]
         )
         == 0
     )
     result = json.loads(capsys.readouterr().out)
-    assert len(result["review_plan"]) == 2
+    assert len(result["review_plan"]) == result["settings"]["calls"] == 2
+    assert result["settings"]["max_output_tokens_per_call"] == 26000
     assert result["source"]["source_text"].endswith("Second rule.")
+
+
+def test_log_is_opt_in_and_batched_once_per_source_part(wiki, capsys):
+    text = "First rule.\nSecond rule."
+    log = "History\n" * 2500 + "Final exception."
+    (wiki / "guide.txt").write_text(text, encoding="utf-8")
+    (wiki / "log.md").write_text(log, encoding="utf-8")
+    (wiki / "raw/efsa-guidance/process-facets.md").write_text("A" * 15000, encoding="utf-8")
+
+    args = [
+        "--root", str(wiki), "--dry-run", "--source-file", "guide.txt",
+        "--page", "process-facets.md", "--max-source-chars", "12",
+        "--max-page-chars", "5000",
+    ]
+    assert intake.main(args) == 0
+    default = json.loads(capsys.readouterr().out)
+    assert "recent_log_excerpt" not in default
+    assert [p["page_name"] for p in default["selected_existing_pages"]] == ["process-facets.md"]
+
+    for options in (["--include-log"], ["--page", "log.md"], ["--page", "log.md", "--include-log"]):
+        assert intake.main(args + options) == 0
+        payload = json.loads(capsys.readouterr().out)
+        assert [p["page_name"] for p in payload["selected_existing_pages"]] == [
+            "process-facets.md", "log.md"
+        ]
+        client = FakeAnthropicClient()
+        plan = payload.pop("review_plan")
+        result = client.review(payload)
+        assert len(client.requests) == len(plan)
+        assert "log.md" in result.coverage[-1]
+        logs = {}
+        for call in client.requests:
+            assert "recent_log_excerpt" not in call
+            part = tuple(call["input_coverage"]["chars"])
+            for p in call["selected_existing_pages"]:
+                if p["page_name"] == "log.md":
+                    logs.setdefault(part, []).append(p["content"])
+        assert len(logs) == 2
+        for fragments in logs.values():
+            assert "".join(fragments) == log

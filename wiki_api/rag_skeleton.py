@@ -90,8 +90,8 @@ def apply_rag_skeleton(
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Return the context with the skeleton applied, plus a trace block.
 
-    ``limit`` stays a cap on distinct non-runtime pages: required roles win
-    over the lowest-ranked optional pages when backfilling needs room.
+    ``limit`` applies to Qdrant retrieval. Adding core pages must not evict
+    the evidence retrieved for this particular question.
     """
     items = [
         {"answerer_page": answerer_page, "page_summary": page_summary}
@@ -134,10 +134,7 @@ def apply_rag_skeleton(
     skeleton = enforce_skeleton(
         skeleton_input,
         skeleton_policy,
-        max_pages=max(limit, len(policy.required_roles)),
     )
-    trimmed = set(skeleton.trimmed)
-    items = [item for item in items if item["answerer_page"]["page_name"] not in trimmed]
 
     # Pinned pages are always hydrated from the store: a retrieved chunk of a
     # required page is one section, not coverage of the page.
@@ -194,6 +191,7 @@ def apply_rag_skeleton(
     }
     trace = {
         "skeleton_version": policy.skeleton_version,
+        "retrieval_limit": limit,
         "reporting_domain": domain,
         "reporting_domain_source": domain_source,
         "reporting_domain_known": own_overlays is not None,

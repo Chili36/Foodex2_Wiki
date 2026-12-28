@@ -8,10 +8,10 @@ and communicates with its host over stdio. The adapter opens no listening port.
 
 | Tool | Existing API | Model use |
 | --- | --- | --- |
-| `search_guidance(query, limit=10)` | `GET /wiki/search` | None; literal text/phrase search |
+| `search_guidance(query, limit=None)` | `GET /wiki/search` | None; literal text/phrase search |
 | `get_guidance_page(page_name)` | `GET /wiki/pages/{page_name}` | None; full Markdown and source references |
-| `get_coding_context(search_term, candidate_hints=[], context={}, deconstructed_query={}, max_pages=7)` | `POST /wiki/context-pack` | Configured page selector |
-| `ask_guidance(question, max_pages=7)` | `POST /wiki/ask` | Configured selector and answerer |
+| `get_coding_context(search_term, candidate_hints=[], context={}, deconstructed_query={}, max_pages=None)` | `POST /wiki/context-pack` | Configured page selector |
+| `ask_guidance(question, max_pages=None)` | `POST /wiki/ask` | Configured selector and answerer |
 
 For a coding case, start with `get_coding_context` and reason from the returned
 runtime rules, policy contract and guidance. Supply known candidates only, and
@@ -62,9 +62,6 @@ command = "/absolute/path/to/LLM Knowledge Base/.venv/bin/python"
 args = ["/absolute/path/to/LLM Knowledge Base/scripts/run_wiki_mcp.py"]
 startup_timeout_sec = 15
 tool_timeout_sec = 150
-
-[mcp_servers.foodex2_knowledge.tools.get_coding_context]
-output_token_limit = 24000
 ```
 
 Configure a stdio-capable host to launch the interpreter and script using absolute
@@ -123,11 +120,10 @@ the relevant Claude Code project's `CLAUDE.md`:
 The default API origin is `http://127.0.0.1:8010`. Override it using `--api-url`
 or `WIKI_MCP_API_URL`; only loopback HTTP origins are accepted in this pilot.
 Set `--timeout` or `WIKI_MCP_TIMEOUT_SECONDS` to change the 120-second HTTP timeout
-(allowed range: 1–600 seconds). Configure the host's tool-call timeout slightly
+to another finite positive value. Configure the host's tool-call timeout slightly
 longer than the adapter timeout. Logs go to stderr, leaving stdout for MCP.
 
-Search results are capped at 20, context packs at 4–10 pages including runtime
-rules, and guidance briefs at 1–10 pages. Unknown page names and invalid inputs
+Omit `limit` and `max_pages` to return all literal matches or keep all selected pages. An explicit context budget must fit runtime and three roles. Guidance briefs and literal search accept any positive budget. Check the host's tool output settings separately. A host may shorten replies even when the adapter sends all the text. Unknown page names and invalid inputs
 produce tool errors. Connection, timeout, and backend failures produce actionable
 errors without forwarding upstream exception bodies. Calls are not automatically
 retried: a timed-out model request may still be running in the API.
@@ -139,7 +135,7 @@ JSON text block, including sources, source tiers, citations and usage traces whe
 the endpoint provides them. Missing source tiers remain null, not inferred.
 
 The four underlying API endpoints now include `knowledge_revision`, a SHA-256
-fingerprint of all served Markdown filenames and contents at response assembly.
+fingerprint of served Markdown filenames, their contents and rule source definitions at response assembly.
 This includes uncommitted edits and changes when a served page is added, removed
 or edited. It excludes raw PDFs, model settings and derived indexes. It is a
 content identifier, not a Git commit, immutable snapshot, or guarantee of identical

@@ -19,3 +19,6 @@ evals/coverage/reports/*
 
 # Local EFSA evidence, downloaded publications and unpublished assessment results
 reports/publication-monitor/
+
+# Local offline exports generated directly from the reviewed Markdown
+reports/rule-register/

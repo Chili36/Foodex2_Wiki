@@ -19,7 +19,6 @@ DEFAULT_SOURCE_COLLECTION = "foodex2_source_docs_v2"
 DEFAULT_WIKI_COLLECTION = "foodex2_wiki_markdown_v2"
 DEFAULT_WIKI_CANDIDATE_FLOOR = 30
 DEFAULT_WIKI_CANDIDATE_MULTIPLIER = 5
-MAX_WIKI_CANDIDATES = 100
 WikiRetrievalStrategy = Literal["legacy_topk", "diverse_pages"]
 
 
@@ -185,12 +184,9 @@ def _dedupe(values: list[str]) -> list[str]:
 
 
 def _wiki_candidate_limit(final_page_limit: int) -> int:
-    return min(
-        MAX_WIKI_CANDIDATES,
-        max(
-            DEFAULT_WIKI_CANDIDATE_FLOOR,
-            final_page_limit * DEFAULT_WIKI_CANDIDATE_MULTIPLIER,
-        ),
+    return max(
+        DEFAULT_WIKI_CANDIDATE_FLOOR,
+        final_page_limit * DEFAULT_WIKI_CANDIDATE_MULTIPLIER,
     )
 
 
@@ -418,7 +414,7 @@ def retrieve_qdrant_ask_context(
         timeout=timeout,
     )
     effective_candidate_limit = (
-        max(limit, min(candidate_limit, MAX_WIKI_CANDIDATES))
+        max(limit, candidate_limit)
         if effective_strategy == "diverse_pages" and candidate_limit is not None
         else _wiki_candidate_limit(limit)
         if effective_strategy == "diverse_pages"

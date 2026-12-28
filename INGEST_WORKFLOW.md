@@ -1,6 +1,6 @@
 ---
 title: "Ingest Workflow"
-last_updated: "2026-06-12"
+last_updated: "2026-12-28"
 related:
   - "[[KNOWLEDGE_ARCHITECTURE]]"
   - "[[MAINTENANCE_WORKFLOW]]"
@@ -54,13 +54,10 @@ The goal is not perfect one-shot completeness. The goal is a durable, updateable
 - Add the source file to `foodex2_docs/`.
 - Keep the raw file immutable.
 - Do not edit or rename the source casually after ingest starts.
-- Assign a source tier when the authority distinction matters:
-  - `authoritative_rule` for EFSA catalogue/rules, validator behaviour, ChemMon reporting guidance, legislation, or other sources that can define obligations
-  - `expert_guidance` for official institutional or expert coding guidance, training, examples, and conventions
-  - `local_policy` for project-specific scoring references or grey-area decisions
-  - `diagnostic` for model logs, retrieval comparisons, and failure analyses
-- A lower-tier source can improve explanations and examples, but it must not silently override a higher-tier rule source.
-- Between EFSA documents, the latest text applies. Annual maintenance reports can contain coding rules, not only catalogue changes: read each one for rules that differ from the guidance pages, and update those pages, not only the `maintenance-*` page.
+- Identify its family, edition, intended use and publication date. A new publication remains a candidate until reviewed. For accepted material update [the source definitions](docs/rule-sources.json) and the monitored publication record for a PDF. Keep earlier editions and their evidence.
+- Use [the rule register](docs/rule-register.md) to find statements that rely on the source, including local interpretations and downstream references. Check the original pages, tables and any exceptions.
+- Compare editions within the same scope. Check annual reports for cumulative changes. Silence in the next report does not repeal an earlier change. A reporting instruction applies only to its domain and collection. A later example need not supersede a general rule.
+- Keep controlled terminology outside this ingest. Check the applicable catalogue hierarchy and the validator separately when examples depend on them.
 
 ## 2. Run A Structure Scan First
 
@@ -97,11 +94,10 @@ For LLM-assisted intake, use:
 python -m wiki_api.source_intake \
   --source-file foodex2_docs/new-source.pdf \
   --source-tier expert_guidance \
-  --page base-term-selection.md
+  --page base-term-selection.md --dry-run
 ```
 
-This offline command uses `WIKI_INTAKE_MODEL`. Adaptive thinking is off by default;
-enable it with `--thinking` only for a difficult source-authority review.
+Read the request plan before removing `--dry-run`. Each source part is compared with every selected wiki batch. The character options control batch sizes. All ranges are retained. Pass `--include-log` to include the full log as additional evidence. Review gaps between parts, especially tables and exceptions. A dry run uses no model. An actual run uses `WIKI_INTAKE_MODEL` and may incur charges per request. Adaptive thinking is opt-in with `--thinking`.
 If direct PDF text extraction is sparse or incomplete, rerun with `--source-text-file` pointing to OCR or curated extracted text before relying on the report.
 
 ## 4. Build Or Update The Topic Map
@@ -316,6 +312,7 @@ Every meaningful ingest or maintenance pass should also:
 
 - update `index.md` if navigation changed
 - run `python -m wiki_api.doctor`
+- label each changed statement and check affected dependants in the register
 - update `log.md`
 - explain whether the change is:
   - `ingest`
