@@ -23,7 +23,6 @@ def test_physical_division_rule_survives_each_evidence_surface(surface):
         evidence = [store.clean_content_for_model(page)]
     elif surface == "context":
         evidence = [store.prompt_content_for_context_pack(page)]
-        assert "## Appendix A2 Codes" in evidence[0]
         assert "## Worked Examples" in evidence[0]
     else:
         evidence = [chunk["chunk_text"] for chunk in _chunk_page(

@@ -18,7 +18,7 @@ related:
   - "[[facet-coding-rules]]"
   - "[[code-string-format]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # FoodEx2 Overview
@@ -93,9 +93,9 @@ Read these roles with [[base-term-selection]]: choose the correct food type firs
 <!-- rule: OV-016 core:40 general example -->
 - Before: `orange nectar`. After: `A03BG`. A valid FoodEx2 code can be only the base term when no extra detail is needed. (EFSA guidance p40)
 <!-- rule: OV-017 core:40,51 general example status=historical topic=light -->
-- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. The same base term becomes more specific through added facets. (EFSA guidance p40) The example shows the format; for light products see [[facet-coding-rules]].
+- Before: `orange nectar, calcium-fortified, sugar free, organic`. After: `A03BG#F09.A0EXH$F10.A077L$F21.A07SE`. The same base term becomes more specific through added facets. (EFSA guidance p40) The example shows the format; for light products see [[light-and-diet-products]].
 <!-- rule: OV-018 wiki+core:48+training:6+anses:49,80+m2020:11 general example topic=quinoa depends=BASE-033 -->
-- For quinoa flour the historical parent `A04KS#F27.A000R` reflects the 2020 update omitting `F26.A07XE` when origin specifies the food. Also consider the narrower `A04KT#F27.A000R` for flours not separately listed. See [[base-term-selection]]. (EFSA guidance p48, Training p6, ANSES guidance p49, p80, 2020 maintenance p11)
+- For quinoa flour the historical parent `A04KS#F27.A000R` reflects the 2020 update omitting `F26.A07XE` when origin specifies the food. Also consider the narrower `A04KT#F27.A000R` for flours not separately listed. See [[missing-terms-and-generic-fallback]]. (EFSA guidance p48, Training p6, ANSES guidance p49, p80, 2020 maintenance p11)
 
 ## Relevant Policy
 

@@ -20,16 +20,13 @@ def evidence(name, surface):
     if surface == "context":
         text = store.prompt_content_for_context_pack(page)
         assert "## Worked Examples" in text
-        if name == "process-facets.md":
-            assert "## Appendix A2 Codes" in text
         return [text]
     return [chunk["chunk_text"] for chunk in _chunk_page(store=store, page=page, max_chars=2800)]
 
 
 @pytest.mark.parametrize("surface", ["ask", "context", "rag"])
-@pytest.mark.parametrize("page", ["base-term-selection.md", "process-facets.md"])
-def test_normal_status_and_exceptions_reach_the_coder(page, surface):
-    blocks = evidence(page, surface)
+def test_normal_status_and_exceptions_reach_the_coder(surface):
+    blocks = evidence("processing-status.md", surface)
     assert any(all(fragment in block for fragment in (
         "Wiki interpretation, not EFSA text:", "omit", "redundant", "normal state",
         "F28.A07HS", "F28.A0C0S", CODES["RAW-02"],
@@ -43,16 +40,16 @@ def test_normal_status_and_exceptions_reach_the_coder(page, surface):
 
 @pytest.mark.parametrize("surface", ["ask", "context", "rag"])
 def test_heat_status_is_independent_and_domain_severity_is_preserved(surface):
-    blocks = evidence("process-facets.md", surface)
+    blocks = evidence("processing-status.md", surface)
     assert any(all(fragment in block for fragment in (
         "F28.A07HS", "Grinding can coexist", "F28.A0C0S", "domain",
         CODES["RAW-05"], "CHEMON19 recommends", "warning",
     )) for block in blocks)
-    assert any(CODES["SPICE-04"] in block for block in blocks)
+    assert any(CODES["SPICE-04"] in block for block in evidence("process-facets.md", surface))
 
 
 def test_examples_match_the_proposed_outcomes_without_routing():
-    text, = evidence("process-facets.md", "ask")
+    text, = evidence("processing-status.md", "ask")
     for item in CASES:
         if item["id"] in {"HERB-01", "HERB-02", "SPICE-02", "SPICE-03"}:
             assert f'Before: `{item["input"].lower()}`. After: `{item["expected_code"]}`.' in text

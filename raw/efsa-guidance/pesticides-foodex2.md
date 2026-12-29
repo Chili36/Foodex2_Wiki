@@ -23,7 +23,7 @@ related:
   - "[[maintenance-2016-2018]]"
   - "[[maintenance-2024]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # FoodEx2 In Pesticide Residue Monitoring
@@ -103,7 +103,7 @@ These are release-specific changes, not a substitute for current catalogue mappi
 <!-- rule: PEST-022 wiki+cm2026:41 pesticides example topic=matrix -->
 - A search term naming a regulated raw commodity in Annex I normally stays in the raw commodity branch and should use the pesticide-valid FoodEx2 candidate that maps to `MATRIX`.
 <!-- rule: PEST-023 m2024:19+m2016-2018:13-14 pesticides example topic=soya depends=MA2024-006,MA20162018-004 -->
-- Dry pulses are raw commodities. For dry soya, use `A015P` in place of deprecated `A0DCH`. See [[base-term-selection]]. (2016-2018 maintenance p13-14, 2024 maintenance p19)
+- Dry pulses are raw commodities. For dry soya, use `A015P` in place of deprecated `A0DCH`. See [[processing-status]]. (2016-2018 maintenance p13-14, 2024 maintenance p19)
 <!-- rule: PEST-024 wiki+cm2026:44,49-50+br pesticides example topic=origin depends=PEST-009 -->
 - For processed cereal, juice, oil or a composite, keep the correct identity when pesticide legislation refers to a raw commodity. Use F27 for derivative origin and F04 for characterising ingredients of composites.
 <!-- rule: PEST-025 wiki+cm2026:32,56 pesticides example -->

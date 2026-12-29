@@ -7,7 +7,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2015]]"
   - "[[maintenance-2019]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Maintenance 2016-2018
@@ -25,7 +25,7 @@ last_updated: "2026-12-28"
 ## Structural Changes
 
 <!-- rule: MA20162018-004 m2016-2018:13-14 history change status=historical -->
-- Changed 48 dry pulse terms from derivative to raw commodity, because pulses are harvested dry. See [[base-term-selection]]. (2016-2018 maintenance p13-14)
+- Changed 48 dry pulse terms from derivative to raw commodity, because pulses are harvested dry. See [[processing-status]]. (2016-2018 maintenance p13-14)
 <!-- rule: MA20162018-005 m2016-2018:16 history change status=historical -->
 - Dismissed `A011P` Potato boiled, `A011R` Potato baked and `A003E` Rice grain, parboiled. See [[process-facets]]. (2016-2018 maintenance p16 Table 7)
 <!-- rule: MA20162018-006 m2016-2018:16 history change status=historical -->

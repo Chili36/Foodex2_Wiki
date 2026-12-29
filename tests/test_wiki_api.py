@@ -1385,7 +1385,7 @@ def test_policy_pack_uses_librarian_response() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert len(payload["guiding_principles"]) >= 4
-    assert payload["policy_contract"]["policy_version"] == "2026-12-28-v0.13"
+    assert payload["policy_contract"]["policy_version"] == "2026-12-29-v0.14"
     assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
     assert payload["policy_contract"]["anti_patterns"][0]["id"] == "AP-001"
     assert "business-rules.md BR19" in payload["policy_contract"]["binding_rules"][0]["derived_from"]
@@ -1444,7 +1444,7 @@ def test_context_pack_returns_only_pages_and_trace() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert len(payload["guiding_principles"]) >= 4
-    assert payload["policy_contract"]["policy_version"] == "2026-12-28-v0.13"
+    assert payload["policy_contract"]["policy_version"] == "2026-12-29-v0.14"
     assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
     assert payload["guiding_principles"][2].startswith("FoodEx2 prefers modular description")
     assert payload["pages_used"] == [
@@ -1488,7 +1488,7 @@ def test_context_pack_returns_only_pages_and_trace() -> None:
     assert base_content.startswith("# Base Term Selection")
     assert "## Start With Food Type" in base_content
     assert "## Worked Examples" in base_content
-    assert "kangaroo fresh fat tissue" in base_content
+    assert "mixed vegetable salad" in base_content
     assert "## Relevant Policy" in base_content
     assert "## Relevant Business Rules" in base_content
     assert "[[" not in base_content
@@ -1706,7 +1706,7 @@ def test_solve_returns_final_code_and_stage_traces() -> None:
     )
     assert response.status_code == 200
     payload = response.json()
-    assert payload["policy_contract"]["policy_version"] == "2026-12-28-v0.13"
+    assert payload["policy_contract"]["policy_version"] == "2026-12-29-v0.14"
     assert payload["solution"]["constructedCode"] == "A044C#F04.A00VV$F04.A00GZ$F18.A07NN$F19.A07PF"
     assert payload["solution"]["validationCheck"]["passes"] is True
     assert payload["solution"]["confidence"] == 5
@@ -1855,7 +1855,7 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
 
 def test_policy_contract_is_loaded_from_markdown_source() -> None:
     contract = build_policy_contract()
-    assert contract["policy_version"] == "2026-12-28-v0.13"
+    assert contract["policy_version"] == "2026-12-29-v0.14"
     assert contract["constitution"][0]["id"] == "C01"
     assert contract["decision_procedure"][0]["name"] == "determine_food_type"
     assert contract["anti_patterns"][0]["id"] == "AP-001"

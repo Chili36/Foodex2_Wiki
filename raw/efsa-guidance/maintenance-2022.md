@@ -7,7 +7,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2021]]"
   - "[[maintenance-2023]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Maintenance 2022
@@ -33,7 +33,7 @@ last_updated: "2026-12-28"
 <!-- rule: MA2022-007 m2022:12 history change status=historical -->
 - `F28.A18TD` distinguishes circulating hot-air cooking from frying by immersion. See [[process-facets]]. (2022 maintenance p12)
 <!-- rule: MA2022-008 m2022:12-13,17 history change status=historical -->
-- For pig Trichinella sampling, the former `A07SF` gave way to `F21.A18YL` and `F21.A18YM` according to official recognition of controlled housing. See [[facet-coding-rules]]. (2022 maintenance p12-13, p17)
+- For pig Trichinella sampling, the former `A07SF` gave way to `F21.A18YL` and `F21.A18YM` according to official recognition of controlled housing. See [[production-method-facets]]. (2022 maintenance p12-13, p17)
 <!-- rule: MA2022-009 m2022:14 history change status=historical -->
 - For `A03TF` and `A03TG`, the implicit origin moved from F27 to F04. (2022 maintenance p14)
 

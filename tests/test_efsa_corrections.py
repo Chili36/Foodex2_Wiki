@@ -11,11 +11,11 @@ CASES = json.loads((ROOT / "evals/efsa-corrections/cases.json").read_text())
 LABEL = "Wiki interpretation, not EFSA text:"
 
 RULES = [
-    ("facet-coding-rules.md", ["F10.A0CRG", "F10.A077L", "should not be reported"]),
-    ("facet-coding-rules.md", ["F21.A07RY", "A01TF", "game meat", "farmed"]),
-    ("facet-coding-rules.md", ["F21.A0C6Y", "F21.A18FG", "non-organic"]),
+    ("light-and-diet-products.md", ["F10.A0CRG", "F10.A077L", "should not be reported"]),
+    ("production-method-facets.md", ["F21.A07RY", "A01TF", "game meat", "farmed"]),
+    ("production-method-facets.md", ["F21.A0C6Y", "F21.A18FG", "non-organic"]),
     ("process-facets.md", ["A00ZT#F28.A07GL", "A00ZT#F28.A07GX", "A011P", "dismissed"]),
-    ("base-term-selection.md", ["dry pulses", "A013M", "raw commodities"]),
+    ("processing-status.md", ["dry pulses", "A013M", "raw commodities"]),
     ("base-term-selection.md", ["A03RX", "dismissed", "A03GB", "A03SJ"]),
     ("packaging-facets.md", ["F10.A18PX", "CHEMON83", "Do not combine"]),
     ("packaging-facets.md", ["bisphenols", "mandatory", "CHEMON14"]),
@@ -37,10 +37,10 @@ def test_each_efsa_rule_reaches_the_coder_and_is_labelled(page, fragments):
 
 
 @pytest.mark.parametrize("page,fragment", [
-    ("facet-coding-rules.md", "lactose free"),
-    ("facet-coding-rules.md", "naturally low in fat"),
-    ("facet-coding-rules.md", "even when the source does not say"),
-    ("facet-coding-rules.md", "game species name alone"),
+    ("light-and-diet-products.md", "lactose free"),
+    ("light-and-diet-products.md", "naturally low in fat"),
+    ("light-and-diet-products.md", "even when the source does not say"),
+    ("production-method-facets.md", "game species name alone"),
     ("packaging-facets.md", "Do not invent a packaging material"),
     ("packaging-facets.md", "Missing packaging information"),
     ("contaminants-foodex2.md", "records what was done to the sample"),

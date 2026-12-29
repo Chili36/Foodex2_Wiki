@@ -1,0 +1,324 @@
+{
+  "knowledge_revision": "sha256:fb9867dbc8af9aa5e16b5fd2ec43c2e6728adf6ac65386806ac8d9de31d825a0",
+  "chars_per_token": 4,
+  "wiki": {
+    "pages": 48,
+    "ask_chars": 375794
+  },
+  "endpoints": {
+    "context-pack": {
+      "selector_fixed_chars": 13718,
+      "response_fixed_chars": 16674,
+      "cases": 40,
+      "mean_pages": 4.5,
+      "pack_chars": {
+        "mean": 35651,
+        "median": 35518,
+        "max": 57571
+      },
+      "label_share": 0.13130218070283453
+    },
+    "ask": {
+      "selector_fixed_chars": 16152,
+      "response_fixed_chars": 0,
+      "cases": 8,
+      "mean_pages": 1,
+      "pack_chars": {
+        "mean": 6360,
+        "median": 6172,
+        "max": 12702
+      },
+      "label_share": 0.11634762784481742
+    }
+  },
+  "pages": [
+    {
+      "page": "WIKI_ARCHITECTURE_FOR_MODELS.md",
+      "ask_chars": 31468,
+      "context_pack_chars": null,
+      "label_chars": 0
+    },
+    {
+      "page": "policy-contract.md",
+      "ask_chars": 19675,
+      "context_pack_chars": 19663,
+      "label_chars": 2240
+    },
+    {
+      "page": "business-rules.md",
+      "ask_chars": 17127,
+      "context_pack_chars": 16750,
+      "label_chars": 3008
+    },
+    {
+      "page": "README.md",
+      "ask_chars": 13090,
+      "context_pack_chars": null,
+      "label_chars": 0
+    },
+    {
+      "page": "INGEST_WORKFLOW.md",
+      "ask_chars": 12702,
+      "context_pack_chars": null,
+      "label_chars": 0
+    },
+    {
+      "page": "SCHEMA.md",
+      "ask_chars": 12615,
+      "context_pack_chars": null,
+      "label_chars": 0
+    },
+    {
+      "page": "MAINTENANCE_WORKFLOW.md",
+      "ask_chars": 12419,
+      "context_pack_chars": null,
+      "label_chars": 0
+    },
+    {
+      "page": "KNOWLEDGE_ARCHITECTURE.md",
+      "ask_chars": 12314,
+      "context_pack_chars": null,
+      "label_chars": 0
+    },
+    {
+      "page": "facet-coding-rules.md",
+      "ask_chars": 12079,
+      "context_pack_chars": 12019,
+      "label_chars": 1276
+    },
+    {
+      "page": "base-term-selection.md",
+      "ask_chars": 11597,
+      "context_pack_chars": 11525,
+      "label_chars": 1278
+    },
+    {
+      "page": "contaminants-foodex2.md",
+      "ask_chars": 10998,
+      "context_pack_chars": 10966,
+      "label_chars": 1992
+    },
+    {
+      "page": "vmpr-foodex2.md",
+      "ask_chars": 10508,
+      "context_pack_chars": 10488,
+      "label_chars": 1900
+    },
+    {
+      "page": "domoic-acid-scallops.md",
+      "ask_chars": 10493,
+      "context_pack_chars": 10473,
+      "label_chars": 568
+    },
+    {
+      "page": "anses-codification-guidance.md",
+      "ask_chars": 10030,
+      "context_pack_chars": 9925,
+      "label_chars": 1585
+    },
+    {
+      "page": "process-facets.md",
+      "ask_chars": 9675,
+      "context_pack_chars": 9580,
+      "label_chars": 959
+    },
+    {
+      "page": "chemical-monitoring-foodex2.md",
+      "ask_chars": 8964,
+      "context_pack_chars": 8876,
+      "label_chars": 1597
+    },
+    {
+      "page": "pesticides-foodex2.md",
+      "ask_chars": 8891,
+      "context_pack_chars": 8855,
+      "label_chars": 1475
+    },
+    {
+      "page": "domain-specific-validation.md",
+      "ask_chars": 8737,
+      "context_pack_chars": 8685,
+      "label_chars": 2053
+    },
+    {
+      "page": "processing-status.md",
+      "ask_chars": 8098,
+      "context_pack_chars": 8062,
+      "label_chars": 1243
+    },
+    {
+      "page": "validation-rules.md",
+      "ask_chars": 7751,
+      "context_pack_chars": 7687,
+      "label_chars": 1566
+    },
+    {
+      "page": "vmpr-legislative-mapping.md",
+      "ask_chars": 7567,
+      "context_pack_chars": 7511,
+      "label_chars": 995
+    },
+    {
+      "page": "additives-flavourings-foodex2.md",
+      "ask_chars": 7533,
+      "context_pack_chars": 7509,
+      "label_chars": 1420
+    },
+    {
+      "page": "selection-policy.md",
+      "ask_chars": 6834,
+      "context_pack_chars": null,
+      "label_chars": 304
+    },
+    {
+      "page": "maintenance-2025.md",
+      "ask_chars": 6833,
+      "context_pack_chars": null,
+      "label_chars": 858
+    },
+    {
+      "page": "ingredient-facets.md",
+      "ask_chars": 6780,
+      "context_pack_chars": 6736,
+      "label_chars": 783
+    },
+    {
+      "page": "foodex2-overview.md",
+      "ask_chars": 6682,
+      "context_pack_chars": 6646,
+      "label_chars": 999
+    },
+    {
+      "page": "term-type-facet-constraints.md",
+      "ask_chars": 6360,
+      "context_pack_chars": 6304,
+      "label_chars": 798
+    },
+    {
+      "page": "implicit-vs-explicit-facets.md",
+      "ask_chars": 6336,
+      "context_pack_chars": 6260,
+      "label_chars": 777
+    },
+    {
+      "page": "packaging-facets.md",
+      "ask_chars": 6007,
+      "context_pack_chars": 5987,
+      "label_chars": 1033
+    },
+    {
+      "page": "process-descriptor-reference.md",
+      "ask_chars": 5526,
+      "context_pack_chars": 5494,
+      "label_chars": 613
+    },
+    {
+      "page": "process-validation-rules.md",
+      "ask_chars": 5206,
+      "context_pack_chars": 5154,
+      "label_chars": 665
+    },
+    {
+      "page": "RUNTIME_RULES.md",
+      "ask_chars": 4557,
+      "context_pack_chars": 4557,
+      "label_chars": 642
+    },
+    {
+      "page": "structural-validation.md",
+      "ask_chars": 4372,
+      "context_pack_chars": 4348,
+      "label_chars": 1160
+    },
+    {
+      "page": "maintenance-2015.md",
+      "ask_chars": 4358,
+      "context_pack_chars": null,
+      "label_chars": 1014
+    },
+    {
+      "page": "maintenance-2020.md",
+      "ask_chars": 3970,
+      "context_pack_chars": null,
+      "label_chars": 826
+    },
+    {
+      "page": "missing-terms-and-generic-fallback.md",
+      "ask_chars": 3733,
+      "context_pack_chars": 3709,
+      "label_chars": 432
+    },
+    {
+      "page": "PROJECT_CONTEXT.md",
+      "ask_chars": 3667,
+      "context_pack_chars": null,
+      "label_chars": 0
+    },
+    {
+      "page": "maintenance-2016-2018.md",
+      "ask_chars": 3329,
+      "context_pack_chars": null,
+      "label_chars": 849
+    },
+    {
+      "page": "maintenance-2019.md",
+      "ask_chars": 3298,
+      "context_pack_chars": null,
+      "label_chars": 821
+    },
+    {
+      "page": "maintenance-2022.md",
+      "ask_chars": 2946,
+      "context_pack_chars": null,
+      "label_chars": 688
+    },
+    {
+      "page": "maintenance-history.md",
+      "ask_chars": 2909,
+      "context_pack_chars": null,
+      "label_chars": 240
+    },
+    {
+      "page": "maintenance-2024.md",
+      "ask_chars": 2823,
+      "context_pack_chars": null,
+      "label_chars": 692
+    },
+    {
+      "page": "code-string-format.md",
+      "ask_chars": 2817,
+      "context_pack_chars": 2789,
+      "label_chars": 495
+    },
+    {
+      "page": "production-method-facets.md",
+      "ask_chars": 2757,
+      "context_pack_chars": 2737,
+      "label_chars": 357
+    },
+    {
+      "page": "maintenance-2021.md",
+      "ask_chars": 2643,
+      "context_pack_chars": null,
+      "label_chars": 610
+    },
+    {
+      "page": "maintenance-2023.md",
+      "ask_chars": 2537,
+      "context_pack_chars": null,
+      "label_chars": 615
+    },
+    {
+      "page": "light-and-diet-products.md",
+      "ask_chars": 2502,
+      "context_pack_chars": 2494,
+      "label_chars": 334
+    },
+    {
+      "page": "animal-sampling-facets.md",
+      "ask_chars": 1681,
+      "context_pack_chars": 1673,
+      "label_chars": 219
+    }
+  ]
+}

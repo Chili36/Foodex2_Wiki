@@ -25,7 +25,7 @@ related:
   - "[[maintenance-2024]]"
   - "[[domain-specific-validation]]"
   - "[[vmpr-legislative-mapping]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # FoodEx2 In Chemical Monitoring
@@ -68,7 +68,7 @@ last_updated: "2026-12-28"
 <!-- rule: CM-014 cm2026:56,103 chemmon requirement severity=error topic=matrix-text -->
 - In ChemMon, `F26.A07XE` Other requires the corresponding description. Use `sampMatText` for `sampMatCode` (GBR15) and `anMatText` for `anMatCode` (GBR16). Missing text is an error. This condition does not apply to `F26.A07XD` Unspecified. (ChemMon 2026 p56, p103)
 <!-- rule: CM-015 wiki+cm2026:52-53 chemmon interpretation topic=unspecified -->
-- Wiki interpretation, not EFSA text: a generic base alone does not establish missing detail. EFSA gives processed cereal-based infant food `A03QX` and baked crispbread `A0CHT#F28.A07GX` without Unspecified. See [[base-term-selection]]. (ChemMon 2026 p52-53)
+- Wiki interpretation, not EFSA text: a generic base alone does not establish missing detail. EFSA gives processed cereal-based infant food `A03QX` and baked crispbread `A0CHT#F28.A07GX` without Unspecified. See [[missing-terms-and-generic-fallback]]. (ChemMon 2026 p52-53)
 <!-- rule: CM-016 cm2026:33-36,48 chemmon requirement topic=feed -->
 - For feed, specify the target species in F23 if known and missing from the base. VMPR has specific provisions for generic and multi-species feed. (ChemMon 2026 p33-36, p48)
 <!-- rule: CM-017 cm2026:141 chemmon check severity=warning review=2027 topic=production-method -->
