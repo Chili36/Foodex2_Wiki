@@ -1,0 +1,222 @@
+[
+  {
+    "family": "foodex2",
+    "edition": "revision-2",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf",
+    "doi": "10.2903/sp.efsa.2015.en-804",
+    "sha256": "26fb6badf3855c8fa885b527b896250a86d7c305ad782adedd446a7af1ce49d5",
+    "listing_title": "The food classification and description system FoodEx2 (revision 2)",
+    "metadata": {
+      "title": "The food classification and description system FoodEx 2 (revision 2)",
+      "deposited": "2019-02-19T07:57:26Z",
+      "description_sha256": "86fe6dc897386aeb9fc4f2c37c799e16909a142daebaba5cb10888b15e50d899",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2015",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf",
+    "doi": "10.2903/sp.efsa.2016.en-1049",
+    "sha256": "bafaf3776dfb17e3532a016d00c687c56710ac13214fa4227a9448ca285cad10",
+    "listing_title": "FoodEx2 maintenance 2015",
+    "metadata": {
+      "title": "FoodEx2 annual maintenance 2015",
+      "deposited": "2017-03-07T19:35:17Z",
+      "description_sha256": "81a8c53d767f2674872fdd5e1639c88776cc13387c3a1037a6a75cc84863caf9",
+      "notices": {}
+    }
+  },
+  {
+    "family": "training",
+    "edition": "2018",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf",
+    "doi": "10.2903/sp.efsa.2018.en-1437",
+    "sha256": "98a38c1b310848f0564d2d5848fe3ed1997f87110bdc040231754f65ab931e46",
+    "listing_title": "Training on FoodEx2",
+    "metadata": {
+      "title": "Training on FoodEx2",
+      "deposited": "2019-10-19T20:50:15Z",
+      "description_sha256": "06cb2d15f6f77ba189ceb0581990b39ba2f65ce7a7c4b67e23446f2305856ba3",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2016-2018",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016‐2018.pdf",
+    "doi": "10.2903/sp.efsa.2019.en-1584",
+    "sha256": "4803f77332f109eef1e858aa327e997628fa40869d52898d017b8357d2d40879",
+    "listing_title": "FoodEx2 maintenance 2016‐2018",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2016‐2018",
+      "deposited": "2023-07-14T07:36:35Z",
+      "description_sha256": "248e8218871bd311dfab406868179fe9afc92b9d5016633c0b1ce2d748e890d3",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2019",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf",
+    "doi": "10.2903/sp.efsa.2020.en-1810",
+    "sha256": "926509bd2012c459cb46f01c004adc5de638e990b9262b5d1cb25feaecff9fd6",
+    "listing_title": "FoodEx2 maintenance 2019",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2019",
+      "deposited": "2022-10-07T23:34:27Z",
+      "description_sha256": "8d6422d617e775198a3af085bb90bb2f4a9dca93fd79e02b1805d0baa71b8930",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2020",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf",
+    "doi": "10.2903/sp.efsa.2021.en-6507",
+    "sha256": "4a4f3954fc7b31bebfe89bf0da60b1767794b44c88ce8417a2044944126ebee7",
+    "listing_title": "FoodEx2 maintenance 2020",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2020",
+      "deposited": "2023-06-15T08:36:48Z",
+      "description_sha256": "b92d7c61ee8b5bfba12f5e38f5206ec112676f2de5d638039b471a44526b679d",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2021",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf",
+    "doi": "10.2903/sp.efsa.2022.en-7220",
+    "sha256": "f8a7e804bb91e3bc5bce0bfd503b6e1ad2f702f251eaaf887c9bae690c9704b3",
+    "listing_title": "FoodEx2 maintenance 2021",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2021",
+      "deposited": "2022-10-08T03:39:12Z",
+      "description_sha256": "6d14ae00ddd804c8d20d4aa3c6652858d7c03ea29c3dd45947fa6cf82c603448",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2022",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2023 -  - FoodEx2 maintenance 2022.pdf",
+    "doi": "10.2903/sp.efsa.2023.en-7900",
+    "sha256": "cd8a4c47d857c1966606e7dfd1cfc0fa65ee503c5029356757791b5b6fc0b559",
+    "listing_title": "FoodEx2 maintenance 2022",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2022",
+      "deposited": "2023-04-21T08:12:38Z",
+      "description_sha256": "bae1d8c4dbd793c037e6fc2336aa4cf3b6c5c0311b6b0dea6380f47ec8c41244",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2023",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2024 -  - FoodEx2 maintenance 2023.pdf",
+    "doi": "10.2903/sp.efsa.2024.en-8813",
+    "sha256": "dd2b9eba2f54a26ce23155f92968c83330b52388fa97e9a0c9b43233c496a509",
+    "listing_title": "FoodEx2 maintenance 2023",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2023",
+      "deposited": "2024-05-06T13:12:16Z",
+      "description_sha256": "10eb6f3d07b0286837c124e6b503b66da52e16427b72d9428cd22a8455ac39a7",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2024",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2025 -  - FoodEx2 maintenance 2024.pdf",
+    "doi": "10.2903/sp.efsa.2025.en-9414",
+    "sha256": "3cbdefb949ba89e599cb88d2a148cc8eb0fcf9b4bd1882e41b93a586bd794c9e",
+    "listing_title": "FoodEx2 maintenance 2024",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2024",
+      "deposited": "2025-04-23T09:08:55Z",
+      "description_sha256": "982f3ad7542f907de5c9d36cae6fad9fa76c25730bc83e74a4c0aa8d98faa286",
+      "notices": {}
+    }
+  },
+  {
+    "family": "chemmon",
+    "edition": "2025",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2025 - Chemical monitoring reporting guidance  2025 data collection.pdf",
+    "doi": "10.2903/sp.efsa.2025.en-9245",
+    "sha256": "4de531aa95678c80c6d329d5bc37bd0ec13ec4be658cd127141421ad0a93d408",
+    "metadata": {
+      "title": "Chemical monitoring reporting guidance: 2025 data collection",
+      "deposited": "2025-01-31T14:03:12Z",
+      "description_sha256": "aa25a9c67f0b3b5736dc91c2a50974d68b3dacc00b3f793bca3c31de546fb0d7",
+      "notices": {}
+    }
+  },
+  {
+    "family": "maintenance",
+    "edition": "2025",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf",
+    "doi": "10.2903/sp.efsa.2026.en-10069",
+    "sha256": "15e19e0769232b6a51e81c67b40db68496b4af3f70402c3c518b57e5361260de",
+    "listing_title": "FoodEx2 maintenance 2025",
+    "metadata": {
+      "title": "FoodEx2 maintenance 2025",
+      "deposited": "2026-04-09T10:34:37Z",
+      "description_sha256": "8a3257bf64081286d3ca203417f9630042f946804481a34076b1d1ccba796504",
+      "notices": {}
+    }
+  },
+  {
+    "family": "chemmon",
+    "edition": "2026",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf",
+    "doi": "10.2903/sp.efsa.2026.en-9911",
+    "sha256": "136110a309f6c8d1fffd340c3e50b025bdf0909b0627c8c9d87ed94b57433f71",
+    "listing_title": "Chemical monitoring guidance: 2026 data collection",
+    "metadata": {
+      "title": "Chemical monitoring reporting guidance: 2026 data collection",
+      "deposited": "2026-01-28T12:19:51Z",
+      "description_sha256": "731e5c2fdd339874c97502387a9fbb1a3a61482dda39f6d5d6e86c887f063fb0",
+      "notices": {}
+    }
+  },
+  {
+    "family": "training",
+    "edition": "2018",
+    "path": "foodex2_docs/FoodEx2-presentation-1-180926.pdf",
+    "url": "https://www.efsa.europa.eu/sites/default/files/FoodEx2-presentation-1-180926.pdf",
+    "sha256": "4654b5018de5650f9b28257e60b478ceb3f45f766c2632cd20d32c5608d85d38",
+    "listing_title": "FoodEx2 1st webinar slides"
+  },
+  {
+    "family": "training",
+    "edition": "2018",
+    "path": "foodex2_docs/FoodEx2-presentation-2-181003.pdf",
+    "url": "https://www.efsa.europa.eu/sites/default/files/FoodEx2-presentation-2-181003.pdf",
+    "sha256": "fe40b28ef6fe6820f6c07c84e4ef5bd51f76e8e88a5e143683f3f806f922df49",
+    "listing_title": "FoodEx2 2nd webinar slides"
+  },
+  {
+    "family": "training",
+    "edition": "v3",
+    "url": "https://doi.org/10.5281/zenodo.15193352",
+    "concept": "15193352",
+    "latest": "https://zenodo.org/api/records/18229569/versions/latest",
+    "metadata": {
+      "record": 18229569,
+      "version": "v3",
+      "revision": 4,
+      "size": 16730095,
+      "checksum": "md5:aa422c22f6e5364a1dc168a2eded55e5"
+    },
+    "path": "foodex2_docs/FoodEx2 codification guidance_2025_12_v3.pdf",
+    "sha256": "e4e8d8427f534c53f35736640f2f8c1bc292c38e768a243978e49a4cf03c0da1"
+  },
+  {
+    "family": "chemmon",
+    "edition": "VMPR mapping",
+    "local_only": true,
+    "path": "foodex2_docs/Guidance VMPR mapping to legislative products.pdf",
+    "sha256": "9cd867cfe0735b728330930f7fa970ae1ace555b627c5f1ccc6bc200204e1d25"
+  }
+]

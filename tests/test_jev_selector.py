@@ -76,6 +76,8 @@ def test_ranking_threshold_caps_usage_and_scopes(monkeypatch):
     coding.max_pages = 3
     result = coding.run({'search_term': 'packed food'})
     assert result.pages_used == ['index.md', 'packaging-facets.md', 'ingredient-facets.md']
+    assert result.tool_trace[-1]['reason'] == 'page_limit_exceeded'
+    assert result.tool_trace[-1]['page_name'] == 'base-term-selection.md'
     assert result.token_summary['input_tokens'] == 9123
     assert result.token_summary['output_tokens'] == 362
     assert result.token_summary['model'] == 'jev-1.13.0'
@@ -157,3 +159,16 @@ def test_invalid_provider_result_is_a_503(monkeypatch):
     response = TestClient(app.app).post('/wiki/ask/select-pages', json={'question': 'food'})
     assert response.status_code == 503
     assert 'question IDs' in response.json()['detail']
+
+
+@pytest.mark.parametrize("scope", ["coding", "ask"])
+def test_all_relevant_pages_are_available_by_default(monkeypatch, scope):
+    store = WikiStore(ROOT)
+    names = [line.removeprefix("- ").split(" — ", 1)[0]
+             for line in store.selector_catalog(scope).splitlines()]
+    assert len(names) > 10
+    calls = mock_service(monkeypatch, dict.fromkeys(names, 3))
+    runner = jev.JevWikiPageSelector(store=store, catalog_scope=scope)
+    result = runner.run({"search_term": "food"})
+    assert result.pages_used == (["index.md"] if scope == "coding" else []) + sorted(names)
+    assert len(calls) == 1

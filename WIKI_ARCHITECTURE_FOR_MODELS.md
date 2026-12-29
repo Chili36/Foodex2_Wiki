@@ -1,6 +1,6 @@
 ---
 title: "Wiki Architecture For Models"
-last_updated: "2026-10-01"
+last_updated: "2026-12-28"
 sources:
   - "README.md"
   - "PROJECT_CONTEXT.md"
@@ -387,16 +387,17 @@ Maintenance pages help source audit and broad explanation. They should not be au
 
 ## Source Tiers
 
-The wiki can tag pages or source-derived claims by authority when the distinction matters.
+The [rule register](docs/rule-register.md) records source, scope, kind and applicability for each statement. A page tier describes the whole page.
 
 Allowed values:
 
-- `authoritative_rule`: EFSA catalogue, EFSA business rules, official validator behavior, ChemMon reporting guidance, legislation, or other sources that define obligations.
+- `mixed` for several kinds of evidence on the same page.
+- `authoritative_rule` for formal rule sources, including applicable ChemMon instructions.
 - `expert_guidance`: official institutional or expert FoodEx2 guidance, training, coding guides, examples, or conventions that explain practice but should not override authoritative rules.
 - `local_policy`: project-specific reference decisions, scoring conventions, or grey-area choices.
 - `diagnostic`: model logs, retrieval comparisons, failure analyses, and tool observations.
 
-The point of source tiers is not bureaucracy. The point is to avoid silently turning an example, local scoring decision, or diagnostic observation into a general FoodEx2 rule.
+Read each statement in its own scope. Keep official rules, local validation behaviour and supporting examples distinct. Controlled terminology remains separate.
 
 ## Runtime Surfaces
 
@@ -543,7 +544,7 @@ Flow:
 1. The caller sends the source term, optional deconstructed query, optional minimal candidate hints, and optional context.
 2. The page selector reads `index.md` and chooses relevant pages.
 3. The API always places `RUNTIME_RULES.md` at the front.
-4. The API projects page content for classification prompts, omitting navigation and bulky sections.
+4. The API keeps all sections of selected coding pages and renders their rule references inline.
 5. The downstream model receives the page evidence and makes the coding decision with candidate and validator data.
 
 This is the main "wiki supplies context, caller solves" surface.
@@ -634,7 +635,7 @@ The page selector is not vector search.
 
 It receives:
 
-- the full `index.md` catalog
+- the catalogue of selectable wiki pages for the request, primarily using `select_when`
 - the user query or search term
 - optional deconstructed query fields
 - optional candidate hints
@@ -648,9 +649,9 @@ The selector is instructed to:
 - prefer pages that resolve food type, process, facet legality, domain rules, ingredients, or packaging
 - avoid solving the FoodEx2 task
 - avoid summarizing or rewriting the wiki
-- keep within the page limit
+- respect any explicit page budget
 
-This means `index.md` summaries are operational. If a page summary hides a key concept, the selector may miss the page.
+Keep selection hints and fallback index summaries accurate. A missing condition can prevent a relevant page from reaching the reader.
 
 ## How Prompt Projection Works
 
@@ -665,9 +666,7 @@ The store has prompt-facing categories:
 
 Orientation and maintenance pages are served to humans and APIs, but they are not normally projected into context-pack prompts.
 
-When a page is projected for `context-pack`, sections such as appendices, authority notes, ingest instructions, related links, relevant policy, relevant business rules, and worked examples can be omitted to keep prompts focused.
-
-The point is to give a classifier the operational rules it needs without dumping every page scaffold into the prompt.
+The coding pack preserves all sections, examples, appendices and source citations of each selected page. It renders statement labels and link text, and keeps page metadata separate. The default retains every selected page. A caller may set a page budget.
 
 ## How The Wiki Thinks About FoodEx2
 

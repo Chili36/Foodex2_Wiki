@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import ssl
@@ -23,8 +22,12 @@ except ImportError:  # pragma: no cover
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from wiki_api.wiki_store import WikiPage, WikiStore  # noqa: E402
+from wiki_api.wiki_store import WikiStore  # noqa: E402
 from wiki_api.rag_index import (  # noqa: E402
+    DEFAULT_WIKI_CHUNK_MAX_CHARS,
+    _chunk_page,
+    _selected_pages,
+    _split_long_text as _split_long_text,  # Shared with the source-document writer.
     build_wiki_rag_manifest,
     delete_wiki_rag_orphaned_points,
     get_wiki_rag_status,
@@ -66,134 +69,6 @@ def _http_json(
         raise RuntimeError(f"{method} {url} failed with {exc.code}: {raw}") from exc
     except error.URLError as exc:
         raise RuntimeError(f"{method} {url} connection failed: {exc}") from exc
-
-
-def _slug(value: str) -> str:
-    cleaned = "".join(ch.lower() if ch.isalnum() else "-" for ch in value)
-    return "-".join(part for part in cleaned.split("-") if part)[:80] or "section"
-
-
-def _page_path(store: WikiStore, page_name: str) -> str:
-    normalized = store.normalize_page_name(page_name)
-    if normalized == "index.md":
-        return str(store.index_path.relative_to(REPO_ROOT))
-    if normalized == "log.md":
-        return str(store.log_path.relative_to(REPO_ROOT))
-    if normalized in store.root_docs:
-        return str(store.root_docs[normalized].relative_to(REPO_ROOT))
-    return str((store.guidance_dir / normalized).relative_to(REPO_ROOT))
-
-
-def _split_markdown_sections(content: str) -> list[tuple[str, str]]:
-    sections: list[tuple[str, list[str]]] = []
-    current_heading = "overview"
-    current_lines: list[str] = []
-    heading_stack: list[tuple[int, str]] = []
-
-    for line in content.splitlines():
-        if line.startswith("#"):
-            stripped = line.lstrip("#")
-            level = len(line) - len(stripped)
-            if 1 <= level <= 6 and stripped.startswith(" "):
-                if current_lines:
-                    sections.append((current_heading, current_lines))
-                    current_lines = []
-                title = stripped.strip()
-                heading_stack = [(lvl, text) for lvl, text in heading_stack if lvl < level]
-                heading_stack.append((level, title))
-                current_heading = " > ".join(text for _, text in heading_stack)
-                current_lines.append(line)
-                continue
-        current_lines.append(line)
-
-    if current_lines:
-        sections.append((current_heading, current_lines))
-
-    return [
-        (heading, "\n".join(lines).strip())
-        for heading, lines in sections
-        if "\n".join(lines).strip()
-    ]
-
-
-def _split_long_text(text: str, *, max_chars: int) -> list[str]:
-    if len(text) <= max_chars:
-        return [text]
-
-    parts: list[str] = []
-    current: list[str] = []
-    current_len = 0
-    paragraphs = [paragraph for paragraph in text.split("\n\n") if paragraph.strip()]
-    for paragraph in paragraphs:
-        paragraph_len = len(paragraph) + 2
-        if current and current_len + paragraph_len > max_chars:
-            parts.append("\n\n".join(current).strip())
-            current = []
-            current_len = 0
-        if paragraph_len > max_chars:
-            for start in range(0, len(paragraph), max_chars):
-                chunk = paragraph[start : start + max_chars].strip()
-                if chunk:
-                    parts.append(chunk)
-            continue
-        current.append(paragraph)
-        current_len += paragraph_len
-    if current:
-        parts.append("\n\n".join(current).strip())
-    return parts
-
-
-def _chunk_page(
-    *,
-    store: WikiStore,
-    page: WikiPage,
-    max_chars: int,
-) -> list[dict[str, Any]]:
-    clean_content = store.clean_content_for_model(page)
-    chunks: list[dict[str, Any]] = []
-    for section_index, (heading_path, section_text) in enumerate(
-        _split_markdown_sections(clean_content)
-    ):
-        for part_index, part_text in enumerate(_split_long_text(section_text, max_chars=max_chars)):
-            chunk_text = (
-                f"Page: {page.title}\n"
-                f"File: {page.name}\n"
-                f"Category: {store.page_category(page.name)}\n"
-                f"Summary: {page.summary}\n"
-                f"Section: {heading_path}\n\n"
-                f"{part_text}"
-            ).strip()
-            chunk_id = f"{page.name}#{section_index:03d}-{part_index:02d}-{_slug(heading_path)}"
-            chunks.append(
-                {
-                    "chunk_id": chunk_id,
-                    "chunk_text": chunk_text,
-                    "page_name": page.name,
-                    "title": page.title,
-                    "summary": page.summary,
-                    "category": store.page_category(page.name),
-                    "source_tier": page.source_tier,
-                    "heading_path": heading_path,
-                    "section_index": section_index,
-                    "part_index": part_index,
-                    "source_path": _page_path(store, page.name),
-                    "sources": page.sources,
-                    "related": page.related,
-                    "content_sha256": hashlib.sha256(chunk_text.encode("utf-8")).hexdigest(),
-                }
-            )
-    return chunks
-
-
-def _selected_pages(store: WikiStore, categories: set[str]) -> list[WikiPage]:
-    pages = []
-    for page_name in sorted(store.allowed_page_names()):
-        if page_name == "log.md":
-            continue
-        page = store.read_page(page_name)
-        if store.page_category(page.name) in categories:
-            pages.append(page)
-    return pages
 
 
 def _voyage_context_embed(
@@ -330,7 +205,10 @@ def main() -> int:
     parser.add_argument("--model", default=os.getenv("WIKI_EMBED_MODEL", DEFAULT_MODEL))
     parser.add_argument("--dimension", type=int, default=int(os.getenv("WIKI_EMBED_DIMENSION", DEFAULT_DIMENSION)))
     parser.add_argument("--categories", default=DEFAULT_CATEGORIES)
-    parser.add_argument("--max-chars", type=int, default=2800)
+    parser.add_argument(
+        "--max-chars", type=int, default=DEFAULT_WIKI_CHUNK_MAX_CHARS,
+        help="Target chunk length. A complete rule or table row with headings may exceed it.",
+    )
     parser.add_argument("--doc-batch-size", type=int, default=4)
     parser.add_argument("--upsert-batch-size", type=int, default=64)
     parser.add_argument("--timeout", type=float, default=180.0)

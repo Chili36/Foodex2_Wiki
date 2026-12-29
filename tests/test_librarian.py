@@ -790,12 +790,12 @@ def test_store_cleans_page_content_for_model() -> None:
 
     assert cleaned.startswith("# Base Term Selection")
     assert "<!-- Source:" not in cleaned
-    assert "(EFSA guidance p42; Training p5)" not in cleaned
+    assert "(EFSA guidance p42; Training p5)" in cleaned
 
     vmpr_page = store.read_page("vmpr-legislative-mapping.md")
     vmpr_cleaned = store.clean_content_for_model(vmpr_page)
-    assert "(VMPR mapping p3-6)" not in vmpr_cleaned
-    assert "(VMPR mapping p4)" not in vmpr_cleaned
+    assert "(VMPR mapping p3-6)" in vmpr_cleaned
+    assert "(VMPR mapping p4)" in vmpr_cleaned
 
 
 def test_store_catalog_pages_have_summaries_and_categories() -> None:
@@ -828,23 +828,23 @@ def test_store_projects_context_pack_content_for_runtime_prompts() -> None:
     projected = store.prompt_content_for_context_pack(page)
 
     assert projected is not None
-    assert projected.startswith("## Core Decision Order")
-    assert "# Runtime Rules" not in projected
-    assert "compact prompt-facing rules file" not in projected
-    assert "Use it as the always-on runtime layer" not in projected
-    assert "## Supporting Pages By Signal" not in projected
+    assert "## Core Decision Order" in projected
+    assert "# Runtime Rules" in projected
+    assert "compact prompt-facing rules file" in projected
+    assert "Use it as the always-on runtime layer" in projected
+    assert "## Supporting Pages By Signal" in projected
 
 
-def test_context_pack_projection_omits_examples_and_large_reference_catalogs() -> None:
+def test_context_pack_projection_preserves_examples_and_large_reference_catalogs() -> None:
     store = _store()
     process_page = store.read_page("process-facets.md")
     projected_process = store.prompt_content_for_context_pack(process_page)
 
     assert projected_process is not None
     assert "## Rule Of Use" in projected_process
-    assert "## Appendix A2 Codes" not in projected_process
-    assert "A07KT portioning" not in projected_process
-    assert "## Worked Examples" not in projected_process
+    assert "## Appendix A2 Codes" in projected_process
+    assert "A07KT portioning" in projected_process
+    assert "## Worked Examples" in projected_process
 
     base_page = store.read_page("base-term-selection.md")
     projected_base = store.prompt_content_for_context_pack(base_page)
@@ -852,8 +852,8 @@ def test_context_pack_projection_omits_examples_and_large_reference_catalogs() -
     assert "## Marketed-Dry Plant Exception" in projected_base
     assert "spices and herbal infusion materials remain raw commodities" in projected_base
     assert "`A04KK` is scoped to *Camellia sinensis*" in projected_base
-    assert "## Worked Examples" not in projected_base
-    assert "kangaroo fresh fat tissue" not in projected_base
+    assert "## Worked Examples" in projected_base
+    assert "kangaroo fresh fat tissue" in projected_base
 
     facet_page = store.read_page("facet-coding-rules.md")
     projected_facet = store.prompt_content_for_context_pack(facet_page)
@@ -861,7 +861,7 @@ def test_context_pack_projection_omits_examples_and_large_reference_catalogs() -
     assert "## Facet Category Reference" in projected_facet
     assert "`F21` | Production method or growing condition" in projected_facet
     assert "under-glass growing" in projected_facet
-    assert "## Worked Examples" not in projected_facet
+    assert "## Worked Examples" in projected_facet
 
 
 def test_domoic_acid_scallops_lookup_is_prompt_ready() -> None:
@@ -911,3 +911,46 @@ def test_solver_does_not_inherit_policy_model_env(monkeypatch) -> None:
     solver = AnthropicFoodEx2Solver(client=client)
 
     assert solver.model == "shared-model"
+
+
+def test_unbudgeted_selector_keeps_all_requested_pages() -> None:
+    store = _store()
+    names = [line.removeprefix("- ").split(" — ", 1)[0]
+             for line in store.selector_catalog("coding").splitlines()]
+    client = FakeAnthropicClient([_response(
+        stop_reason="end_turn", input_tokens=1, output_tokens=1,
+        content=[{"type": "text", "text": json.dumps({"page_names": names})}],
+    )])
+    result = AnthropicWikiPageSelector(store=store, client=client).run({})
+    assert result.pages_used == ["index.md", *names]
+    assert "Request at most" not in client.messages.calls[0]["system"]
+
+
+def test_repeated_unreadable_pages_cannot_cause_unbounded_policy_calls() -> None:
+    import pytest
+
+    tool = _response(
+        stop_reason="tool_use", input_tokens=1, output_tokens=1,
+        content=[{"type": "tool_use", "id": "test", "input": {"page_names": ["index.md"]}}],
+    )
+    client = FakeAnthropicClient([tool, tool])
+    with pytest.raises(RuntimeError, match="no new readable pages"):
+        AnthropicWikiLibrarian(store=_store(), client=client, max_pages=17).run({})
+    assert len(client.messages.calls) == 2
+    assert "at most 17 wiki pages" in client.messages.calls[0]["system"]
+
+
+def test_unfinished_tool_calls_and_solver_responses_are_rejected() -> None:
+    import pytest
+
+    unfinished = _response(
+        stop_reason="max_tokens", input_tokens=1, output_tokens=1,
+        content=[{"type": "tool_use", "id": "test", "input": {"page_names": ["index.md"]}}],
+    )
+    for cls in (AnthropicWikiLibrarian, AnthropicWikiPageSelector):
+        client = FakeAnthropicClient([unfinished])
+        with pytest.raises(RuntimeError, match="Incomplete model response"):
+            cls(store=_store(), client=client).run({})
+    unfinished["content"] = [{"type": "text", "text": "{}"}]
+    with pytest.raises(RuntimeError, match="Incomplete model response"):
+        AnthropicFoodEx2Solver(client=FakeAnthropicClient([unfinished])).run({})

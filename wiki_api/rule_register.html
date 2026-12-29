@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodEx2 · Rule register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e37;background:#f5f6f1;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1220px;margin:auto;padding:36px 5vw 50px}
+header{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h1{font-size:clamp(34px,5vw,53px);letter-spacing:-.045em;line-height:1.04;margin:12px 0}
+p{margin:0 0 15px}.eyebrow,dt,label{font-size:12px;font-weight:650;letter-spacing:.055em;text-transform:uppercase;color:#46605d}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px auto}
+#search{grid-column:span 3}input,select,button{width:100%;margin-top:5px;border:1px solid #becbc6;background:white;padding:11px 9px;border-radius:6px;color:#153a3f;font:inherit;font-size:16px;min-height:44px}
+button{cursor:pointer;background:#145751;border-color:#145751;color:white;align-self:end}button:hover{background:#0b3732}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d47924;outline-offset:3px}
+#counts{font-size:18px;font-weight:630;color:#145751;margin-bottom:12px}
+details{border-block-start:1px solid #d2dcd4;background:#fff;margin-bottom:5px;break-inside:avoid}
+details[open]{border-left:3px solid #147266}summary{cursor:pointer;padding:16px 21px}
+small,.meta{color:#526962;font-size:14px}b{color:#145751;font-variant-numeric:tabular-nums}strong{font-weight:620;font-size:17px}
+.tag{display:inline-block;font-size:12px;background:#e2f1e8;color:#175244;padding:3px 8px;border-radius:4px;margin:0 5px 4px 0}
+.hold{background:#ffecd5;color:#793a10}.excerpt{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:5px 0 0;color:#32454c}
+details[open] .excerpt{display:none}.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 20px 10px}
+dl{display:grid;grid-template-columns:145px 1fr;padding:16px 20px 20px;margin:0;gap:9px;overflow-wrap:anywhere}
+dd{margin:0}summary small{display:block;margin:6px 0}details{content-visibility:auto;contain-intrinsic-size:auto 155px}
+@media(max-width:740px){nav{grid-template-columns:1fr 1fr}#search{grid-column:span 2}#reset{grid-column:span 2;order:2}main{padding:22px 4vw}dl{grid-template-columns:1fr;gap:5px}dd{margin-bottom:8px}summary{padding:14px}summary small{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><div><div class="eyebrow">FoodEx2 &nbsp; / &nbsp; Source review</div><h1>Rule register</h1></div><p id="snapshot" class="meta"></p></header>
+<p>Find the source and scope of a coding decision. Open an entry to see the wording, supporting documents and location in the wiki.</p>
+<nav aria-label="Search and filters">
+<label id="search">Search<input id="q" type="search" placeholder="Try copper, F26, CHEMON90_a or A015P"></label>
+<button id="reset">Clear filters</button>
+</nav>
+<div id="counts" aria-live="polite"></div><div id="rows"></div>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+const {sources,rules}=JSON.parse(document.getElementById('data').textContent)
+const get=id=>document.getElementById(id)
+const node=(tag,text,className)=>{const a=document.createElement(tag);a.textContent=text;if(className)a.className=className;return a}
+const families={foodex2:"EFSA FoodEx2",maintenance:"Annual maintenance",reporting:"Reporting guidance",supporting:"Supporting guidance",business:"Business rules & validator",clarification:"EFSA clarification",wiki:"Wiki decisions"}
+const filters={family:'Primary family',source:'Any cited source',scope:'Scope',kind:'Statement type',status:'Status',collection:'Collection year',severity:'Severity',review:'Review year'}
+const refs=r=>r.evidence.map(e=>e.source)
+const cite=e=>sources[e.source].label+(e.pages?' · p. '+e.pages:'')
+const clean=s=>s.replaceAll('`','').replaceAll('[[','').replaceAll(']]','').replace(/^- /gm,'')
+get('snapshot').textContent=rules.length+' entries · '+Object.values(sources).filter(x=>x.path).length+' source files'
+for(const [key,name] of Object.entries(filters)){
+ const label=node('label',name),field=node('select','')
+ field.id=key;field.add(new Option('All',''))
+ const items=new Set(rules.flatMap(r=>key==='source'?refs(r):[r[key]]).filter(Boolean))
+ for(const val of [...items].sort())field.add(new Option(key==='source'?sources[val].label:key==='family'?families[val]:val,val))
+ label.append(field);document.querySelector('nav').append(label)
+}
+const strings=rules.map(r=>[JSON.stringify(r),...r.evidence.map(cite),families[r.family]].join(' ').toLowerCase())
+function card(r){
+ const box=node('details',''),head=node('summary','')
+ head.append(node('b',r.id+'  '),node('strong',r.section))
+ head.append(node('small',cite(r.evidence[0])+'  /  '+r.page))
+ for(const t of [r.scope,r.kind,r.status,r.severity,r.collection&&'Collection '+r.collection,r.review&&'Review '+r.review].filter(Boolean))
+  head.append(node('span',t,'tag'+(['pending','superseded','historical','conflict','forecast'].includes(t)?' hold':'')))
+ head.append(node('div',clean(r.text),'excerpt'))
+ box.append(head,node('div',clean(r.text),'text'))
+ const dl=node('dl','')
+ const field=(k,v)=>{if(v)dl.append(node('dt',k),node('dd',v))}
+ field('Wiki location',r.page+' · '+(r.line===r.end?'line '+r.line:'lines '+r.line+'–'+r.end))
+ for(const [idx,e] of r.evidence.entries()){
+  const d=sources[e.source]
+  field(idx?'Also cites':'Primary basis',cite(e)+' · '+families[d.family]+(d.path?' — '+d.path:' — '+d.edition))
+ }
+ field('Identifiers',r.identifiers.join(', '));field('Depends on',r.depends);field('Replaces',r.replaces)
+ box.append(dl);return box
+}
+function draw(){
+ const words=get('q').value.trim().toLowerCase().split(/\s+/)
+ const result=rules.filter((r,i)=>words.every(w=>strings[i].includes(w))&&Object.keys(filters).every(k=>!get(k).value||(k==='source'?refs(r).includes(get(k).value):r[k]===get(k).value)))
+ get('rows').replaceChildren(...result.map(card))
+ const pages=new Set(result.map(r=>r.page)).size
+ get('counts').textContent=result.length?result.length+' matching '+(result.length===1?'entry':'entries')+' across '+pages+(pages===1?' page':' pages'):'No matching entries. Try clearing filters.'
+}
+document.querySelector('nav').oninput=()=>{draw()}
+get('reset').onclick=()=>{document.querySelectorAll('input,select').forEach(n=>n.value='');draw()}
+draw()
+</script>
+</html>

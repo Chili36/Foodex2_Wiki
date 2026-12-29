@@ -110,7 +110,9 @@ Use these to evaluate whether the ANSES guidance improves classifier behaviour w
 - Same-nature mixed dried mushrooms: should keep a dried-mushroom derivative base and describe source commodities with appropriate facets where valid.
 - Flavoured yoghurt or drink: should distinguish food ingredient flavouring from regulated flavouring descriptors.
 - Infusion material versus prepared infusion: should distinguish dry material from final reconstituted beverage.
-- Missing detailed derivative: should use generic derivative plus `F27` and `F26.A07XE` where the current catalogue lacks a detailed term.
+> Correction, 28 December 2026. This original expectation is superseded. Apply maintenance 2020 pp. 11 and 13. Add Other only if permitted origin facets still cannot specify the food.
+
+- Historical expectation for a missing detailed derivative: should use generic derivative plus `F27` and `F26.A07XE` where the current catalogue lacks a detailed term.
 
 ## Decision
 

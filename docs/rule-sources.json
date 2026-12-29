@@ -1,0 +1,172 @@
+{
+  "core": {
+    "family": "foodex2",
+    "label": "FoodEx2 rev. 2",
+    "edition": "revision-2",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf",
+    "pages": 90,
+    "published": 2015
+  },
+  "m2015": {
+    "family": "maintenance",
+    "label": "Maintenance 2015",
+    "edition": "2015",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf",
+    "pages": 24,
+    "published": 2016
+  },
+  "training": {
+    "family": "supporting",
+    "label": "EFSA training 2018",
+    "edition": "2018",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf",
+    "pages": 12,
+    "published": 2018
+  },
+  "m2016-2018": {
+    "family": "maintenance",
+    "label": "Maintenance 2016-2018",
+    "edition": "2016-2018",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2019 -  - FoodEx2 maintenance 2016‐2018.pdf",
+    "pages": 23,
+    "published": 2019
+  },
+  "m2019": {
+    "family": "maintenance",
+    "label": "Maintenance 2019",
+    "edition": "2019",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf",
+    "pages": 20,
+    "published": 2020
+  },
+  "m2020": {
+    "family": "maintenance",
+    "label": "Maintenance 2020",
+    "edition": "2020",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf",
+    "pages": 19,
+    "published": 2021
+  },
+  "m2021": {
+    "family": "maintenance",
+    "label": "Maintenance 2021",
+    "edition": "2021",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf",
+    "pages": 15,
+    "published": 2022
+  },
+  "m2022": {
+    "family": "maintenance",
+    "label": "Maintenance 2022",
+    "edition": "2022",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2023 -  - FoodEx2 maintenance 2022.pdf",
+    "pages": 21,
+    "published": 2023
+  },
+  "m2023": {
+    "family": "maintenance",
+    "label": "Maintenance 2023",
+    "edition": "2023",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2024 -  - FoodEx2 maintenance 2023.pdf",
+    "pages": 22,
+    "published": 2024
+  },
+  "m2024": {
+    "family": "maintenance",
+    "label": "Maintenance 2024",
+    "edition": "2024",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2025 -  - FoodEx2 maintenance 2024.pdf",
+    "pages": 23,
+    "published": 2025
+  },
+  "cm2025": {
+    "family": "reporting",
+    "label": "ChemMon 2025",
+    "edition": "2025",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2025 - Chemical monitoring reporting guidance  2025 data collection.pdf",
+    "pages": 145,
+    "published": 2025
+  },
+  "m2025": {
+    "family": "maintenance",
+    "label": "Maintenance 2025",
+    "edition": "2025",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf",
+    "pages": 21,
+    "published": 2026
+  },
+  "cm2026": {
+    "family": "reporting",
+    "label": "ChemMon 2026",
+    "edition": "2026",
+    "path": "foodex2_docs/EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf",
+    "pages": 158,
+    "published": 2026
+  },
+  "slides1": {
+    "family": "supporting",
+    "label": "EFSA slides 2018 #1",
+    "edition": "2018",
+    "path": "foodex2_docs/FoodEx2-presentation-1-180926.pdf",
+    "pages": 15
+  },
+  "slides2": {
+    "family": "supporting",
+    "label": "EFSA slides 2018 #2",
+    "edition": "2018",
+    "path": "foodex2_docs/FoodEx2-presentation-2-181003.pdf",
+    "pages": 21
+  },
+  "anses": {
+    "family": "supporting",
+    "label": "ANSES 2025 v3",
+    "edition": "v3",
+    "path": "foodex2_docs/FoodEx2 codification guidance_2025_12_v3.pdf",
+    "pages": 95
+  },
+  "map": {
+    "family": "reporting",
+    "label": "VMPR mapping",
+    "edition": "VMPR mapping",
+    "path": "foodex2_docs/Guidance VMPR mapping to legislative products.pdf",
+    "pages": 6
+  },
+  "idata": {
+    "family": "clarification",
+    "label": "IDATA turmeric reply",
+    "edition": "supplied 2026-08-01",
+    "path": "foodex2_docs/EFSA IDATA reply - turmeric powder.txt",
+    "sha256": "710efb1c07d2e76c0496d9c2274512aace230555839c65faa5e3ccc36bfd27f8"
+  },
+  "br": {
+    "family": "business",
+    "label": "Local validator notes",
+    "edition": "local reference",
+    "path": "foodex2_docs/business_rules.md",
+    "sha256": "7add80c951fe99850d993776fd1a3075b6a7ef787f686a2358b417df22afc767"
+  },
+  "scallops": {
+    "family": "supporting",
+    "label": "Scallop workbook",
+    "edition": "supplied workbook",
+    "path": "foodex2_docs/Reportable Scallops list of FoodEx2 codes - MTX.xlsx",
+    "sha256": "e5131b8e1c73573163e28e7424a0e2e5bce7d5f1c8d1f37ecedc5059e03cfa40"
+  },
+  "csv": {
+    "family": "supporting",
+    "label": "Scallop transcription",
+    "edition": "derived from workbook",
+    "path": "foodex2_docs/domoic_acid_scallops_mtx.csv",
+    "sha256": "a3608189e7c19b3d9bc1ec5a15becb10be2119334f0a75948be553deb7a8f886"
+  },
+  "wiki": {
+    "family": "wiki",
+    "label": "Wiki",
+    "edition": "see Git history"
+  },
+  "observed": {
+    "family": "business",
+    "label": "Validator observation",
+    "edition": "local implementation, see cited version"
+  }
+}

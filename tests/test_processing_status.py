@@ -19,8 +19,9 @@ def evidence(name, surface):
         return [store.clean_content_for_model(page)]
     if surface == "context":
         text = store.prompt_content_for_context_pack(page)
-        assert "## Worked Examples" not in text
-        assert "## Appendix A2 Codes" not in text
+        assert "## Worked Examples" in text
+        if name == "process-facets.md":
+            assert "## Appendix A2 Codes" in text
         return [text]
     return [chunk["chunk_text"] for chunk in _chunk_page(store=store, page=page, max_chars=2800)]
 

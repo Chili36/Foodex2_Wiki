@@ -19,11 +19,12 @@ from .librarian import (
     _get_block_value,
     _resolve_model,
     _response_text,
+    _token_budget,
     _usage_dict,
     build_messages_client,
+    resolve_max_tokens,
 )
 from .wiki_store import (
-    PROMPT_CONTEXT_OMITTED_SECTIONS,
     PROMPT_CONTEXT_PAGE_CATEGORIES,
     WikiPage,
     WikiStore,
@@ -38,9 +39,8 @@ DEFAULT_LINT_PAGES = [
     "MAINTENANCE_WORKFLOW.md",
 ]
 
-# max_tokens is a ceiling, not a prepaid charge, but raising it can increase cost
-# by allowing more billed thinking/output tokens. Keep routine lint conservative;
-# the larger ceiling is used only when thinking is explicitly enabled.
+# Anthropic Messages requires a positive output allowance. Optional providers
+# choose their own unless the caller explicitly requests a budget.
 DEFAULT_LINT_MAX_TOKENS = 4000
 DEFAULT_LINT_MAX_TOKENS_WITH_THINKING = 8000
 
@@ -88,12 +88,6 @@ class WikiLintResult:
     output_path: Path | None = None
 
 
-def _truncate(text: str, max_chars: int) -> str:
-    if len(text) <= max_chars:
-        return text
-    return text[:max_chars].rstrip() + "\n\n[TRUNCATED]"
-
-
 def _resolve_pages(store: WikiStore, page_names: list[str], *, all_pages: bool) -> list[str]:
     if all_pages:
         return sorted(store.allowed_page_names())
@@ -108,7 +102,7 @@ def _resolve_pages(store: WikiStore, page_names: list[str], *, all_pages: bool) 
     return resolved
 
 
-def _page_lint_payload(store: WikiStore, page: WikiPage, *, max_page_chars: int) -> dict[str, Any]:
+def _page_lint_payload(store: WikiStore, page: WikiPage) -> dict[str, Any]:
     category = store.page_category(page.name)
     return {
         "page_name": page.name,
@@ -120,7 +114,7 @@ def _page_lint_payload(store: WikiStore, page: WikiPage, *, max_page_chars: int)
         "backlinks": store.page_backlinks(page.name)["backlinks"],
         "prompt_facing": category in PROMPT_CONTEXT_PAGE_CATEGORIES,
         "prompt_projection": store.prompt_content_for_context_pack(page),
-        "raw_content": _truncate(page.content, max_page_chars),
+        "raw_content": page.content,
     }
 
 
@@ -129,14 +123,25 @@ def build_lint_payload(
     root: Path | str = ".",
     page_names: list[str] | None = None,
     all_pages: bool = False,
+    include_log: bool = False,
     focus: str | None = None,
-    max_page_chars: int = 12000,
+    max_page_chars: int | None = None,
 ) -> dict[str, Any]:
     store = WikiStore(root)
     selected_pages = _resolve_pages(store, page_names or [], all_pages=all_pages)
+    if include_log and "log.md" not in selected_pages:
+        selected_pages.append("log.md")
+    pages = [store.read_page(name) for name in selected_pages]
+    if max_page_chars is not None:
+        for page in pages:
+            if len(page.content) > max_page_chars:
+                raise WikiLintError(
+                    f"{page.name} has {len(page.content)} characters, exceeding "
+                    f"--max-page-chars {max_page_chars}. Raise or omit the limit "
+                    "to review the full page."
+                )
     doctor_report = run_doctor(root)
     graph = store.graph_data()
-    log_page = store.read_page("log.md")
 
     return {
         "focus": focus or "",
@@ -144,19 +149,11 @@ def build_lint_payload(
         "selected_pages": selected_pages,
         "prompt_projection_policy": {
             "prompt_facing_categories": sorted(PROMPT_CONTEXT_PAGE_CATEGORIES),
-            "omitted_sections": sorted(PROMPT_CONTEXT_OMITTED_SECTIONS),
+            "omitted_sections": [],
         },
         "graph_summary": graph["summary"],
         "wiki_index": store.read_page("index.md").content,
-        "recent_log": _truncate(log_page.content, 12000),
-        "pages": [
-            _page_lint_payload(
-                store,
-                store.read_page(page_name),
-                max_page_chars=max_page_chars,
-            )
-            for page_name in selected_pages
-        ],
+        "pages": [_page_lint_payload(store, page) for page in pages],
     }
 
 
@@ -174,29 +171,34 @@ class AnthropicWikiLinter:
             "WIKI_LIBRARIAN_MODEL",
             default="claude-sonnet-4-6",
         )
-        self.client = client or build_messages_client(self.model)
+        self.client = client
         self.thinking_enabled = (
             _env_bool("WIKI_LINT_THINKING", default=False)
             if thinking_enabled is None
             else thinking_enabled
         )
-        if max_tokens is not None:
-            self.max_tokens = max_tokens
-        elif self.thinking_enabled:
-            self.max_tokens = DEFAULT_LINT_MAX_TOKENS_WITH_THINKING
-        else:
-            self.max_tokens = DEFAULT_LINT_MAX_TOKENS
+        try:
+            self.max_tokens = resolve_max_tokens(
+                self.model,
+                max_tokens,
+                DEFAULT_LINT_MAX_TOKENS_WITH_THINKING
+                if self.thinking_enabled
+                else DEFAULT_LINT_MAX_TOKENS,
+            )
+        except ValueError as exc:
+            raise WikiLintError(str(exc)) from exc
 
     def run(self, payload: dict[str, Any]) -> WikiLintResult:
+        client = self.client or build_messages_client(self.model)
         started = time.perf_counter()
         message = {
             "role": "user",
             "content": json.dumps(payload, ensure_ascii=False),
         }
         llm_started = time.perf_counter()
-        response = self.client.messages.create(
+        response = client.messages.create(
             model=self.model,
-            max_tokens=self.max_tokens,
+            **_token_budget(self.max_tokens),
             system=LLM_LINT_SYSTEM_PROMPT,
             messages=[message],
             **_anthropic_thinking_args(self.thinking_enabled),
@@ -205,6 +207,13 @@ class AnthropicWikiLinter:
         report = _response_text(_get_block_value(response, "content", []))
         if not report:
             raise WikiLintError(self._empty_report_message(stop_reason))
+        if stop_reason not in ("end_turn", "stop"):
+            message = f"LLM lint returned an incomplete report (stop_reason={stop_reason!r})."
+            if stop_reason in ("max_tokens", "length"):
+                message += " Raise --max-tokens or select fewer pages and retry."
+            elif stop_reason == "model_context_window_exceeded":
+                message += " Select fewer pages and retry."
+            raise WikiLintError(message)
         timing = [
             {
                 "call_number": 1,
@@ -222,6 +231,7 @@ class AnthropicWikiLinter:
             self.model,
         )
         token_summary["thinking_enabled"] = self.thinking_enabled
+        token_summary["max_output_tokens_per_call"] = self.max_tokens
         return WikiLintResult(
             report=report,
             pages_linted=list(payload.get("selected_pages", [])),
@@ -237,7 +247,7 @@ class AnthropicWikiLinter:
             "LLM lint produced no report text "
             f"(stop_reason={stop_reason!r}, max_tokens={self.max_tokens})."
         )
-        if stop_reason == "max_tokens":
+        if stop_reason in ("max_tokens", "length"):
             if self.thinking_enabled:
                 return (
                     base
@@ -282,6 +292,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Lint all served wiki pages. This can use significantly more tokens.",
     )
+    parser.add_argument(
+        "--include-log",
+        action="store_true",
+        help="Add the complete log.md to the chosen pages. Already included by --all-pages.",
+    )
     parser.add_argument("--focus", default="", help="Optional review focus, e.g. 'F09 examples'.")
     parser.add_argument("--model", default=None, help="Override model. Defaults to WIKI_LINT_MODEL.")
     parser.add_argument(
@@ -289,12 +304,20 @@ def main(argv: list[str] | None = None) -> int:
         type=int,
         default=None,
         help=(
-            "Output token ceiling. Defaults to "
+            "Optional positive output token budget per call. Anthropic requires one "
+            "and defaults to WIKI_ANTHROPIC_MAX_TOKENS or "
             f"{DEFAULT_LINT_MAX_TOKENS_WITH_THINKING} when thinking is enabled, "
             f"otherwise {DEFAULT_LINT_MAX_TOKENS}."
         ),
     )
-    parser.add_argument("--max-page-chars", type=int, default=12000)
+    parser.add_argument(
+        "--max-page-chars",
+        type=int,
+        help=(
+            "Fail before calling the model if any selected page exceeds this length. "
+            "By default, review full pages without a character limit."
+        ),
+    )
     parser.add_argument(
         "--thinking",
         action=argparse.BooleanOptionalAction,
@@ -314,24 +337,30 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = Path(args.root)
-    payload = build_lint_payload(
-        root=root,
-        page_names=args.page,
-        all_pages=args.all_pages,
-        focus=args.focus,
-        max_page_chars=args.max_page_chars,
-    )
-
-    if args.dry_run:
-        print(json.dumps(payload, indent=2, ensure_ascii=False))
-        return 0
-
     try:
-        result = AnthropicWikiLinter(
+        payload = build_lint_payload(
+            root=root,
+            page_names=args.page,
+            all_pages=args.all_pages,
+            include_log=args.include_log,
+            focus=args.focus,
+            max_page_chars=args.max_page_chars,
+        )
+        linter = AnthropicWikiLinter(
             model=args.model,
             max_tokens=args.max_tokens,
             thinking_enabled=args.thinking,
-        ).run(payload)
+        )
+        settings = {
+            "calls": 1,
+            "model": linter.model,
+            "max_output_tokens_per_call": linter.max_tokens,
+        }
+        if args.dry_run:
+            print(json.dumps({**payload, "settings": settings}, indent=2, ensure_ascii=False))
+            return 0
+        print("Planned wiki lint", json.dumps(settings), file=sys.stderr)
+        result = linter.run(payload)
     except WikiLintError as exc:
         print(f"LLM lint failed: {exc}", file=sys.stderr)
         return 1

@@ -231,3 +231,7 @@ def test_invalid_retrieval_strategy_fails_before_embedding(monkeypatch) -> None:
         )
 
     assert embedding_calls == 0
+
+
+def test_diverse_retrieval_never_clamps_large_candidate_requests():
+    assert qdrant_ask._wiki_candidate_limit(135) >= 135

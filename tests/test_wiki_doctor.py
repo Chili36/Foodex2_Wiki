@@ -37,6 +37,7 @@ def _copy_wiki_root(tmp_path: Path) -> Path:
         REPO_ROOT / "raw" / "efsa-guidance",
         tmp_path / "raw" / "efsa-guidance",
     )
+    shutil.copytree(REPO_ROOT / "docs", tmp_path / "docs", ignore=shutil.ignore_patterns("source-coverage.json", "superpowers"))
     return tmp_path
 
 

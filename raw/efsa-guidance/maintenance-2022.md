@@ -1,12 +1,13 @@
 ---
 title: "FoodEx2 Maintenance 2022"
+source_tier: "authoritative_rule"
 sources:
   - "EFSA Supporting Publications - 2023 -  - FoodEx2 maintenance 2022.pdf"
 related:
   - "[[maintenance-history]]"
   - "[[maintenance-2021]]"
   - "[[maintenance-2023]]"
-last_updated: "2026-04-05"
+last_updated: "2026-12-28"
 ---
 
 # Maintenance 2022
@@ -14,18 +15,31 @@ last_updated: "2026-04-05"
 <!-- Source: EFSA Supporting Publications - 2023 -  - FoodEx2 maintenance 2022.pdf p3, p11-16 -->
 ## Summary
 
+<!-- rule: MA2022-001 m2022:3,11 history change status=historical -->
 - The biggest structural change was the addition of the PRIMo hierarchy with 1901 assigned terms. (2022 maintenance p3, p11)
+<!-- rule: MA2022-002 m2022:3 history change status=historical -->
 - EFSA added 137 new terms for food-contact-material plasticiser work, avian influenza, chemical monitoring, and FAO/WHO GIFT requests. (2022 maintenance p3)
+<!-- rule: MA2022-003 m2022:3 history change status=historical -->
 - The `Bird (as animal)` section was systematically revised, and 660 term descriptions were improved, especially in plants/botanicals. (2022 maintenance p3)
 
 ## Other Major Changes
 
+<!-- rule: MA2022-004 m2022:3 history change status=historical -->
 - Plant references in the botanicals area were updated to World Flora Online. (2022 maintenance p3)
+<!-- rule: MA2022-005 m2022:3 history change status=historical -->
 - The Feed hierarchy was revised under the updated Catalogue of Feed Materials: 33 new terms, 17 dismissed, and 17 other feed-term updates. (2022 maintenance p3)
-- The maintenance also touched `F28 Process`, `F21 Production-method`, and amphibian/reptile fresh-meat sections. (2022 maintenance p4, p12-13)
+<!-- rule: MA2022-006 m2022:9-10,17 history change status=historical -->
+- In feed material names, retain the actual species of the microorganism. Use `A18XN` for the relevant bacterial single-cell proteins formerly coded under `A0BRD` or `A0BRC`. `A18XP` covers inactivated bacteria and their parts. See [[vmpr-foodex2]] for separate target-consumer guidance. (2022 maintenance p9-10, p17)
+<!-- rule: MA2022-007 m2022:12 history change status=historical -->
+- `F28.A18TD` distinguishes circulating hot-air cooking from frying by immersion. See [[process-facets]]. (2022 maintenance p12)
+<!-- rule: MA2022-008 m2022:12-13,17 history change status=historical -->
+- For pig Trichinella sampling, the former `A07SF` gave way to `F21.A18YL` and `F21.A18YM` according to official recognition of controlled housing. See [[facet-coding-rules]]. (2022 maintenance p12-13, p17)
+<!-- rule: MA2022-009 m2022:14 history change status=historical -->
+- For `A03TF` and `A03TG`, the implicit origin moved from F27 to F04. (2022 maintenance p14)
 
 ## Release Context
 
+<!-- rule: MA2022-010 m2022:3 history change status=historical -->
 - Covers MTX 13.1, 13.2 and the January 2023 major release MTX 14.0. (2022 maintenance p3)
 
 ## Relevant Policy

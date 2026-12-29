@@ -1,6 +1,6 @@
 ---
 title: "Knowledge Architecture"
-last_updated: "2026-05-30"
+last_updated: "2026-12-28"
 source_inspiration:
   - "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
   - "https://github.com/VectifyAI/OpenKB"
@@ -128,7 +128,7 @@ The API surface is `POST /wiki/context-pack`.
 
 1. Attach `RUNTIME_RULES.md`.
 2. Use the selector to choose the smallest useful page set.
-3. Include pages as projected prompt content, omitting examples, appendices, and maintenance bulk unless needed.
+3. Keep the whole body of every selected coding page, including source labels, worked examples and appendices.
 4. Let the downstream caller or solver make the final coding decision against candidate data.
 
 This mode is heavier than `/wiki/ask`, but better when the downstream model needs exact rule text, auditability, or a prompt context pack.

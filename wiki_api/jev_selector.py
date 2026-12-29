@@ -109,7 +109,7 @@ def ranked_pages(response: dict[str, Any], mapping: dict[str, str]) -> list[str]
 class JevWikiPageSelector:
     def __init__(
         self, *, store: WikiStore, model: str = DEFAULT_SELECTOR_MODEL,
-        max_pages: int = 7, catalog_scope: str = "coding",
+        max_pages: int | None = None, catalog_scope: str = "coding",
     ):
         self.store = store
         self.model = model

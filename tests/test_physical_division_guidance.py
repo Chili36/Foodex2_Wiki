@@ -23,8 +23,8 @@ def test_physical_division_rule_survives_each_evidence_surface(surface):
         evidence = [store.clean_content_for_model(page)]
     elif surface == "context":
         evidence = [store.prompt_content_for_context_pack(page)]
-        assert "## Appendix A2 Codes" not in evidence[0]
-        assert "## Worked Examples" not in evidence[0]
+        assert "## Appendix A2 Codes" in evidence[0]
+        assert "## Worked Examples" in evidence[0]
     else:
         evidence = [chunk["chunk_text"] for chunk in _chunk_page(
             store=store, page=page, max_chars=2800
@@ -45,7 +45,7 @@ def test_br13_repair_boundary_is_available_without_worked_examples():
     projected = store.prompt_content_for_context_pack(
         store.read_page("term-type-facet-constraints.md")
     )
-    assert "## Worked Examples" not in projected
+    projected = projected.split("## Worked Examples")[0]
     assert "does not determine the correct base-term class" in projected
     assert "counts as grinding evidence unless the source states another process" in projected
     assert "F28.A07LA" in projected

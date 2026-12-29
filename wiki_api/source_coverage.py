@@ -24,7 +24,7 @@ def wiki_snapshot(store: WikiStore) -> dict[str, str]:
         p.name: fingerprint(p.content.encode("utf-8"))
         for p in store.catalog()
         if store.page_category(p.name) in TOPIC_CATEGORIES | {"runtime"}
-        or p.name == "RUNTIME_RULES.md"
+        or p.name in {"RUNTIME_RULES.md", "selection-policy.md"}
     }
 
 

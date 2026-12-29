@@ -10,6 +10,8 @@ from typing import Any
 
 import yaml
 
+from . import rules
+
 
 INDEX_ENTRY_RE = re.compile(r"^- \[[^\]]+\]\(([^)]+)\):\s*(.+)$")
 GUIDING_PRINCIPLES_HEADER = "## Guiding Principles"
@@ -17,33 +19,8 @@ HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 WIKILINK_RE = re.compile(r"\[\[([^\]]+)\]\]")
 MARKDOWN_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
 HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*$")
-MARKDOWN_HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
-TRAILING_SOURCE_CITATION_RE = re.compile(
-    r"\s*\((?:EFSA guidance|Training|ChemMon|VMPR|"
-    r"\d{4} maintenance|docs/[^)]+|BUSINESS-RULES[^)]*|"
-    r"VALIDATION_RULES_SUMMARY[^)]*)[^)]*\)\s*$"
-)
-SOURCE_ONLY_LINE_RE = re.compile(
-    r"^\s*\((?:EFSA guidance|Training|ChemMon|VMPR|\d{4} maintenance)[^)]*\)\s*$"
-)
-
 PROMPT_CONTEXT_PAGE_CATEGORIES = {"runtime", "guidance", "validation", "domain_overlay"}
-SOURCE_TIER_VALUES = {"authoritative_rule", "expert_guidance", "local_policy", "diagnostic"}
-PROMPT_CONTEXT_OMITTED_SECTIONS = {
-    "appendix a2 codes",
-    "authority",
-    "how to use this page during ingest",
-    "maintenance history",
-    "orientation",
-    "read these pages with",
-    "related projects",
-    "relevant business rules",
-    "relevant policy",
-    "release context",
-    "source layer",
-    "supporting pages by signal",
-    "worked examples",
-}
+SOURCE_TIER_VALUES = {"authoritative_rule", "expert_guidance", "local_policy", "diagnostic", "mixed"}
 
 
 @dataclass(frozen=True)
@@ -222,6 +199,9 @@ class WikiStore:
             (name, self.read_page(name).content)
             for name in sorted(self.allowed_page_names())
         ]
+        # Rule labels are part of model-facing content.
+        if (self.root / rules.SOURCES).is_file():
+            pages.append((str(rules.SOURCES), (self.root / rules.SOURCES).read_text(encoding="utf-8")))
         encoded = json.dumps(pages, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         return "sha256:" + hashlib.sha256(encoded).hexdigest()
 
@@ -312,8 +292,8 @@ class WikiStore:
         Two scopes:
         - "coding": prompt-facing pages (`PROMPT_CONTEXT_PAGE_CATEGORIES`)
           excluding `RUNTIME_RULES.md`, which /wiki/context-pack always
-          front-injects itself (`_ensure_front_page`), so it would waste one
-          of the selector's limited picks if it stayed selectable there.
+          front-injects itself (`_ensure_front_page`), so a second selection
+          there would duplicate it.
         - "ask": every served page except `index.md` — prompt-facing pages
           (including `RUNTIME_RULES.md`, which is legitimately selectable
           for /wiki/ask) plus orientation, maintenance, and `log.md`, so
@@ -568,14 +548,12 @@ class WikiStore:
         }
 
     def clean_content_for_model(self, page: WikiPage) -> str:
-        cleaned = HTML_COMMENT_RE.sub("", page.body)
-        cleaned_lines: list[str] = []
-        for raw_line in cleaned.splitlines():
-            line = raw_line.rstrip()
-            if SOURCE_ONLY_LINE_RE.match(line):
-                continue
-            line = TRAILING_SOURCE_CITATION_RE.sub("", line)
-            cleaned_lines.append(line.rstrip())
+        body = page.body
+        if "<!-- rule:" in body:
+            body = rules.render(body, rules.sources(self.root))
+        # Preserve inline citations and edition-specific conditions.
+        cleaned = HTML_COMMENT_RE.sub("", body)
+        cleaned_lines = [line.rstrip() for line in cleaned.splitlines()]
 
         collapsed: list[str] = []
         blank_run = 0
@@ -594,61 +572,7 @@ class WikiStore:
             return None
 
         cleaned = self.clean_content_for_model(page)
-        cleaned = self._drop_prompt_page_scaffolding(cleaned)
-        cleaned = self._drop_prompt_irrelevant_sections(cleaned)
-        cleaned = self._render_links_as_text(cleaned)
-        cleaned = self._collapse_blank_lines(cleaned.splitlines())
-        return cleaned or None
-
-    def _drop_prompt_page_scaffolding(self, content: str) -> str:
-        lines = content.splitlines()
-        first_h1_idx = next(
-            (
-                idx
-                for idx, line in enumerate(lines)
-                if line.startswith("# ") and line.lstrip() == line
-            ),
-            None,
-        )
-        if first_h1_idx is None:
-            return content.strip()
-
-        first_h2_after_h1 = next(
-            (
-                idx
-                for idx in range(first_h1_idx + 1, len(lines))
-                if lines[idx].startswith("## ") and lines[idx].lstrip() == lines[idx]
-            ),
-            None,
-        )
-        if first_h2_after_h1 is not None:
-            return "\n".join(lines[first_h2_after_h1:]).strip()
-
-        return "\n".join(
-            line for idx, line in enumerate(lines) if idx != first_h1_idx
-        ).strip()
-
-    def _drop_prompt_irrelevant_sections(self, content: str) -> str:
-        kept: list[str] = []
-        skip_until_level: int | None = None
-
-        for line in content.splitlines():
-            heading_match = MARKDOWN_HEADING_RE.match(line.strip())
-            if heading_match:
-                level = len(heading_match.group(1))
-                title = heading_match.group(2).strip().lower()
-                if skip_until_level is not None and level > skip_until_level:
-                    continue
-                skip_until_level = None
-                if title in PROMPT_CONTEXT_OMITTED_SECTIONS:
-                    skip_until_level = level
-                    continue
-            elif skip_until_level is not None:
-                continue
-
-            kept.append(line)
-
-        return "\n".join(kept).strip()
+        return self._render_links_as_text(cleaned) or None
 
     def _render_links_as_text(self, content: str) -> str:
         def wikilink_label(match: re.Match[str]) -> str:
@@ -657,16 +581,3 @@ class WikiStore:
 
         without_wikilinks = WIKILINK_RE.sub(wikilink_label, content)
         return MARKDOWN_LINK_RE.sub(lambda match: match.group(1).strip(), without_wikilinks)
-
-    def _collapse_blank_lines(self, lines: list[str]) -> str:
-        collapsed: list[str] = []
-        blank_run = 0
-        for line in lines:
-            if line.strip():
-                blank_run = 0
-                collapsed.append(line.rstrip())
-            else:
-                blank_run += 1
-                if blank_run <= 1:
-                    collapsed.append("")
-        return "\n".join(collapsed).strip()

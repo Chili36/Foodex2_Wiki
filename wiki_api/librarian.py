@@ -53,7 +53,11 @@ READ_WIKI_PAGES_TOOL = {
 
 TOOLS = [READ_WIKI_PAGES_TOOL]
 
-def build_selection_system_prompt(*, additional_page_limit: int, selector_guidance: str) -> str:
+def build_selection_system_prompt(*, additional_page_limit: int | None, selector_guidance: str) -> str:
+    budget = (
+        f"- Request at most {additional_page_limit} additional wiki pages.\n"
+        if additional_page_limit is not None else ""
+    )
     return f"""You are the FoodEx2 wiki page selector.
 
 Your only job is to choose which wiki pages should be returned as context for the current coding case so another model can create the correct FoodEx2 code.
@@ -68,12 +72,11 @@ Rules:
 - Return only the pages needed for this case.
 - Do not solve the FoodEx2 coding task.
 - Do not summarize or rewrite the wiki.
-- Request at most {additional_page_limit} additional wiki pages.
-- If no additional pages are needed, return JSON only: {{"page_names": []}}
+{budget}- If no additional pages are needed, return JSON only: {{"page_names": []}}
 """
 
 
-def build_selection_system_prompt_for_store(*, store: WikiStore, additional_page_limit: int) -> str:
+def build_selection_system_prompt_for_store(*, store: WikiStore, additional_page_limit: int | None) -> str:
     return build_selection_system_prompt(
         additional_page_limit=additional_page_limit,
         selector_guidance=load_selector_guidance(store),
@@ -126,7 +129,6 @@ Rules:
 - Use maintenance pages only if the case may depend on annual changes.
 - Never make the final FoodEx2 coding decision.
 - Never answer from FoodEx2 memory if the wiki can answer it.
-- You may read at most 6 wiki pages total, including `index.md`.
 - If the wiki is insufficient, return that explicitly in `wiki_gaps`.
 
 Return JSON only with this structure:
@@ -218,10 +220,11 @@ Your job is to answer questions about FoodEx2 coding using only the provided wik
 Rules:
 - Answer based solely on the provided wiki page content.
 - Cite which page each claim comes from using the page filename.
+- For a substantive rule, include its supplied rule ID and source in the answer text. Keep the reporting scope and applicable edition with the claim. An answer can be read without its page metadata. Preserve local interpretations, observations, examples and recommendations as such. Apply a reporting obligation only within its stated collection and conditions. A forecast needs confirmation in the applicable edition. Mention unresolved disagreements.
 - If the provided pages do not contain enough information, say that clearly.
 - Do not invent FoodEx2 codes or facet descriptors that are not supported by the provided pages.
 - When the user asks how to code a food, explain the decision path: food type, base-term choice, implicit facets, explicit facets, domain overlays, and validation checks as far as the provided pages support them.
-- Be direct and concise. Prefer 4-6 short bullets unless the user asks for details. Do not use a title, heading, table, long intro, or markdown-heavy structure. Do not solve beyond the evidence in the pages.
+- Be direct and concise. Prefer short bullets unless the user asks for details. Do not use a title, heading, table, long intro, or markdown-heavy structure. Do not solve beyond the evidence in the pages.
 
 Return JSON only with this structure:
 {
@@ -398,7 +401,7 @@ def _log_prompt(
     model: str,
     system: str,
     messages: list[dict[str, Any]],
-    max_tokens: int,
+    max_tokens: int | None,
 ) -> None:
     logger.info(
         "%s_prompt %s",
@@ -415,11 +418,17 @@ def _log_prompt(
     )
 
 
+def _additional_pages(max_pages: int | None, include_index: bool) -> int | None:
+    if max_pages is None:
+        return None
+    return max(max_pages - int(include_index), 0)
+
+
 def _read_pages_payload(
     *,
     store: WikiStore,
     requested_page_names: list[str],
-    max_pages: int,
+    max_pages: int | None,
     pages_read: list[str],
     tool_trace: list[dict[str, Any]],
     include_index: bool = True,
@@ -427,7 +436,7 @@ def _read_pages_payload(
     pages: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
-    max_followup_pages = max(max_pages - (1 if include_index else 0), 0)
+    max_followup_pages = _additional_pages(max_pages, include_index)
     seen_in_request: set[str] = set()
 
     for raw_name in requested_page_names:
@@ -441,14 +450,12 @@ def _read_pages_payload(
             skipped.append({"page_name": page_name, "reason": "index_already_provided"})
             continue
 
-        if len(pages_read) >= max_followup_pages:
-            skipped.append(
-                {
-                    "page_name": page_name,
-                    "reason": "page_limit_exceeded",
-                    "limit": max_pages,
-                }
-            )
+        if max_followup_pages is not None and len(pages_read) >= max_followup_pages:
+            skip = {"page_name": page_name, "reason": "page_limit_exceeded", "limit": max_pages}
+            skipped.append(skip)
+            tool_trace.append({
+                **skip, "order": len(tool_trace) + 1, "chars": 0, "synthetic": True,
+            })
             continue
 
         try:
@@ -539,6 +546,34 @@ def infer_model_provider(model: str | None) -> str:
     ):
         return "openai"
     return "anthropic"
+
+
+def resolve_max_tokens(model: str, explicit: int | None, anthropic_default: int) -> int | None:
+    """Only Anthropic Messages requires a budget when the caller provides none."""
+    if explicit is None:
+        if infer_model_provider(model) != "anthropic":
+            return None
+        raw = os.getenv("WIKI_ANTHROPIC_MAX_TOKENS")
+        try:
+            explicit = anthropic_default if raw is None else int(raw)
+        except ValueError:
+            raise ValueError("WIKI_ANTHROPIC_MAX_TOKENS must be a positive integer") from None
+    if type(explicit) is not int or explicit < 1:
+        raise ValueError("max_tokens must be a positive integer")
+    return explicit
+
+
+def _token_budget(value: int | None, key: str = "max_tokens") -> dict[str, int]:
+    return {} if value is None else {key: value}
+
+
+def _require_complete(reason: str | None, *, tool_use: bool = False) -> None:
+    # A truncated response may still be syntactically valid JSON.
+    if reason in ("end_turn", "stop", "STOP", "stop_sequence", "completed"):
+        return
+    if tool_use and reason in ("tool_use", "tool_calls"):
+        return
+    raise RuntimeError(f"Incomplete model response (stop_reason={reason!r}).")
 
 
 def _lmstudio_api_model_name(model: str) -> str:
@@ -656,7 +691,7 @@ class OpenAICompatibleMessagesClient:
                 system=kwargs.get("system"),
                 messages=list(kwargs.get("messages", [])),
             ),
-            "max_tokens": int(kwargs.get("max_tokens", 1024)),
+            **_token_budget(kwargs.get("max_tokens")),
         }
         reasoning_effort = kwargs.get("reasoning_effort")
         if reasoning_effort:
@@ -674,6 +709,7 @@ class OpenAICompatibleMessagesClient:
         choices = data.get("choices", []) if isinstance(data, dict) else []
         choice = choices[0] if choices and isinstance(choices[0], dict) else {}
         message = choice.get("message", {}) if isinstance(choice.get("message"), dict) else {}
+        _require_complete(choice.get("finish_reason"), tool_use=bool(message.get("tool_calls")))
         content_blocks: list[dict[str, Any]] = []
         text = message.get("content")
         if isinstance(text, str) and text:
@@ -786,7 +822,7 @@ def _create_json_completion(
     model: str,
     system: str,
     user_content: str,
-    max_tokens: int,
+    max_tokens: int | None,
     reasoning_effort: str | None = None,
 ) -> tuple[str, dict[str, int | str | None]]:
     provider = infer_model_provider(model)
@@ -808,7 +844,7 @@ def _create_json_completion(
                     ],
                 }
             ],
-            "max_output_tokens": max_tokens,
+            **_token_budget(max_tokens, "max_output_tokens"),
             "text": {"format": {"type": "json_object"}},
         }
         if reasoning_effort:
@@ -819,6 +855,7 @@ def _create_json_completion(
             payload=payload,
         )
         usage = data.get("usage", {}) if isinstance(data, dict) else {}
+        _require_complete(data.get("status"))
         return _extract_openai_text(data), _usage_from_counts(
             input_tokens=int(usage.get("input_tokens", 0) or 0),
             output_tokens=int(usage.get("output_tokens", 0) or 0),
@@ -845,7 +882,7 @@ def _create_json_completion(
                     }
                 ],
                 "generationConfig": {
-                    "maxOutputTokens": max_tokens,
+                    **_token_budget(max_tokens, "maxOutputTokens"),
                     "responseMimeType": "application/json",
                 },
             },
@@ -855,6 +892,7 @@ def _create_json_completion(
         stop_reason = None
         if candidates and isinstance(candidates[0], dict):
             stop_reason = candidates[0].get("finishReason")
+        _require_complete(stop_reason)
         return _extract_gemini_text(data), _usage_from_counts(
             input_tokens=int(usage.get("promptTokenCount", 0) or 0),
             output_tokens=int(usage.get("candidatesTokenCount", 0) or 0),
@@ -868,7 +906,7 @@ def _create_json_completion(
                 {"role": "system", "content": system},
                 {"role": "user", "content": f"Return JSON only.\n\n{user_content}"},
             ],
-            "max_tokens": max_tokens,
+            **_token_budget(max_tokens),
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {
@@ -889,6 +927,7 @@ def _create_json_completion(
         choice = choices[0] if choices and isinstance(choices[0], dict) else {}
         message = choice.get("message", {}) if isinstance(choice.get("message"), dict) else {}
         usage = data.get("usage", {}) if isinstance(data, dict) else {}
+        _require_complete(choice.get("finish_reason"))
         return str(message.get("content", "")).strip(), _usage_from_counts(
             input_tokens=int(usage.get("prompt_tokens", 0) or 0),
             output_tokens=int(usage.get("completion_tokens", 0) or 0),
@@ -968,8 +1007,8 @@ class AnthropicWikiLibrarian:
         store: WikiStore,
         client: AnthropicClientProtocol | None = None,
         model: str | None = None,
-        max_pages: int = 6,
-        max_tokens: int = 4000,
+        max_pages: int | None = None,
+        max_tokens: int | None = None,
     ):
         self.store = store
         self.model = model or _resolve_model(
@@ -979,7 +1018,7 @@ class AnthropicWikiLibrarian:
         )
         self.client = client or build_messages_client(self.model)
         self.max_pages = max_pages
-        self.max_tokens = max_tokens
+        self.max_tokens = resolve_max_tokens(self.model, max_tokens, 4000)
 
     def _batch_read_pages(
         self,
@@ -1019,19 +1058,23 @@ class AnthropicWikiLibrarian:
         usage_trace: list[dict[str, int | str | None]] = []
         timing_trace: list[dict[str, Any]] = []
 
+        system = POLICY_PACK_SYSTEM_PROMPT
+        if self.max_pages is not None:
+            system += f"\n- You may read at most {self.max_pages} wiki pages total, including index.md.\n"
+        stalled = False
         while True:
             llm_started = time.perf_counter()
             _log_prompt(
                 "policy_pack",
                 model=self.model,
-                system=POLICY_PACK_SYSTEM_PROMPT,
+                system=system,
                 messages=messages,
                 max_tokens=self.max_tokens,
             )
             response = self.client.messages.create(
                 model=self.model,
-                max_tokens=self.max_tokens,
-                system=POLICY_PACK_SYSTEM_PROMPT,
+                **_token_budget(self.max_tokens),
+                system=system,
                 tools=TOOLS,
                 messages=messages,
             )
@@ -1051,6 +1094,7 @@ class AnthropicWikiLibrarian:
             )
             content = _get_block_value(response, "content", [])
             tool_uses = [block for block in content if _get_block_value(block, "type") == "tool_use"]
+            _require_complete(_get_block_value(response, "stop_reason"), tool_use=bool(tool_uses))
             if not tool_uses:
                 final_text = _response_text(content)
                 data = _extract_json_payload(final_text)
@@ -1075,6 +1119,7 @@ class AnthropicWikiLibrarian:
                 }
             )
 
+            previous_count = len(pages_read)
             tool_results: list[dict[str, Any]] = []
             for block in tool_uses:
                 page_names = _get_block_value(block, "input", {}).get("page_names", [])
@@ -1093,6 +1138,10 @@ class AnthropicWikiLibrarian:
                     }
                 )
 
+            # Feed back a failed or duplicate request once so the model can correct it.
+            if stalled and len(pages_read) == previous_count:
+                raise RuntimeError("The wiki librarian repeatedly requested no new readable pages.")
+            stalled = len(pages_read) == previous_count
             messages.append({"role": "user", "content": tool_results})
 
 
@@ -1103,8 +1152,8 @@ class AnthropicWikiPageSelector:
         store: WikiStore,
         client: AnthropicClientProtocol | None = None,
         model: str | None = None,
-        max_pages: int = 7,
-        max_tokens: int = 1500,
+        max_pages: int | None = None,
+        max_tokens: int | None = None,
         reasoning_effort: str | None = None,
         catalog_scope: str = "coding",
     ):
@@ -1116,7 +1165,7 @@ class AnthropicWikiPageSelector:
         )
         self.client = client or build_messages_client(self.model)
         self.max_pages = max_pages
-        self.max_tokens = max_tokens
+        self.max_tokens = resolve_max_tokens(self.model, max_tokens, 1500)
         self.reasoning_effort = reasoning_effort
         self.catalog_scope = catalog_scope
 
@@ -1125,10 +1174,7 @@ class AnthropicWikiPageSelector:
         include_index = self.catalog_scope != "ask"
         selection_system_prompt = build_selection_system_prompt_for_store(
             store=self.store,
-            additional_page_limit=max(
-                self.max_pages - (1 if include_index else 0),
-                0,
-            ),
+            additional_page_limit=_additional_pages(self.max_pages, include_index),
         )
         if infer_model_provider(self.model) == "anthropic":
             user_content: str | list[dict[str, Any]] = (
@@ -1155,7 +1201,7 @@ class AnthropicWikiPageSelector:
         )
         create_kwargs: dict[str, Any] = {
             "model": self.model,
-            "max_tokens": self.max_tokens,
+            **_token_budget(self.max_tokens),
             "system": selection_system_prompt,
             "tools": TOOLS,
             "messages": messages,
@@ -1178,6 +1224,10 @@ class AnthropicWikiPageSelector:
             )
         ]
         content = _get_block_value(response, "content", [])
+        _require_complete(
+            _get_block_value(response, "stop_reason"),
+            tool_use=any(_get_block_value(block, "type") == "tool_use" for block in content),
+        )
         selected_page_names = _selection_payload_from_response(content)
         pages_read: list[str] = []
         tool_trace: list[dict[str, Any]] = []
@@ -1208,15 +1258,15 @@ class JsonWikiPageSelector:
         *,
         store: WikiStore,
         model: str,
-        max_pages: int = 7,
-        max_tokens: int = 1500,
+        max_pages: int | None = None,
+        max_tokens: int | None = None,
         reasoning_effort: str | None = None,
         catalog_scope: str = "coding",
     ):
         self.store = store
         self.model = model
         self.max_pages = max_pages
-        self.max_tokens = max_tokens
+        self.max_tokens = resolve_max_tokens(self.model, max_tokens, 1500)
         self.reasoning_effort = reasoning_effort
         self.catalog_scope = catalog_scope
 
@@ -1225,10 +1275,7 @@ class JsonWikiPageSelector:
         include_index = self.catalog_scope != "ask"
         selection_system_prompt = build_selection_system_prompt_for_store(
             store=self.store,
-            additional_page_limit=max(
-                self.max_pages - (1 if include_index else 0),
-                0,
-            ),
+            additional_page_limit=_additional_pages(self.max_pages, include_index),
         )
         user_content = build_selection_user_content(
             store=self.store, payload=payload, scope=self.catalog_scope
@@ -1290,7 +1337,7 @@ class AnthropicFoodEx2Solver:
         *,
         client: AnthropicClientProtocol | None = None,
         model: str | None = None,
-        max_tokens: int = 2500,
+        max_tokens: int | None = None,
     ):
         self.model = model or _resolve_model(
             "WIKI_SOLVER_MODEL",
@@ -1298,7 +1345,7 @@ class AnthropicFoodEx2Solver:
             default="claude-sonnet-4-6",
         )
         self.client = client or build_messages_client(self.model)
-        self.max_tokens = max_tokens
+        self.max_tokens = resolve_max_tokens(self.model, max_tokens, 2500)
 
     def run(self, payload: dict[str, Any]) -> SolverResult:
         solver_started = time.perf_counter()
@@ -1318,7 +1365,7 @@ class AnthropicFoodEx2Solver:
         )
         response = self.client.messages.create(
             model=self.model,
-            max_tokens=self.max_tokens,
+            **_token_budget(self.max_tokens),
             system=SOLVER_SYSTEM_PROMPT,
             messages=messages,
         )
@@ -1336,6 +1383,7 @@ class AnthropicFoodEx2Solver:
                 stop_reason=_get_block_value(response, "stop_reason"),
             )
         ]
+        _require_complete(_get_block_value(response, "stop_reason"))
         final_text = _response_text(_get_block_value(response, "content", []))
         data = _extract_json_payload(final_text)
         return SolverResult(
@@ -1361,7 +1409,10 @@ class AnthropicFoodEx2Answerer:
         self.client = client or build_messages_client(self.model)
         self._sonnet55 = self.model == "claude-sonnet-5-5" and infer_model_provider(self.model) == "anthropic"
         # Adaptive thinking and the final JSON share the output allowance.
-        self.max_tokens = max_tokens if max_tokens is not None else (8192 if self._sonnet55 else 2500)
+        self.max_tokens = resolve_max_tokens(self.model, max_tokens, 8192 if self._sonnet55 else 2500)
+        self._retry_default = (
+            self._sonnet55 and max_tokens is None and "WIKI_ANTHROPIC_MAX_TOKENS" not in os.environ
+        )
         self.reasoning_effort = reasoning_effort
 
     def run(self, *, question: str, pages: list[dict[str, Any]]) -> AnswerResult:
@@ -1380,7 +1431,7 @@ class AnthropicFoodEx2Answerer:
         ]
         create_kwargs: dict[str, Any] = {
             "model": self.model,
-            "max_tokens": self.max_tokens,
+            **_token_budget(self.max_tokens),
             "system": ANSWERER_SYSTEM_PROMPT,
             "messages": messages,
         }
@@ -1399,7 +1450,7 @@ class AnthropicFoodEx2Answerer:
         for attempt in range(2):
             _log_prompt(
                 "ask", model=self.model, system=ANSWERER_SYSTEM_PROMPT,
-                messages=messages, max_tokens=create_kwargs["max_tokens"],
+                messages=messages, max_tokens=create_kwargs.get("max_tokens"),
             )
             llm_started = time.perf_counter()
             response = self.client.messages.create(**create_kwargs)
@@ -1411,13 +1462,12 @@ class AnthropicFoodEx2Answerer:
                 "stop_reason": stop_reason,
             })
             if stop_reason != "max_tokens":
+                _require_complete(stop_reason)
                 break
-            budget = create_kwargs["max_tokens"]
-            retry_budget = min(budget * 2, 16384)
-            if not self._sonnet55 or attempt or retry_budget <= budget:
-                raise RuntimeError("The answer exceeded its output limit. Please try a narrower question.")
-            # Discard the partial response and retry the same evidence once.
-            create_kwargs["max_tokens"] = retry_budget
+            if not self._retry_default or attempt:
+                raise RuntimeError("The answer exceeded its output limit. No partial answer was returned.")
+            # Retry once for the default thinking budget only. Never raise a caller's limit.
+            create_kwargs["max_tokens"] *= 2
         final_text = _response_text(_get_block_value(response, "content", []))
         data = _extract_json_payload(final_text)
         citations = data.get("citations", [])
@@ -1439,11 +1489,11 @@ class JsonFoodEx2Answerer:
         self,
         *,
         model: str,
-        max_tokens: int = 2500,
+        max_tokens: int | None = None,
         reasoning_effort: str | None = None,
     ):
         self.model = model
-        self.max_tokens = max_tokens
+        self.max_tokens = resolve_max_tokens(self.model, max_tokens, 2500)
         self.reasoning_effort = reasoning_effort
 
     def run(self, *, question: str, pages: list[dict[str, Any]]) -> AnswerResult:

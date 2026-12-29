@@ -1,0 +1,7 @@
+# Source impact review · 28 December 2026
+
+This pass uses the existing 21 local sources and the comparisons recorded in the source audit of revision `39ee417`. It introduces no new catalogue or reporting release. The evidence includes all nine annual reports through maintenance 2025, the two supplied ChemMon collections, revision 2, the VMPR mapping guide, training material, the supplied IDATA extract, the scallop workbook and its CSV, and local business rule notes.
+
+The first priority is to keep the scope of each instruction visible. A recommendation for a collection, a summary of validator behaviour and an interpretation by the wiki can all occur on the same page. Page references were being removed during prompt preparation. The October coverage manifest alone cannot establish that the current text correctly represents the originals.
+
+Keep the Markdown as the authored record. Record editions, locators, reporting scope, force and history alongside the relevant instructions. Apply focused corrections on the affected pages. Record source disagreements where following either account unconditionally would be unsafe. Keep history and diagnostic evidence out of general coding prompts. Test the scope of CHEMON90_a, F01 on egg and whey, the mixed meal boundary, term type versus detail, obsolete pulses, F33 sublists, binding versus suggested text, and how amendments reach the prompt. Recheck a prior collection against a later one without automatically applying any change.
