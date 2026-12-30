@@ -5,6 +5,13 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | Runtime rules and selection policy no longer tagged (#110)
+
+- `RUNTIME_RULES.md` and `selection-policy.md` lose their statement tags. No statement was reworded.
+- Fourteen statements whose source reference lived only in a tag now state it in the text, for example `(EFSA guidance p24-25, p28; 2019 maintenance p8)`.
+- The 19 `depends=` links from these statements to `policy-contract.md` statements are gone with the tags. `RUNTIME_RULES.md` still names `policy-contract.md` as the fuller page under Authority.
+- The parsed selection policy is identical before and after. `policy-contract.md` is now the only tagged file; the register covers its 61 statements.
+
 ## [2026-12-30] maintenance | A reworded page no longer fails the tests (#110)
 
 - Tests that read the wording of wiki pages are marked `content` and left out of the default test run. `pytest -m content` runs them as a review after an edit, and CI reports the result without failing.

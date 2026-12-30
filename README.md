@@ -147,7 +147,7 @@ The experimental vector route uses `limit` for nearest results (default seven). 
 
 ## Source and rule tracking
 
-Wiki pages are prose with the source stated in the sentence. The [rule register](docs/rule-register.md) and `GET /wiki/rules` cover only the three tagged policy files (`policy-contract.md`, `selection-policy.md`, `RUNTIME_RULES.md`). The [publication monitor](docs/publication-monitor.md) links changed evidence back to affected statements. The [December review](reports/guidance-repair/2026-12-28/review.md) records corrections and outstanding disagreements. Controlled terminology stays in the catalogue service.
+Wiki pages are prose with the source stated in the sentence. The [rule register](docs/rule-register.md) and `GET /wiki/rules` cover only `policy-contract.md`, the one file that still carries statement tags. The [publication monitor](docs/publication-monitor.md) links changed evidence back to affected statements. The [December review](reports/guidance-repair/2026-12-28/review.md) records corrections and outstanding disagreements. Controlled terminology stays in the catalogue service.
 
 ## Qdrant RAG
 

@@ -1,6 +1,6 @@
 # Tracking FoodEx2 statements
 
-> **Scope since 2026-12-30.** Wiki pages are prose and carry no statement tags (see `SCHEMA.md`, "Pages Are Prose"). The register now covers only `policy-contract.md`, `selection-policy.md` and `RUNTIME_RULES.md`. Examples below that name other pages or IDs such as `OCC-022` describe the earlier state. To find what the wiki says about a rule such as `CHEMON90_a`, search the pages.
+> **Scope since 2026-12-30.** Wiki pages are prose and carry no statement tags (see `SCHEMA.md`, "Pages Are Prose"). The register now covers only `policy-contract.md`. Examples below that name other pages or IDs such as `OCC-022` describe the earlier state. To find what the wiki says about a rule such as `CHEMON90_a`, search the pages.
 
 Start with the exact question, its domain and collection year. For example, search for `CHEMON90_a`. The current copper preparation check is a warning in the supplied 2026 collection. The 2025 prediction for 2026 was superseded. The announced 2027 change is pending. These three entries have different meanings even though they refer to the same check.
 
