@@ -5,6 +5,12 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | A reworded page no longer fails the tests (#110)
+
+- Tests that read the wording of wiki pages are marked `content` and left out of the default test run. `pytest -m content` runs them as a review after an edit, and CI reports the result without failing.
+- Software tests that quoted page wording now take what they expect from the live page (`tests/wiki_samples.py`), and `tests/test_page_delivery.py` checks that every surface keeps the codes, sources and tables of every page.
+- `SCHEMA.md`, `INGEST_WORKFLOW.md` and `MAINTENANCE_WORKFLOW.md` no longer tell an author to tag or identify each statement. They say to write prose with the source in the sentence. `README.md`, the architecture notes and `docs/rule-register.md` say the register covers only the three tagged policy files.
+
 ## [2026-12-30] maintenance | Business rules list no longer tagged (#110)
 
 - `business-rules.md` keeps its form as a list of `BR01`-`BR31` and loses its statement tags. Five rules whose EFSA page reference lived only in a tag now state it (`BR03`, `BR04`, `BR12`, `BR23`, `BR24`).

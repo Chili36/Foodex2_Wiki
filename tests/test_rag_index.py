@@ -1,3 +1,4 @@
+from wiki_samples import first_table
 from pathlib import Path
 
 import pytest
@@ -47,10 +48,7 @@ def test_source_rows_are_whole_even_when_one_exceeds_the_target():
 def test_live_table_chunks_and_writer_preserve_every_row_and_its_header():
     store = WikiStore(Path(__file__).resolve().parents[1])
     expected = build_wiki_rag_chunks(store=store)
-    for name, title in (
-        ("domoic-acid-scallops.md", "| Scientific name |"),
-        ("facet-coding-rules.md", "| Facet | Meaning |"),
-    ):
+    for name in ("domoic-acid-scallops.md", "facet-coding-rules.md"):
         page = store.read_page(name)
         chunks = writer._chunk_page(
             store=store, page=page, max_chars=DEFAULT_WIKI_CHUNK_MAX_CHARS
@@ -59,6 +57,8 @@ def test_live_table_chunks_and_writer_preserve_every_row_and_its_header():
             chunk for chunk in expected.chunks if chunk["page_name"] == name
         ]
         text = store.clean_content_for_model(page)
+        # The first table of the page, whatever its columns are called.
+        title = first_table(text)[0]
         before, table = text.split("\n\n" + title, 1)
         label = before.split("\n\n")[-1]
         header, divider, *rows = (title + table.split("\n\n", 1)[0]).splitlines()

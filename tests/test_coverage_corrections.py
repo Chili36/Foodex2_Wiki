@@ -1,4 +1,5 @@
 """Guard retrieval-visible corrections and the source distinctions they preserve."""
+import pytest
 import json
 from pathlib import Path
 
@@ -12,6 +13,7 @@ def projected(name):
     return store.prompt_content_for_context_pack(store.read_page(name))
 
 
+@pytest.mark.content
 def test_vmpr_corrected_codes_reach_prompt_context():
     text = projected('vmpr-foodex2.md')
     assert 'dairy/reproductive goat feed (`A18EY`)' in text
@@ -23,6 +25,7 @@ def test_vmpr_corrected_codes_reach_prompt_context():
     assert children['A18EX'] == 'Kids reared for reproduction or meat production feed'
 
 
+@pytest.mark.content
 def test_contaminant_recommendations_are_retrievable_without_becoming_universal():
     text = projected('contaminants-foodex2.md')
     for term in ('CHEMON18', 'CHEMON19', 'CHEMON15', 'CHEMON17', 'Hijiki', 'excluding muesli and porridge'):
@@ -32,6 +35,7 @@ def test_contaminant_recommendations_are_retrievable_without_becoming_universal(
     assert 'do not justify inventing' in text
 
 
+@pytest.mark.content
 def test_additives_categories_and_nonimplicit_condition_survive_projection():
     text = projected('additives-flavourings-foodex2.md')
     assert 'highly recommended when not already implicit' in text
@@ -39,6 +43,7 @@ def test_additives_categories_and_nonimplicit_condition_survive_projection():
         assert f'| {category} |' in text
 
 
+@pytest.mark.content
 def test_lifecycle_scope_does_not_disable_br21():
     text = projected('business-rules.md')
     assert 'a `BR21` dismissal result remains a blocking error' in text
@@ -56,6 +61,7 @@ def test_reference_definitions_reach_prompt_context():
         assert f'| `{code}` |' in facets
 
 
+@pytest.mark.content
 def test_resolution_evidence_still_exists_in_the_wiki():
     store = WikiStore(ROOT)
     audit = json.loads((ROOT / 'docs/source-coverage.json').read_text())

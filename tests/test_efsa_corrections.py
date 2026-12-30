@@ -30,12 +30,14 @@ def context_text(name):
     return store.prompt_content_for_context_pack(store.read_page(name))
 
 
+@pytest.mark.content
 @pytest.mark.parametrize("page,fragments", RULES)
 def test_each_efsa_rule_reaches_the_coder_and_is_labelled(page, fragments):
     lines = [line for line in context_text(page).splitlines() if "EFSA rule:" in line]
     assert any(all(f in line for f in fragments) and LABEL not in line for line in lines)
 
 
+@pytest.mark.content
 @pytest.mark.parametrize("page,fragment", [
     ("light-and-diet-products.md", "lactose free"),
     ("light-and-diet-products.md", "naturally low in fat"),

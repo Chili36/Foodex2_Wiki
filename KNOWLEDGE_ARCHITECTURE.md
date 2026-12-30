@@ -128,7 +128,7 @@ The API surface is `POST /wiki/context-pack`.
 
 1. Attach `RUNTIME_RULES.md`.
 2. Use the selector to choose the smallest useful page set.
-3. Keep the whole body of every selected coding page, including source labels, worked examples and appendices.
+3. Keep the whole body of every selected coding page, including source citations, worked examples and appendices.
 4. Let the downstream caller or solver make the final coding decision against candidate data.
 
 This mode is heavier than `/wiki/ask`, but better when the downstream model needs exact rule text, auditability, or a prompt context pack.

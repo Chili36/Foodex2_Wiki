@@ -22,6 +22,7 @@ def has_line(text, *parts):
     return any(all(p in line for p in parts) for line in text.splitlines())
 
 
+@pytest.mark.content
 @pytest.mark.parametrize(
     "published,condition",
     [
@@ -47,6 +48,7 @@ def test_plan_three_separates_published_examples_from_structural_constraints(
     )
 
 
+@pytest.mark.content
 def test_vmpr_feed_blood_and_non_food_conditions():
     text = guidance("vmpr-foodex2")
     assert has_line(text, "A07TV", "A07TX", "multi-species")
@@ -58,6 +60,7 @@ def test_vmpr_feed_blood_and_non_food_conditions():
     assert has_line(page, "A0C60#F02.A0ESP", "A0C60#F02.A0ESP$F01.A057E")
 
 
+@pytest.mark.content
 def test_submission_fields_and_event_checks_retain_their_scope():
     text = guidance("domain-specific-validation")
     assert has_line(
@@ -71,6 +74,7 @@ def test_submission_fields_and_event_checks_retain_their_scope():
     assert has_line(text, "N317A", "origCountry", "sampMatCode")
 
 
+@pytest.mark.content
 def test_pesticide_processing_does_not_override_identity():
     text = guidance("pesticides-foodex2")
     assert has_line(text, "F27", "composite", "BR04", "F04")
@@ -79,6 +83,7 @@ def test_pesticide_processing_does_not_override_identity():
     assert has_line(text, "CHEMON103", "unknown", "A07SE", "A0C6Y")
 
 
+@pytest.mark.content
 def test_separate_current_requirements_from_earlier_examples_and_forecasts():
     text = guidance("additives-flavourings-foodex2")
     assert has_line(text, "CHEMON39_b", "warning", "2025")
@@ -98,6 +103,7 @@ def test_separate_current_requirements_from_earlier_examples_and_forecasts():
     )
 
 
+@pytest.mark.content
 def test_all_scallop_rows_preserve_the_lookup_and_text_condition():
     text = guidance("domoic-acid-scallops")
     with (ROOT / "foodex2_docs/domoic_acid_scallops_mtx.csv").open(

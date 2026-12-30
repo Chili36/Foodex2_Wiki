@@ -31,3 +31,25 @@ jobs:
 
       - name: Run tests
         run: pytest -q
+
+      # Reads the wording of wiki pages. A person may reword a page, so this
+      # reports and never fails the job.
+      - name: Content review (does not block)
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          pytest -q -m content > content-review.txt 2>&1
+          status=$?
+          {
+            echo "## Content review"
+            if [ "$status" -eq 0 ]; then
+              echo "No earlier correction was touched by this change."
+            else
+              echo "These checks read page wording. A failure is a question for the maintainer, not an error."
+              echo '```'
+              grep -E '^(FAILED|[0-9]+ (passed|failed))' content-review.txt
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          tail -n 40 content-review.txt

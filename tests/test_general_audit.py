@@ -29,6 +29,7 @@ def check_line(text, *parts):
     assert any(all(part in line for part in parts) for line in text.splitlines()), parts
 
 
+@pytest.mark.content
 def test_mix_decision_precedes_priority(evidence):
     base = evidence("base-term-selection")
     check_line(base, "non-negligible minority", "composite", "clear majority", "F04")
@@ -41,6 +42,7 @@ def test_mix_decision_precedes_priority(evidence):
     check_line(ingredients, "A16GB", "A16GM", "no universal percentage")
 
 
+@pytest.mark.content
 def test_known_gap_and_unknown_detail_are_different(evidence):
     base = evidence("missing-terms-and-generic-fallback")
     check_line(base, "F26.A07XE", "only when none", "F01", "F27", "F04")
@@ -52,6 +54,7 @@ def test_known_gap_and_unknown_detail_are_different(evidence):
     )
 
 
+@pytest.mark.content
 def test_interpretations_do_not_extend_a_source_silently(evidence):
     process = evidence("process-facets")
     check_line(process, "IDATA", "turmeric powder", "A01AC#F28.A07LA")
@@ -71,6 +74,7 @@ def test_interpretations_do_not_extend_a_source_silently(evidence):
     check_line(anses, INTERPRETATION, "goose or duck", "mixture")
 
 
+@pytest.mark.content
 def test_reporting_and_validation_boundaries(evidence):
     implicit = evidence("implicit-vs-explicit-facets")
     check_line(implicit, "fallback", "BR06", "BR07", "Never invent")
@@ -83,6 +87,7 @@ def test_reporting_and_validation_boundaries(evidence):
     check_line(facets, INTERPRETATION, "F25", "after cooking")
 
 
+@pytest.mark.content
 def test_changes_with_ordinary_coding_consequences(evidence):
     base = evidence("base-term-selection")
     status = evidence("processing-status")
@@ -101,6 +106,7 @@ def test_changes_with_ordinary_coding_consequences(evidence):
     )
 
 
+@pytest.mark.content
 def test_specialised_uses_remain_scoped(evidence):
     production = evidence("production-method-facets")
     check_line(production, "F21.A18YL", "F21.A18YM", "Trichinella", "Missing evidence")
@@ -117,6 +123,7 @@ def test_specialised_uses_remain_scoped(evidence):
     )
 
 
+@pytest.mark.content
 @pytest.mark.parametrize(
     "name", ["ingredient-facets", "code-string-format", "process-facets"]
 )
@@ -128,6 +135,7 @@ def test_chocolate_subtype_is_explicit_in_adapted_examples(name):
     )
 
 
+@pytest.mark.content
 def test_mixed_source_pages_preserve_distinct_authorities_and_conditions(evidence):
     """A source, a wiki interpretation and a domain condition stay distinguishable in the text."""
     process = evidence("process-facets")

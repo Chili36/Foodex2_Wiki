@@ -208,11 +208,15 @@ The wiki is a wiki, not a ruleset. A page is condensed knowledge: connected expl
 
 A person must be able to open any page, change or add a sentence in plain Markdown, and save it. Tooling serves the text. A check that forces writing into separately tagged statements, or that fails on a plain edit, is a defect in the tooling.
 
-`implicit-vs-explicit-facets.md` is the first page in this form. A page that carries no statement tags is outside the rule register. The remaining pages still follow Statement Evidence below until they are rewritten; see issue #110.
+Every guidance, validation, reporting and maintenance page is in this form. Do not add statement tags, statement identifiers or a per-statement register to a page, and do not split a paragraph into separately labelled statements. Tables and numbered procedures stay where the content is reference data or a sequence.
+
+Three files still carry `<!-- rule: ... -->` tags because the service reads them: `policy-contract.md`, `selection-policy.md` and `RUNTIME_RULES.md`. They are the exception, tracked in issue #110. Keep their existing tags when editing them; do not copy the pattern anywhere else.
+
+Tests are of two kinds. The default run checks the software and takes what it expects from the pages as they are written, so rewording a page cannot fail it. Tests that read the wording of a page are marked `content` and stay out of the default run. `pytest -m content` runs them as a review, and CI reports the result without failing: a failure shows which earlier correction an edit touched, and the maintainer decides whether the page or the check is right. A new test of the software must not quote page wording; use `tests/wiki_samples.py`.
 
 ## Statement Evidence
 
-Follow [the rule register](docs/rule-register.md) on every guidance, validation, reporting, maintenance and runtime page. Keep one stable identifier per authored statement, with source, location, scope and type. Cite physical PDF pages. Split a recommendation from an obligation and a local inference from its evidence. Keep comparison rows and the conditions of a numbered business rule together where they have one basis. Keep page sources in sync with all cited files.
+State the source in the sentence or at the end of the paragraph it supports. Cite physical PDF pages. Split a recommendation from an obligation and a local inference from its evidence. Keep comparison rows and the conditions of a numbered business rule together where they have one basis. Keep page sources in sync with all cited files.
 
 FoodEx2 definitions, annual changes, reporting instructions, validator behaviour, correspondence, supporting material and wiki decisions have separate source families. First match the scope and collection. A later forecast alone never changes an active warning into an error. Preserve conflicts and earlier editions explicitly. Use external catalogue and validator tools to establish current eligibility and implementation behaviour.
 
@@ -220,10 +224,10 @@ FoodEx2 definitions, annual changes, reporting instructions, validator behaviour
 
 A conclusion that goes further than its source must be visible as the wiki's own.
 
-- Put it in its own bullet that starts with `Wiki interpretation, not EFSA text:`.
+- Put it in its own sentence or paragraph that starts with `Wiki interpretation, not EFSA text:`.
 - Do not place it before or inside a source citation that does not state it.
 - Say what it rests on when that is not obvious, for example a scope note.
-- Do not use it for a question the sources leave open. Keep the competing evidence together in a `conflict` entry and record the follow-up in `log.md`.
+- Do not use it for a question the sources leave open. State the competing evidence together on the page, say that it is unresolved, and record the follow-up in `log.md`.
 
 ## Section Conventions
 

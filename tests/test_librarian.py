@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 import csv
 import json
 import re
@@ -22,6 +24,8 @@ from wiki_api.librarian import (
 )
 from wiki_api.selection_policy import load_selector_guidance
 from wiki_api.wiki_store import WikiStore
+
+from wiki_samples import citations, codes, headings, passages, table_lines
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WIKILINK_RE = re.compile(r"\[\[([^\]]+)\]\]")
@@ -785,17 +789,12 @@ def test_store_extracts_guiding_principles_from_index() -> None:
 
 def test_store_cleans_page_content_for_model() -> None:
     store = _store()
-    page = store.read_page("base-term-selection.md")
-    cleaned = store.clean_content_for_model(page)
-
-    assert cleaned.startswith("# Base Term Selection")
-    assert "<!-- Source:" not in cleaned
-    assert "(EFSA guidance p42; Training p5)" in cleaned
-
-    vmpr_page = store.read_page("vmpr-legislative-mapping.md")
-    vmpr_cleaned = store.clean_content_for_model(vmpr_page)
-    assert "(VMPR mapping p3-6)" in vmpr_cleaned
-    assert "(VMPR mapping p4)" in vmpr_cleaned
+    for name in ("base-term-selection.md", "vmpr-legislative-mapping.md"):
+        page = store.read_page(name)
+        cleaned = store.clean_content_for_model(page)
+        assert cleaned.startswith(page.body.strip().splitlines()[0])
+        assert "<!--" not in cleaned
+        assert citations(page.body) and citations(page.body) <= citations(cleaned)
 
 
 def test_store_catalog_pages_have_summaries_and_categories() -> None:
@@ -828,50 +827,30 @@ def test_store_projects_context_pack_content_for_runtime_prompts() -> None:
     projected = store.prompt_content_for_context_pack(page)
 
     assert projected is not None
-    assert "## Core Decision Order" in projected
-    assert "# Runtime Rules" in projected
-    assert "compact prompt-facing rules file" in projected
-    assert "Use it as the always-on runtime layer" in projected
-    assert "## Supporting Pages By Signal" in projected
+    assert projected.startswith(page.body.strip().splitlines()[0])
+    for heading in headings(page.body):
+        assert heading in projected
+    for sentence in passages(page.body):
+        assert sentence in projected
 
 
 def test_context_pack_projection_preserves_examples_and_large_reference_catalogs() -> None:
     store = _store()
-    process_page = store.read_page("process-facets.md")
-    projected_process = store.prompt_content_for_context_pack(process_page)
-
-    assert projected_process is not None
-    assert "## Rule Of Use" in projected_process
-    assert "## Worked Examples" in projected_process
-    projected_reference = store.prompt_content_for_context_pack(
-        store.read_page("process-descriptor-reference.md")
-    )
-    assert "## Appendix A2 Codes" in projected_reference
-    assert "A07KT portioning" in projected_reference
-
-    base_page = store.read_page("base-term-selection.md")
-    projected_base = store.prompt_content_for_context_pack(base_page)
-    assert projected_base is not None
-    assert "## Worked Examples" in projected_base
-    assert "mixed vegetable salad" in projected_base
-    projected_status = store.prompt_content_for_context_pack(
-        store.read_page("processing-status.md")
-    )
-    assert "## Marketed-Dry Plant Exception" in projected_status
-    assert "spices and herbal infusion materials remain raw commodities" in projected_status
-    assert "`A04KK` is scoped to *Camellia sinensis*" in projected_status
-    projected_missing = store.prompt_content_for_context_pack(
-        store.read_page("missing-terms-and-generic-fallback.md")
-    )
-    assert "kangaroo fresh fat tissue" in projected_missing
-
-    facet_page = store.read_page("facet-coding-rules.md")
-    projected_facet = store.prompt_content_for_context_pack(facet_page)
-    assert projected_facet is not None
-    assert "## Facet Category Reference" in projected_facet
-    assert "`F21` | Production method or growing condition" in projected_facet
-    assert "under-glass growing" in projected_facet
-    assert "## Worked Examples" in projected_facet
+    for name in (
+        "process-facets.md",
+        "process-descriptor-reference.md",
+        "base-term-selection.md",
+        "processing-status.md",
+        "missing-terms-and-generic-fallback.md",
+        "facet-coding-rules.md",
+    ):
+        page = store.read_page(name)
+        projected = store.prompt_content_for_context_pack(page)
+        assert projected is not None
+        # Every section, worked examples and reference lists included, is kept.
+        assert [h for h in headings(page.body) if h not in projected] == []
+        assert codes(page.body) <= codes(projected)
+        assert [r for r in table_lines(page.body) if "[[" not in r and r not in projected] == []
 
 
 def test_domoic_acid_scallops_lookup_is_prompt_ready() -> None:
@@ -881,11 +860,8 @@ def test_domoic_acid_scallops_lookup_is_prompt_ready() -> None:
 
     assert store.page_category(page.name) == "domain_overlay"
     assert projected is not None
-    assert "## Reporting Rule" in projected
-    assert "origFishAreaCode" in projected
-    assert "`A16FR#F01.A055P$F20.A18FH`" in projected
-    assert "Pecten maximus, Hepatopancreas" in projected
-    assert "Do not invent a scallop species" in projected
+    rows = table_lines(page.body)
+    assert len(rows) > 50 and [r for r in rows if r not in projected] == []
 
     with (REPO_ROOT / "foodex2_docs" / "domoic_acid_scallops_mtx.csv").open(
         encoding="utf-8", newline=""
