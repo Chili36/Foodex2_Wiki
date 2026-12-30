@@ -112,7 +112,6 @@ def test_model_tools_preserve_api_contract_and_request_budgets(monkeypatch):
             pack = result.structured_content
             assert pack["pages_used"][0] == "RUNTIME_RULES.md"
             assert len(pack["pages"]) == len(pack["pages_used"]) == 4
-            assert pack["policy_contract"]["policy_version"]
             assert pack["knowledge_revision"].startswith("sha256:")
             assert all(p["content"] for p in pack["pages"])
             for page in pack["pages"]:

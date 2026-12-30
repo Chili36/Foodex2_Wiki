@@ -210,8 +210,7 @@ def create_server(
     ) -> dict[str, Any]:
         """Get evidence for your own FoodEx2 coding reasoning; uses the API's model page selector.
 
-        Returns mandatory RUNTIME_RULES.md, selected prompt-ready guidance, policy contract,
-        sources and trace. max_pages includes the runtime page and all mandatory backfills.
+        Returns mandatory RUNTIME_RULES.md, selected prompt-ready guidance, sources and trace. max_pages includes the runtime page and all mandatory backfills.
         Supply only known candidate codes/names/termTypes; termType is the one-letter
         term type (r, d, c, s, g, f or n), not its name. Set context.reporting_domain
         only when explicitly known. Does not construct or validate a final FoodEx2 code.

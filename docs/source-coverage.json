@@ -661,12 +661,12 @@
       "resolution": "Policy v0.11 retains the F03 restriction and requires reassessment of actual processing and catalogue scope. Applicable generic derivatives still take precedence; supported raw bases can carry known permitted grinding. The review report records the missed layer and follow-up evidence.",
       "resolution_evidence": [
         {
-          "page": "policy-contract.md",
-          "quote": "BR13 rejection alone does not determine the base-term class."
+          "page": "term-type-facet-constraints.md",
+          "quote": "it does not determine the correct base-term class"
         },
         {
-          "page": "policy-contract.md",
-          "quote": "Do not infer catalogue absence from missing search results."
+          "page": "base-term-selection.md",
+          "quote": "A derivative missing from retrieved candidates is not evidence that none exists in the catalogue."
         }
       ]
     }

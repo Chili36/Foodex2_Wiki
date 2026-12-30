@@ -12,8 +12,6 @@ import subprocess
 import sys
 import tempfile
 
-from . import rules
-from .rule_impact import Dependencies
 from .publication_impact import assess
 from .publication_sources import (
     FETCH_ERRORS,
@@ -97,26 +95,10 @@ def predecessor(record: dict, baseline: list[dict]) -> dict | None:
 class Review:
     """A check never advances the reviewed baseline or rewrites any source."""
 
-    def __init__(self, root: Path, state: Path, reference_rules: Path | None = None):
+    def __init__(self, root: Path, state: Path):
         self.root, self.state = root, state
         self.wiki = _wiki(root)
         self.wiki_hash = digest(_json(self.wiki))
-        # A proposed register can be reviewed alongside an older live checkout.
-        # Prefer the live register as soon as the wiki has one.
-        self.dependencies = None
-        self.rule_context = None
-        current = (root / rules.SOURCES).exists()
-        if current or reference_rules is not None or any("<!-- rule:" in s for s in self.wiki.values()):
-            location = root if current or reference_rules is None else reference_rules
-            separate = location.resolve() != root.resolve()
-            files = _wiki(location) if separate else self.wiki
-            self.dependencies = Dependencies(location, files, separate=separate)
-            self.rule_context = {
-                "checkout": "separate proposal" if separate else "inspected wiki",
-                "wiki_sha256": digest(_json(files)),
-                "rules": len(self.dependencies.rows),
-                "sources_sha256": digest((location / rules.SOURCES).read_bytes()),
-            }
         self.issues = []
         self.rows = []
         self.sources = []
@@ -168,10 +150,6 @@ class Review:
                 "Check short or empty pages, screenshots and tables against the PDF."
             )
         result = assess(before, after, self.wiki, row["family"])
-        if self.dependencies:
-            self.dependencies.trace(result, previous.stem if previous else None, candidate.stem)
-            row["linked_rule_count"] = len(result["affected_rules"])
-            result["rule_context"] = self.rule_context
         if row.get("identity_check"):
             self.issues.append(row["identity_check"] + " " + row["title"])
         row["summary"] = result["summary"]
@@ -213,8 +191,6 @@ class Review:
         prior = original or predecessor(item, baseline)
         if prior:
             row["against"] = prior["path"]
-            if self.dependencies:
-                row["citing_rules"] = self.dependencies.citing(prior["sha256"])
             citation = " ".join(Path(prior["path"]).name.casefold().split())
             row["citing_pages"] = [
                 page
@@ -356,7 +332,6 @@ class Review:
             "checked_at": stamp.isoformat(),
             "mode": mode,
             "wiki_sha256": self.wiki_hash,
-            "rule_context": self.rule_context,
             "wiki_files": sorted(self.wiki),
             "index_snapshots": self.sources,
             "issues": self.issues,
@@ -380,8 +355,6 @@ def _plain(text):
 
 def _notes(row, data):
     lines = [f"# Review leads · {_plain(row['title'])}", "", *data["notes"], ""]
-    if data.get("rule_context"):
-        lines += [f"Rule references use the **{data['rule_context']['checkout']}**.", ""]
     for finding in data["findings"]:
         lines += [
             f"### {finding['priority']} · {finding['id']} · {_plain(finding['topic'])}",
@@ -398,9 +371,6 @@ def _notes(row, data):
             if evidence["end_page"] != evidence["page"]:
                 span += f"–{evidence['end_page']}"
             lines += [f"- {side.title()} p. {span} — {_plain(evidence['text'])}"]
-        if finding.get("rule_links"):
-            lines.append("- Linked rules — " + ", ".join(
-                f"`{key}` ({_plain(', '.join(why))})" for key, why in finding["rule_links"].items()))
         matches = ", ".join(f"`{m['page']}:{m['line']}`" for m in finding["wiki"])
         lines += [
             f"- Inspect {matches}"
@@ -487,19 +457,6 @@ def render(record: dict, state: Path) -> str:
                 + ", ".join(row["citing_pages"]),
                 "",
             ]
-        if record.get("rule_context"):
-            context = record["rule_context"]["checkout"]
-            if "linked_rule_count" in row:
-                lines += [f"Review **{row['linked_rule_count']}** linked rules in the {context}. "
-                          "The changes file includes all links, including unranked differences.", ""]
-            elif row.get("citing_rules"):
-                links = row["citing_rules"]
-                lines += [f"The {context} has **{len(links)}** references to this edition. "
-                          "Check the full list in the scan JSON when the text becomes available.", ""]
-                for r in links:
-                    if r.get("review"):
-                        lines += [f"- Review `{r['id']}` in `{r['page']}` for {r['review']} ({r['status']})."]
-                lines += [""]
         if row.get("abstract_evidence"):
             lines += [
                 f"[Publisher abstract](evidence/{row['abstract_evidence']}) for provisional routing only.",
@@ -578,7 +535,6 @@ def main(argv=None):
     parser.add_argument(
         "--root", type=Path, default=Path.cwd(), help="Wiki snapshot to inspect"
     )
-    parser.add_argument("--reference-rules", type=Path, help="Proposed wiki checkout, used only if the inspected wiki lacks a rule register")
     parser.add_argument("--state-dir", type=Path, help="Local evidence and run history")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
@@ -610,7 +566,7 @@ def main(argv=None):
             "Choose a separate evidence directory outside source and wiki directories."
         )
     try:
-        job = Review(root, state, args.reference_rules)
+        job = Review(root, state)
         baseline = json.loads(REGISTER.read_text(encoding="utf-8"))
         if args.scan:
             job.scan(baseline, PublicReader())

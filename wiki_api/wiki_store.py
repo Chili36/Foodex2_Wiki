@@ -10,7 +10,6 @@ from typing import Any
 
 import yaml
 
-from . import rules
 
 
 INDEX_ENTRY_RE = re.compile(r"^- \[[^\]]+\]\(([^)]+)\):\s*(.+)$")
@@ -93,7 +92,6 @@ class WikiStore:
             "RUNTIME_RULES.md": "runtime",
             "index.md": "orientation",
             "log.md": "maintenance",
-            "policy-contract.md": "runtime",
             "selection-policy.md": "orientation",
             "foodex2-overview.md": "guidance",
             "base-term-selection.md": "guidance",
@@ -205,9 +203,6 @@ class WikiStore:
             (name, self.read_page(name).content)
             for name in sorted(self.allowed_page_names())
         ]
-        # Rule labels are part of model-facing content.
-        if (self.root / rules.SOURCES).is_file():
-            pages.append((str(rules.SOURCES), (self.root / rules.SOURCES).read_text(encoding="utf-8")))
         encoded = json.dumps(pages, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         return "sha256:" + hashlib.sha256(encoded).hexdigest()
 
@@ -555,8 +550,6 @@ class WikiStore:
 
     def clean_content_for_model(self, page: WikiPage) -> str:
         body = page.body
-        if "<!-- rule:" in body:
-            body = rules.render(body, rules.sources(self.root))
         # Preserve inline citations and edition-specific conditions.
         cleaned = HTML_COMMENT_RE.sub("", body)
         cleaned_lines = [line.rstrip() for line in cleaned.splitlines()]

@@ -7,7 +7,6 @@ import pytest
 
 from wiki_api import token_baseline
 from wiki_api.librarian import build_selection_system_prompt_for_store
-from wiki_api.policy import build_policy_contract
 from wiki_api.wiki_store import WikiStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +41,7 @@ def test_ask_case_counts_the_answerer_view_of_its_pages_only():
     assert report["endpoints"]["ask"]["mean_pages"] == 1
 
 
-def test_fixed_cost_is_the_selector_prompt_and_the_policy_contract():
+def test_fixed_cost_is_the_selector_prompt_and_the_guiding_principles():
     report = token_baseline.measure(STORE, selection_cases=[], ask_cases=[])
     system = build_selection_system_prompt_for_store(store=STORE, additional_page_limit=None)
     endpoints = report["endpoints"]
@@ -53,22 +52,8 @@ def test_fixed_cost_is_the_selector_prompt_and_the_policy_contract():
         STORE.selector_catalog("ask")
     )
     assert endpoints["context-pack"]["response_fixed_chars"] == len(
-        json.dumps(build_policy_contract(), ensure_ascii=False)
-    ) + len(json.dumps(STORE.guiding_principles(), ensure_ascii=False))
-
-
-def test_label_share_is_the_part_of_a_pack_taken_by_rule_labels():
-    report = token_baseline.measure(
-        STORE, selection_cases=[case("policy-contract.md")], ask_cases=[]
+        json.dumps(STORE.guiding_principles(), ensure_ascii=False)
     )
-    share = report["endpoints"]["context-pack"]["label_share"]
-    assert 0.05 < share < 0.4
-    row = next(p for p in report["pages"] if p["page"] == "policy-contract.md")
-    assert "[POL-033 ·" in pack("policy-contract.md")
-    assert 0 < row["label_chars"] < row["context_pack_chars"]
-    # A page written as prose carries no labels at all.
-    prose = next(p for p in report["pages"] if p["page"] == "business-rules.md")
-    assert prose["label_chars"] == 0
 
 
 def test_pages_are_listed_largest_first_with_the_revision_they_were_read_at():

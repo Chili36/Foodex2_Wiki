@@ -34,7 +34,6 @@ from .wiki_store import (
 DEFAULT_LINT_PAGES = [
     "index.md",
     "RUNTIME_RULES.md",
-    "policy-contract.md",
     "SCHEMA.md",
     "MAINTENANCE_WORKFLOW.md",
 ]

@@ -473,7 +473,6 @@ function clearFindResults() {
 
 function pageContentUrl(pageName) {
   const url = new URL("/wiki/pages/" + encodeURIComponent(pageName), window.location.origin);
-  url.searchParams.set("show_rules", "true");
   url.searchParams.set("_", Date.now().toString());
   return url.href;
 }

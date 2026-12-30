@@ -3,8 +3,6 @@
 import pytest
 from pathlib import Path
 
-from wiki_api.policy import build_policy_contract
-from wiki_api.rules import read_register
 from wiki_api.selection_policy import load_selector_guidance
 from wiki_api.wiki_store import WikiStore
 
@@ -33,24 +31,6 @@ def test_candidate_type_and_detail_are_separate_for_selector_and_coder():
             assert expected in guidance
         assert "`n` non-specific" not in guidance
         assert "`h` hierarchy" not in guidance
-
-
-def test_machine_readable_policy_keeps_source_boundaries():
-    contract = build_policy_contract()
-    rules = {rule["id"]: rule for rule in contract["binding_rules"]}
-    origin = rules["R-ORIGIN-001"]["must"]
-    assert (
-        "Supplementary `F01` requires exactly one `F27`, implicit or explicit" in origin
-    )
-    assert "missing source" in rules["R-ORIGIN-004"]["may"]
-    assert "minority" in rules["R-MIX-001"]["must"]
-    assert "Generic detail level alone" in rules["R-F26-001"]["must"]
-    assert "ChemMon 2026" in rules["R-F33-001"]["must"]
-    assert "per sublist" in rules["R-F33-001"]["must"]
-    assert "Wiki interpretation, not EFSA text:" in rules["R-F03-001"]["must_not"]
-    assert "receiving field" in rules["R-LENGTH-001"]["must"]
-    assert "256" not in rules["R-LENGTH-001"]["must"]
-    assert all(rule["derived_from"] for rule in rules.values())
 
 
 @pytest.mark.content

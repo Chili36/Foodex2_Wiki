@@ -14,7 +14,7 @@ and communicates with its host over stdio. The adapter opens no listening port.
 | `ask_guidance(question, max_pages=None)` | `POST /wiki/ask` | Configured selector and answerer |
 
 For a coding case, start with `get_coding_context` and reason from the returned
-runtime rules, policy contract and guidance. Supply known candidates only, and
+runtime rules and guidance. Supply known candidates only, and
 specify `context.reporting_domain` only when the reporting domain is explicit.
 For a particular rule or phrase, search and then fetch the relevant page. Choose
 `ask_guidance` when a concise prepared brief is useful. It returns citation and

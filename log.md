@@ -5,6 +5,15 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | The policy contract and the rule register are retired (#119)
+
+- `policy-contract.md` is deleted. An inventory of its 61 statements found the knowledge on the guidance pages; the one gap and the two reading principles were added there first.
+- The `policy_contract` field is gone from `/wiki/context-pack` and `/wiki/policy-pack` responses, and `/wiki/policy-pack` no longer puts the policy page first. `GET /wiki/rules` and the `show_rules` option on `GET /wiki/pages/{page_name}` are removed.
+- The rule register code, its command, `docs/rule-register.md` and `docs/rule-sources.json` are removed. No page carries statement tags.
+- Breaking for callers that read those fields or endpoints; the API version goes from 0.3.0 to 0.4.0.
+- The publication monitor no longer links changes to registered statements. It still lists the pages that cite a changed edition and the matching passages.
+- `RUNTIME_RULES.md` loses its three references to the deleted page and is otherwise unchanged.
+
 ## [2026-12-30] maintenance | Guidance pages no longer depend on the policy contract (#119)
 
 - The 55 links from 34 guidance pages to `policy-contract.md` are replaced with the explanation in plain words and links to the guidance pages that hold it. The `Relevant Policy` headings stay.

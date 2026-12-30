@@ -13,7 +13,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from . import rules
 from .librarian import (
     AnthropicFoodEx2Answerer,
     AnthropicWikiLibrarian,
@@ -26,7 +25,6 @@ from .librarian import (
     resolve_selector_model,
 )
 from .jev_selector import JevWikiPageSelector
-from .policy import build_policy_contract
 from .qdrant_ask import QdrantAskError, retrieve_qdrant_ask_context
 from .rag_skeleton import (
     apply_rag_skeleton,
@@ -632,61 +630,8 @@ class PolicyPackBody(BaseModel):
     wiki_gaps: list[str] = Field(default_factory=list)
 
 
-class ConstitutionRule(BaseModel):
-    provenance: str
-    id: str
-    text: str
-    priority: int
-    derived_from: list[str] = Field(default_factory=list)
-
-
-class DecisionProcedureStep(BaseModel):
-    provenance: str
-    step: int
-    name: str
-    instruction: str
-    derived_from: list[str] = Field(default_factory=list)
-
-
-class BindingRule(BaseModel):
-    provenance: str
-    id: str
-    when: str
-    must: str | None = None
-    must_not: str | None = None
-    may: str | None = None
-    should: str | None = None
-    derived_from: list[str] = Field(default_factory=list)
-
-
-class TieBreakRule(BaseModel):
-    provenance: str
-    id: str
-    when: str
-    prefer: str
-    derived_from: list[str] = Field(default_factory=list)
-
-
-class AntiPattern(BaseModel):
-    provenance: str
-    id: str
-    pattern: str
-    reject: bool = True
-    derived_from: list[str] = Field(default_factory=list)
-
-
-class PolicyContract(BaseModel):
-    policy_version: str
-    constitution: list[ConstitutionRule] = Field(default_factory=list)
-    decision_procedure: list[DecisionProcedureStep] = Field(default_factory=list)
-    binding_rules: list[BindingRule] = Field(default_factory=list)
-    tie_break_rules: list[TieBreakRule] = Field(default_factory=list)
-    anti_patterns: list[AntiPattern] = Field(default_factory=list)
-
-
 class PolicyPackResponse(BaseModel):
     guiding_principles: list[str]
-    policy_contract: PolicyContract
     pages_used: list[str]
     pages: list[PageSummary]
     query_classification: QueryClassification
@@ -697,7 +642,6 @@ class PolicyPackResponse(BaseModel):
 
 class ContextPackResponse(BaseModel):
     guiding_principles: list[str]
-    policy_contract: PolicyContract
     pages_used: list[str]
     pages: list[PageSummary]
     trace: dict[str, Any]
@@ -854,7 +798,6 @@ def _search_wiki(query: str, *, limit: int | None) -> WikiSearchResponse:
     )
 
 
-POLICY_PAGE_NAME = "policy-contract.md"
 RUNTIME_RULES_PAGE_NAME = "RUNTIME_RULES.md"
 
 
@@ -1007,7 +950,7 @@ def _effective_policy_candidates(request: PolicyPackRequest) -> tuple[list[dict[
 
 app = FastAPI(
     title="FoodEx2 Wiki API",
-    version="0.3.0",
+    version="0.4.0",
     description="Wiki-owned retrieval API for FoodEx2 guidance and validation knowledge.",
 )
 
@@ -1050,29 +993,6 @@ def get_index() -> dict[str, Any]:
         "title": index.title,
         "summary": index.summary,
         "content": index.content,
-    }
-
-
-@app.get("/wiki/rules", summary="Search the current Markdown rule register without a model call")
-def get_rules(
-    q: str = "", source: str = "", family: str = "", scope: str = "",
-    kind: str = "", status: str = "", collection: str = "", severity: str = "",
-    review: str = "", topic: str = "", id: str = "",
-) -> dict:
-    try:
-        definitions, rows = rules.read_register(store.root)
-    except (ValueError, OSError) as exc:
-        raise HTTPException(status_code=503, detail=f"Rule register unavailable: {exc}") from exc
-    selected = list(rules.select(
-        rows, q=q, source=source, family=family, scope=scope, kind=kind,
-        status=status, collection=collection, severity=severity, review=review, topic=topic, id=id,
-    ))
-    used = {e["source"] for row in selected for e in row["evidence"]}
-    return {
-        "knowledge_revision": store.knowledge_revision(),
-        "sources": {k: v for k, v in definitions.items() if k in used},
-        "count": len(selected),
-        "rules": selected,
     }
 
 
@@ -1151,7 +1071,7 @@ def get_rag_status(
 
 @app.get("/wiki/pages/{page_name}")
 def get_page(
-    page_name: str, include_content: bool = Query(default=True), show_rules: bool = False,
+    page_name: str, include_content: bool = Query(default=True),
 ) -> dict[str, Any]:
     try:
         page = store.read_page(page_name)
@@ -1164,9 +1084,7 @@ def get_page(
         "source_tier": page.source_tier,
         "sources": page.sources,
         "related": page.related,
-        "content": (
-            store.clean_content_for_model(page) if show_rules else page.content
-        ) if include_content else None,
+        "content": page.content if include_content else None,
         "knowledge_revision": store.knowledge_revision(),
     }
 
@@ -1721,7 +1639,6 @@ def get_page_backlinks(page_name: str) -> BacklinksResponse:
 def create_policy_pack(request: PolicyPackRequest) -> PolicyPackResponse:
     request_started = time.perf_counter()
     effective_candidates, candidate_input_mode = _effective_policy_candidates(request)
-    policy_contract = PolicyContract(**build_policy_contract())
     logger.info(
         "policy_pack_request %s",
         json.dumps(
@@ -1764,13 +1681,9 @@ def create_policy_pack(request: PolicyPackRequest) -> PolicyPackResponse:
         )
         for page in [store.read_page(page_name) for page_name in librarian_result.data["pages_used"]]
     ]
-    final_pages_used, pages = _ensure_front_page(
-        POLICY_PAGE_NAME,
-        librarian_result.data["pages_used"], pages, include_content=request.include_page_content,
-    )
+    final_pages_used = list(librarian_result.data["pages_used"])
     response = PolicyPackResponse(
         guiding_principles=store.guiding_principles(),
-        policy_contract=policy_contract,
         pages_used=final_pages_used,
         pages=pages,
         query_classification=QueryClassification(**librarian_result.data["query_classification"]),
@@ -1796,7 +1709,6 @@ def create_policy_pack(request: PolicyPackRequest) -> PolicyPackResponse:
             {
                 "search_term": request.search_term,
                 "guiding_principles_count": len(response.guiding_principles),
-                "policy_version": response.policy_contract.policy_version,
                 "pages_used": response.pages_used,
                 "query_classification": response.query_classification.model_dump(),
                 "candidate_focus": response.candidate_focus.model_dump(),
@@ -1825,7 +1737,6 @@ def create_policy_pack(request: PolicyPackRequest) -> PolicyPackResponse:
 def create_context_pack(request: ContextPackRequest) -> ContextPackResponse:
     request_started = time.perf_counter()
     effective_candidates, candidate_input_mode = _effective_context_candidates(request)
-    policy_contract = PolicyContract(**build_policy_contract())
     logger.info(
         "context_pack_request %s",
         json.dumps(
@@ -1910,7 +1821,6 @@ def create_context_pack(request: ContextPackRequest) -> ContextPackResponse:
     response = ContextPackResponse(
         knowledge_revision=store.knowledge_revision(),
         guiding_principles=store.guiding_principles(),
-        policy_contract=policy_contract,
         pages_used=final_pages_used,
         pages=pages,
         trace={
@@ -1946,7 +1856,6 @@ def create_context_pack(request: ContextPackRequest) -> ContextPackResponse:
             {
                 "search_term": request.search_term,
                 "guiding_principles_count": len(response.guiding_principles),
-                "policy_version": response.policy_contract.policy_version,
                 "pages_used": response.pages_used,
                 "token_summary": selection_result.token_summary,
                 "timing_summary": response.trace["timing_summary"],

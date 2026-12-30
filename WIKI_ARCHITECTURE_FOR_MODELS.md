@@ -9,7 +9,6 @@ sources:
   - "INGEST_WORKFLOW.md"
   - "MAINTENANCE_WORKFLOW.md"
   - "RUNTIME_RULES.md"
-  - "raw/efsa-guidance/policy-contract.md"
 related:
   - "[[PROJECT_CONTEXT]]"
   - "[[KNOWLEDGE_ARCHITECTURE]]"
@@ -17,7 +16,6 @@ related:
   - "[[INGEST_WORKFLOW]]"
   - "[[MAINTENANCE_WORKFLOW]]"
   - "[[RUNTIME_RULES]]"
-  - "[[policy-contract]]"
 ---
 
 # Wiki Architecture For Models
@@ -304,7 +302,6 @@ Orientation pages are for humans and maintainers. They should not normally be at
 Examples:
 
 - `RUNTIME_RULES.md`
-- `policy-contract.md`
 
 Use:
 
@@ -387,7 +384,7 @@ Maintenance pages help source audit and broad explanation. They should not be au
 
 ## Source Tiers
 
-Each page states its sources in the text. The [rule register](docs/rule-register.md) covers only `policy-contract.md`. A page tier describes the whole page.
+Each page states its sources in the text. There is no rule register. A page tier describes the whole page.
 
 Allowed values:
 
@@ -557,7 +554,6 @@ Use this when the caller wants a structured interpretation of selected pages wit
 It returns:
 
 - guiding principles
-- policy contract
 - pages used
 - query classification
 - candidate focus
@@ -655,7 +651,7 @@ The store has prompt-facing categories:
 
 Orientation and maintenance pages are served to humans and APIs, but they are not normally projected into context-pack prompts.
 
-The coding pack preserves all sections, examples, appendices and source citations of each selected page. It renders link text and keeps page metadata separate; `policy-contract.md` also shows its statement labels. The default retains every selected page. A caller may set a page budget.
+The coding pack preserves all sections, examples, appendices and source citations of each selected page. It renders link text and keeps page metadata separate. The default retains every selected page. A caller may set a page budget.
 
 ## How The Wiki Thinks About FoodEx2
 

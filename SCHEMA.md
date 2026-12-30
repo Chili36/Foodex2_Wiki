@@ -12,7 +12,6 @@ related:
   - "[[INGEST_WORKFLOW]]"
   - "[[MAINTENANCE_WORKFLOW]]"
   - "[[RUNTIME_RULES]]"
-  - "[[policy-contract]]"
 ---
 
 # Wiki Schema
@@ -61,7 +60,6 @@ Use for:
 Examples:
 
 - `RUNTIME_RULES.md`
-- `policy-contract.md`
 
 Use for:
 
@@ -210,7 +208,7 @@ A person must be able to open any page, change or add a sentence in plain Markdo
 
 Every guidance, validation, reporting and maintenance page is in this form. Do not add statement tags, statement identifiers or a per-statement register to a page, and do not split a paragraph into separately labelled statements. Tables and numbered procedures stay where the content is reference data or a sequence.
 
-One file still carries `<!-- rule: ... -->` tags because the service reads them: `policy-contract.md`. It is the exception, tracked in issue #110. Keep its existing tags when editing it; do not copy the pattern anywhere else.
+No file carries statement tags, and the service has no rule register. The wiki also ships no structured rulebook: the former `policy-contract.md` was retired in API version 0.4.0 after its knowledge was confirmed on the guidance pages (issue #119).
 
 Tests are of two kinds. The default run checks the software and takes what it expects from the pages as they are written, so rewording a page cannot fail it. Tests that read the wording of a page are marked `content` and stay out of the default run. `pytest -m content` runs them as a review, and CI reports the result without failing: a failure shows which earlier correction an edit touched, and the maintainer decides whether the page or the check is right. A new test of the software must not quote page wording; use `tests/wiki_samples.py`.
 
@@ -260,7 +258,7 @@ Recommended sections by page type:
 - Prefer inline links when one page directly depends on another concept.
 - Use `related` in frontmatter for near neighbors.
 - Add `Relevant Business Rules` only for `BRxx` rules that materially constrain the page.
-- Use `Relevant Policy` to say in prose how the page fits the order of coding decisions, with links to the guidance pages that hold the neighbouring steps. Do not link `policy-contract.md` from a guidance page.
+- Use `Relevant Policy` to say in prose how the page fits the order of coding decisions, with links to the guidance pages that hold the neighbouring steps.
 - Avoid backlink spam. The purpose is navigation, not exhaustiveness.
 
 ## Relationship Model
@@ -296,7 +294,6 @@ See [[KNOWLEDGE_ARCHITECTURE]] for the runtime stance: compiled wiki pages are t
 - `/wiki/ask-rag` is the compact guidance endpoint for vector retrieval experiments. It accepts the same kind of natural-language question as `/wiki/ask`, plus `retrieval_mode: "wiki"` for `foodex2_wiki_markdown_v2` or `retrieval_mode: "source"` for `foodex2_source_docs_v2`. Its response shape matches `/wiki/ask` and adds embedding plus Qdrant trace metadata.
 - `/wiki/context-pack` is the page-evidence endpoint. It returns prompt-ready pages and trace metadata for a downstream classifier.
 - `RUNTIME_RULES.md` is the compact always-on prompt-facing page for `context-pack` and other page-evidence prompt contexts.
-- `policy-contract.md` remains the richer control page used by structured and solver-oriented flows.
 - `business-rules.md` is not automatically attached to every request. It should be reached through relevant pages and explicit need.
 - `ask` and `ask-rag` answers are grounded in retrieved text, but they are not a replacement for catalogue term data, candidate retrieval, or validator output.
 - `foodex2_wiki_markdown_v2` is an optional Qdrant collection built from the served markdown pages for retrieval A/B testing. Its payload mirrors wiki concepts (`page_name`, `category`, `heading_path`, `summary`, `source_path`, `sources`, `related`, and `content`) and must be rebuilt from markdown rather than edited directly.

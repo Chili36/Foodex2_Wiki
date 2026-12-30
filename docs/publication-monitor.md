@@ -49,6 +49,4 @@ No source content is sent to a paid model by the command. No wiki edit, pull req
 
 ## Trace a change to coding guidance
 
-The [rule register](rule-register.md) connects changes to PDF locations using the exact accepted document hash. The monitor also checks rule numbers and same-checkout text matches, then follows explicit dependencies. Review the reasons under `rule_links` and the page, scope and status under `affected_rules` in the assessment JSON. Unranked differences are retained. The absence of a match leaves the new text to review. A match identifies a possible effect, without changing a rule or promoting a forecast.
-
-To review an older running wiki alongside a proposed register, run the new monitor from the proposal's checkout and supply `--root /path/to/running-wiki --reference-rules /path/to/proposal --state-dir /path/to/existing-state`. Append `--replay` for an offline comparison or `--scan` for the regular check. The report labels the separate proposal and keeps its line numbers separate. Once the inspected wiki has its own register, it takes precedence. Keep the same state directory to preserve the history of the weekly scan.
+The assessment lists the wiki pages that cite the changed edition and the passages whose text matches a changed passage. Unranked differences are retained. The absence of a match leaves the new text to review. A match identifies a possible effect, without changing a page.
