@@ -5,6 +5,12 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | Business rules list no longer tagged (#110)
+
+- `business-rules.md` keeps its form as a list of `BR01`-`BR31` and loses its statement tags. Five rules whose EFSA page reference lived only in a tag now state it (`BR03`, `BR04`, `BR12`, `BR23`, `BR24`).
+- Every guidance page is now plain Markdown. Tags remain only on `policy-contract.md`, `selection-policy.md` and `RUNTIME_RULES.md`, which the service reads; the register covers those 87 statements.
+- The doctor no longer lists active conflicts or pending forecasts, because both lists were built from tags. The conflicts are still stated on their pages: BR10 and BR19 on `business-rules.md`, N371A on `domain-specific-validation.md`, Plan 3 on `vmpr-foodex2.md`.
+
 ## [2026-12-30] maintenance | Maintenance history pages rewritten as prose (#110)
 
 - `maintenance-history.md` and the nine year pages from 2015 to 2025 no longer carry statement tags. They are chronologies, so the rewrite is light: statements from the same report page are joined into paragraphs, and the tables stay.
