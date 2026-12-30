@@ -5,6 +5,13 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | Chemical monitoring pages rewritten as prose (#110)
+
+- Seven pages are now connected explanation without statement tags: `chemical-monitoring-foodex2.md`, `pesticides-foodex2.md`, `contaminants-foodex2.md`, `domoic-acid-scallops.md`, `vmpr-foodex2.md`, `vmpr-legislative-mapping.md` and `additives-flavourings-foodex2.md`. Tables and the two numbered mapping procedures stay as they were.
+- Every code, rule identifier, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence.
+- The forecasts that await the 2027 edition (CHEMON90_a, CHEMON103, CHEMON86) are still stated on the pages, but the doctor no longer lists them as pending entries, because that list was built from tags.
+- The rule register covers 345 statements on 19 pages, down from 523 on 26.
+
 ## [2026-12-30] maintenance | General guidance pages rewritten as prose (#110)
 
 - Fourteen pages are now connected explanation without statement tags: `base-term-selection.md`, `missing-terms-and-generic-fallback.md`, `foodex2-overview.md`, `processing-status.md`, `process-facets.md`, `packaging-facets.md`, `facet-coding-rules.md`, `ingredient-facets.md`, `light-and-diet-products.md`, `production-method-facets.md`, `animal-sampling-facets.md`, `code-string-format.md`, `anses-codification-guidance.md` and `process-descriptor-reference.md`, which stays a list.
