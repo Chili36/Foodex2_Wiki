@@ -18,6 +18,33 @@ The service provides guidance and evidence, not authoritative catalogue lookup o
 
 `/wiki/policy-pack` remains an experimental surface. The service does not construct final codes: `/wiki/solve` was removed in API version 0.3.0, and the `policy_contract` response field and `GET /wiki/rules` in 0.4.0.
 
+## Principles
+
+The FoodEx2 wiki is a human-readable, human-editable, interconnected body of condensed knowledge derived from authoritative source documents. People and AI maintain it together, and either can navigate it. It follows the LLM wiki pattern: immutable sources, written pages, an `index.md` that says what each page covers, and a `log.md`.
+
+- **The wiki explains. The agent decides. The validator checks.** The wiki holds knowledge. It does not construct codes and it is not a rules engine.
+- **Pages are prose.** A page is connected explanation with reasons and examples, written much as the source documents are, so a reader can work out a case the page never mentions. The source is cited in the sentence it supports.
+- **A person can edit any page.** Open a page, change or add a sentence in plain Markdown, save. No check fails because a sentence was reworded. A check that does is a defect in the check.
+- **The index is the way in.** A reader starts from `index.md`, opens the pages the case needs and follows their links. Nothing has to choose pages on the reader's behalf, although `/wiki/context-pack` still does so for callers that want it.
+- **Sources stay as published.** Where sources disagree, the page says so and the disagreement stays open until a source settles it.
+- **Tooling serves the text.** Markdown is the authored truth. Indexes, graphs and API responses are derived from it and can be rebuilt.
+
+[SCHEMA.md](SCHEMA.md) holds the working rules that follow from these.
+
+### December 2026: a wrong turn and the way back
+
+On 29 December 2026 we merged a change (#101) that gave every statement on a page its own tag and identifier and recorded them in a rule register, so that each statement could be traced to its source. The aim was sound and the audit behind it found real errors. The form was a mistake. Pages turned into lists of separately labelled statements, tests failed when a sentence was reworded, and a person could no longer simply edit a page. The wiki was becoming a rulebook.
+
+On 30 December we reversed the form and kept the corrections:
+
+- All 38 guidance pages were rewritten as prose with their sources cited in the text (#111 to #116).
+- Tests were divided into software checks, which take what they expect from the pages as written, and a content review that reports and never blocks (#117, #123).
+- The remaining tags, the rule register and the separate policy contract were retired, after confirming that the contract's knowledge was on the guidance pages (#118, #121, #122). The `/wiki/solve` endpoint was removed (#120). These are API versions 0.3.0 and 0.4.0.
+
+What this cost: a changed publication is no longer traced automatically to the statements it affects, and there is no generated list of pending forecasts or open conflicts. Those statements are on the pages, and finding them is a reading task again.
+
+The history keeps both forms. Anyone who wants to see why per-statement tagging was dropped can read a page as it stood after #101.
+
 ## Architecture
 
 ```mermaid
