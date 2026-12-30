@@ -1954,16 +1954,16 @@ def test_search_rules_without_a_model_or_catalogue():
     assert not app_module.answerer_runner.calls
 
 
-def test_ask_preserves_explicit_scope_and_inline_labels():
+def test_ask_preserves_explicit_scope_and_sources_in_the_text():
     payload = {"question": "Package details?", "reporting_domain": "contaminants", "collection_year": 2026}
     assert request("POST", "/wiki/ask", json=payload).status_code == 200
     run = app_module.answerer_runner.calls[-1]
     assert run["question"] == "Collection year: 2026. Reporting domain: contaminants. Package details?"
     evidence = next(p["content"] for p in run["pages"] if p["page_name"] == "packaging-facets.md")
-    assert "PKG-007 · ChemMon 2026" in evidence
-    assert "contaminants · requirement · error" in evidence
-    assert "PKG-019 · ChemMon 2026" in evidence
-    assert "contaminants · recommendation" in evidence
+    assert "when bisphenols are analysed, `F19` is mandatory" in evidence
+    assert "(ChemMon 2026 p46, p98, p117)" in evidence
+    assert "ChemMon recommends `F19 Packaging-material`" in evidence
+    assert "(ChemMon 2026 p93, p117)" in evidence
     response = request("POST", "/wiki/ask", json={
         "question": "Reporting domain: pesticides. Package?", "reporting_domain": "vmpr",
     })

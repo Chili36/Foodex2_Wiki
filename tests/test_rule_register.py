@@ -179,7 +179,7 @@ def test_command_exports_both_source_and_status(capsys):
     assert result["rules"][0]["scope"] == "chemmon"
     main(["--root", str(ROOT), "--format", "html", "--source", "idata"])
     html = capsys.readouterr().out
-    assert "PROC-021" in html and "{{DATA}}" not in html and "OCC-022" not in html
+    assert "TYPE-008" in html and "{{DATA}}" not in html and "OCC-022" not in html
 
 
 def test_every_rule_on_a_selected_coding_page_is_kept_in_context():
