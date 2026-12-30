@@ -68,7 +68,6 @@ async def check(args: argparse.Namespace) -> dict:
                 assert pack["pages_used"][0] == "RUNTIME_RULES.md"
                 assert len(pack["pages_used"]) == len(pack["pages"]) <= 7
                 assert all(page["content"] for page in pack["pages"])
-                assert pack["policy_contract"]["policy_version"]
                 # Informational retrieval observations, not a new quality benchmark:
                 # the reference pages were reviewed for ask, not context-pack.
                 required = set(case["reference_pages"])

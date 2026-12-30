@@ -12,7 +12,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import rules
 from .rag_index import (
     DEFAULT_WIKI_CATEGORIES,
     DEFAULT_WIKI_CHUNK_MAX_CHARS,
@@ -110,26 +109,11 @@ def run_doctor(
     issues.extend(_check_markdown_links(store, pages.values()))
     if check_external_links:
         issues.extend(_check_external_markdown_links(pages.values()))
-    register_summary = None
-    try:
-        if (store.root / rules.SOURCES).exists() or any("<!-- rule:" in p.body for p in pages.values()):
-            definitions, records = rules.read_register(store.root, verify=True)
-            issues.extend(_check_registered_pages(pages, definitions, records))
-            register_summary = {
-                "entries": len(records),
-                "pages": len({r["page"] for r in records}),
-                "conflicts": [r["id"] for r in records if r["kind"] == "conflict" and r["status"] == "active"],
-                "pending": [r["id"] for r in records if r["status"] == "pending"],
-            }
-        issues.extend(_check_prompt_projection(store, pages.values()))
-    except (ValueError, OSError) as exc:
-        issues.append(DoctorIssue("error", "rule_register", str(rules.SOURCES), str(exc)))
+    issues.extend(_check_prompt_projection(store, pages.values()))
     issues.extend(_check_graph_connectivity(store))
     issues.extend(_check_source_tiers(pages.values()))
     issues.extend(_check_source_references(store, pages.values()))
     coverage = audit_source_coverage(store)
-    if register_summary is not None:
-        coverage["rule_register"] = register_summary
     issues.extend(DoctorIssue(**finding) for finding in coverage.pop("findings"))
     issues.extend(_check_log_chronology(store))
     issues.extend(_check_selection_policy(store))
@@ -536,24 +520,6 @@ def _page_path(store: WikiStore, page_name: str) -> Path:
     return store.guidance_dir / normalized
 
 
-def _check_registered_pages(pages, definitions, records) -> Iterable[DoctorIssue]:
-    filenames = {name: {Path(src).name for src in page.sources} for name, page in pages.items()}
-    for name in sorted({record["page"] for record in records}):
-        if name not in pages:
-            yield DoctorIssue("error", "rule_register", name, "Registered page is missing from the wiki.")
-        elif not pages[name].source_tier:
-            yield DoctorIssue("error", "source_tier", name, "Missing source_tier on registered page.")
-    missing = set()
-    for record in records:
-        name = record["page"]
-        for ref in record["evidence"]:
-            path = definitions[ref["source"]].get("path")
-            if path and Path(path).name not in filenames.get(name, set()):
-                missing.add((name, path))
-    for name, path in sorted(missing):
-        yield DoctorIssue("error", "rule_register", name, f"Add cited file to page sources: {path}")
-
-
 def _check_prompt_projection(store: WikiStore, pages: Iterable[WikiPage]) -> Iterable[DoctorIssue]:
     issue_list: list[DoctorIssue] = []
     for page in pages:
@@ -777,11 +743,6 @@ def _render_text(report: DoctorReport) -> str:
             ),
             coverage['information'],
         ])
-        if register := coverage.get("rule_register"):
-            lines.append(
-                f"Register covers {register['entries']} entries on {register['pages']} pages. "
-                f"{len(register['conflicts'])} active conflicts and {len(register['pending'])} pending entries."
-            )
     if not report.issues:
         lines.append("All deterministic wiki maintenance checks passed.")
         return "\n".join(lines)

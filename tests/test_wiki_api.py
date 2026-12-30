@@ -8,7 +8,6 @@ import pytest
 import wiki_api.app as app_module
 import wiki_samples
 from wiki_api.librarian import AnswerResult, LibrarianResult, PageSelectionResult
-from wiki_api.policy import build_policy_contract
 
 
 RUNTIME_RULES_PAGE_NAME = "RUNTIME_RULES.md"
@@ -1310,13 +1309,8 @@ def test_policy_pack_uses_librarian_response() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert len(payload["guiding_principles"]) >= 4
-    assert payload["policy_contract"]["policy_version"] == "2026-12-29-v0.14"
-    assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
-    assert payload["policy_contract"]["anti_patterns"][0]["id"] == "AP-001"
-    assert "business-rules.md BR19" in payload["policy_contract"]["binding_rules"][0]["derived_from"]
     assert payload["guiding_principles"] == wiki_samples.STORE.guiding_principles()
     assert payload["pages_used"] == [
-        "policy-contract.md",
         "index.md",
         "base-term-selection.md",
         "packaging-facets.md",
@@ -1330,8 +1324,8 @@ def test_policy_pack_uses_librarian_response() -> None:
     assert payload["trace"]["timing_summary"]["librarian_wall_time_ms"] == 1600
     assert payload["trace"]["timing_summary"]["request_wall_time_ms"] >= 0
     assert payload["query_classification"]["food_type"] == "composite"
-    assert payload["pages"][0]["page_name"] == "policy-contract.md"
-    assert payload["pages"][3]["page_name"] == "packaging-facets.md"
+    assert payload["pages"][0]["page_name"] == "index.md"
+    assert payload["pages"][2]["page_name"] == "packaging-facets.md"
     assert app_module.librarian_runner.calls[0]["candidates"] == [
         {
             "code": "A044C",
@@ -1369,8 +1363,6 @@ def test_context_pack_returns_only_pages_and_trace() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert len(payload["guiding_principles"]) >= 4
-    assert payload["policy_contract"]["policy_version"] == "2026-12-29-v0.14"
-    assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
     assert payload["guiding_principles"] == wiki_samples.STORE.guiding_principles()
     assert payload["pages_used"] == [
         "RUNTIME_RULES.md",
@@ -1594,43 +1586,6 @@ def test_policy_pack_page_content_is_model_cleaned() -> None:
     assert not content.startswith("---")
 
 
-@pytest.mark.parametrize("endpoint", ["context-pack", "policy-pack"])
-def test_structured_policy_preserves_br13_reassessment_boundary(endpoint) -> None:
-    """Check actual consumer evidence, not the canned model stubs' decisions."""
-    response = request(
-        "POST",
-        f"/wiki/{endpoint}",
-        json={
-            "search_term": "Ground turmeric; repair rejected F03.A06JD",
-            "deconstructed_query": {},
-            "candidates": [{"code": "A01AC", "name": "Turmeric roots", "termType": "r"}],
-            "context": {},
-        },
-    )
-    assert response.status_code == 200
-    contract = response.json()["policy_contract"]
-    rules = {rule["id"]: rule for rule in contract["binding_rules"]}
-    rule = rules["R-F03-001"]
-    assert rule["when"] == (
-        "food_type=raw_primary_commodity and F03 descriptor is in the BR13 disintegration list"
-    )
-    assert rule["must_not"].startswith("add that `F03` to the final code.")
-    for boundary in (
-        "BR13 rejection alone does not determine the base-term class",
-        "use an applicable derivative base, including a suitable generic derivative",
-        "retain a raw base that covers the product",
-        "known permitted grinding as `F28.A07LA`",
-        "counts as grinding evidence when the food is identified and the raw base covers the product",
-        "unless the source states another process",
-        "Do not infer catalogue absence from missing search results",
-    ):
-        assert boundary in rule["must_not"]
-    assert "choose the appropriate derivative base instead" not in rule["must_not"]
-    assert {"process-facets.md", "base-term-selection.md", "business-rules.md BR13"} <= set(rule["derived_from"])
-    assert rules["R-DERIV-001"]["when"] == "food_type=derivative and derivative_base_exists=true"
-    assert rules["R-DERIV-001"]["must"].startswith("select the derivative base")
-
-
 def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     response = request("GET", "/openapi.json")
     assert response.status_code == 200
@@ -1650,8 +1605,6 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     assert "scopeNote" not in trimmed_props
     assert "coverageText" in solve_candidate_props
     assert "scopeNote" not in solve_candidate_props
-    assert "policy_contract" in payload["components"]["schemas"]["ContextPackResponse"]["properties"]
-    assert "policy_contract" in payload["components"]["schemas"]["PolicyPackResponse"]["properties"]
     assert "/wiki/ask" in payload["paths"]
     assert "/wiki/ask/select-pages" in payload["paths"]
     assert "/wiki/ask-rag" in payload["paths"]
@@ -1676,33 +1629,6 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     assert "`candidates_trimmed`" in policy_description
     assert "`coverageText`" in policy_description
     assert "`scopeNote`" not in policy_description
-
-
-def test_policy_contract_is_loaded_from_markdown_source() -> None:
-    contract = build_policy_contract()
-    assert contract["policy_version"] == "2026-12-29-v0.14"
-    assert contract["constitution"][0]["id"] == "C01"
-    assert contract["decision_procedure"][0]["name"] == "determine_food_type"
-    assert contract["anti_patterns"][0]["id"] == "AP-001"
-    assert contract["binding_rules"][0]["id"] == "R-DERIV-001"
-    assert "business-rules.md BR19" in contract["constitution"][2]["derived_from"]
-    assert "execution-layer" in contract["constitution"][4]["derived_from"]
-    binding_rules_by_id = {rule["id"]: rule for rule in contract["binding_rules"]}
-    assert "R-DESC-001" in binding_rules_by_id
-    assert "R-ORIGIN-004" in binding_rules_by_id
-    assert "R-INGREDIENT-001" in binding_rules_by_id
-    assert binding_rules_by_id["R-PROC-001"]["must"].startswith(
-        "preserve every stated process"
-    )
-    assert binding_rules_by_id["R-PROC-001"]["when"] == (
-        "the sample states one or more processes"
-    )
-    assert binding_rules_by_id["R-PROC-003"]["when"] == (
-        "process validation is needed"
-    )
-    assert binding_rules_by_id["R-PROC-003"]["must"].startswith("distinguish active validation from dormant rule definitions")
-    assert "process-facets.md" in binding_rules_by_id["R-PROC-001"]["derived_from"]
-    assert "business-rules.md BR25" in binding_rules_by_id["R-CARD-001"]["derived_from"]
 
 
 def test_ask_rag_hydrates_required_pages_retrieved_as_a_single_chunk(monkeypatch) -> None:
@@ -1767,18 +1693,6 @@ def test_ask_rag_rejects_conflicting_reporting_domains(monkeypatch) -> None:
     assert calls == []
 
 
-def test_search_rules_without_a_model_or_catalogue():
-    response = request("GET", "/wiki/rules", params={
-        "q": "R-F33-001", "status": "active", "source": "cm2026"
-    })
-    assert response.status_code == 200
-    data = response.json()
-    assert data["count"] == 1
-    assert data["rules"][0]["id"] == "POL-033"
-    assert data["sources"]["cm2026"]["edition"] == "2026"
-    assert not app_module.answerer_runner.calls
-
-
 def test_ask_preserves_explicit_scope_and_sources_in_the_text():
     payload = {"question": "Package details?", "reporting_domain": "contaminants", "collection_year": 2026}
     assert request("POST", "/wiki/ask", json=payload).status_code == 200
@@ -1820,15 +1734,6 @@ def test_full_selection_reaches_context_and_ask_without_a_page_budget() -> None:
     assert [page["page_name"] for page in app_module.answerer_runner.calls[-1]["pages"]] == pages
 
 
-def test_viewer_can_read_source_labels_without_changing_raw_markdown() -> None:
-    url = "/wiki/pages/policy-contract.md"
-    raw = request("GET", url).json()["content"]
-    rendered = request("GET", url, params={"show_rules": True}).json()["content"]
-    assert "<!-- rule: POL-033" in raw
-    assert "[POL-033 · Wiki" in rendered
-    assert "<!--" not in rendered
-
-
 def test_solve_endpoint_is_gone() -> None:
     """The wiki explains; the caller decides the code (#119)."""
     response = request("POST", "/wiki/solve", json={"search_term": "x", "candidates": []})
@@ -1837,3 +1742,27 @@ def test_solve_endpoint_is_gone() -> None:
     assert "/wiki/solve" not in schema["paths"]
     assert not [name for name in schema["components"]["schemas"] if name.startswith("Solve") and name != "SolveCandidate"]
     assert not hasattr(app_module, "solver_runner")
+
+
+def test_policy_contract_and_rule_register_are_gone() -> None:
+    """The wiki explains in prose; it ships no structured rulebook (#119)."""
+    body = {
+        "search_term": "Ground turmeric",
+        "deconstructed_query": {},
+        "candidates": [{"code": "A01AC", "name": "Turmeric roots", "termType": "r"}],
+        "context": {},
+    }
+    for endpoint in ("context-pack", "policy-pack"):
+        response = request("POST", f"/wiki/{endpoint}", json=body)
+        assert response.status_code == 200
+        payload = response.json()
+        assert "policy_contract" not in payload
+        assert "policy-contract.md" not in payload["pages_used"]
+    assert request("GET", "/wiki/rules").status_code == 404
+    assert request("GET", "/wiki/pages/policy-contract.md").status_code == 404
+    schema = request("GET", "/openapi.json").json()
+    assert schema["info"]["version"] == "0.4.0"
+    assert "/wiki/rules" not in schema["paths"]
+    assert "PolicyContract" not in schema["components"]["schemas"]
+    page_params = schema["paths"]["/wiki/pages/{page_name}"]["get"]["parameters"]
+    assert "show_rules" not in [p["name"] for p in page_params]

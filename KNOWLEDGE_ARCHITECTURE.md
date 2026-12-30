@@ -14,7 +14,6 @@ related:
   - "[[MAINTENANCE_WORKFLOW]]"
   - "[[SCHEMA]]"
   - "[[RUNTIME_RULES]]"
-  - "[[policy-contract]]"
 ---
 
 # Knowledge Architecture
@@ -141,7 +140,7 @@ Good triggers:
 
 - Candidate list contains both base-term and facet-like options.
 - Query has a reporting-domain signal such as pesticide, contaminants, VMPR, additives, or flavourings.
-- Selected page links to `policy-contract.md`, `business-rules.md`, or a domain overlay.
+- Selected page links to `business-rules.md` or a domain overlay.
 - User asks a broad "how should I think about this" question.
 
 Bad triggers:

@@ -9,7 +9,6 @@ select_when: >-
 last_updated: "2026-12-28"
 source_tier: "local_policy"
 sources:
-  - "raw/efsa-guidance/policy-contract.md"
   - "raw/efsa-guidance/base-term-selection.md"
   - "raw/efsa-guidance/term-type-facet-constraints.md"
   - "raw/efsa-guidance/implicit-vs-explicit-facets.md"
@@ -19,7 +18,6 @@ sources:
   - "EFSA Supporting Publications - 2020 -  - FoodEx2 maintenance 2019.pdf"
   - "EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf"
 related:
-  - "[[policy-contract]]"
   - "[[base-term-selection]]"
   - "[[term-type-facet-constraints]]"
   - "[[implicit-vs-explicit-facets]]"
@@ -68,6 +66,5 @@ Use it as the always-on runtime layer before the supporting guidance pages.
 
 ## Authority
 
-- `policy-contract.md` is the richer execution-order page.
 - `business-rules.md` is the canonical validator-rule page for `BRxx` constraints.
-- Supporting guidance pages explain how to apply those authorities to a coding case.
+- Supporting guidance pages explain how to apply it to a coding case.

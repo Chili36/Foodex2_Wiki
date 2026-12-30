@@ -54,7 +54,7 @@ The goal is not perfect one-shot completeness. The goal is a durable, updateable
 - Add the source file to `foodex2_docs/`.
 - Keep the raw file immutable.
 - Do not edit or rename the source casually after ingest starts.
-- Identify its family, edition, intended use and publication date. A new publication remains a candidate until reviewed. For accepted material update [the source definitions](docs/rule-sources.json) and the monitored publication record for a PDF. Keep earlier editions and their evidence.
+- Identify its family, edition, intended use and publication date. A new publication remains a candidate until reviewed. For accepted material update the monitored publication record for a PDF. Keep earlier editions and their evidence.
 - Search the wiki for citations of the source to find the passages that rely on it, including local interpretations and pages that link to them. Check the original pages, tables and any exceptions.
 - Compare editions within the same scope. Check annual reports for cumulative changes. Silence in the next report does not repeal an earlier change. A reporting instruction applies only to its domain and collection. A later example need not supersede a general rule.
 - Keep controlled terminology outside this ingest. Check the applicable catalogue hierarchy and the validator separately when examples depend on them.
@@ -183,7 +183,7 @@ Preferred pattern inside the page:
 Determine the food type before choosing the base term; see [[base-term-selection]]. Add only explicit facets that are not already implicit; see [[implicit-vs-explicit-facets]].
 ```
 
-Write it as prose and link the guidance pages. Do not link `policy-contract.md` or cite its rule identifiers.
+Write it as prose and link the guidance pages.
 
 And, where applicable:
 

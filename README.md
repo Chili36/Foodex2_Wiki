@@ -16,7 +16,7 @@ The Markdown knowledge layer, maintenance checks, and three primary API surfaces
 
 The service provides guidance and evidence, not authoritative catalogue lookup or final validation. DMT and other downstream callers should keep candidate search, code construction, and validator checks in their own pipeline.
 
-`/wiki/policy-pack` remains an experimental surface. The service does not construct final codes: `/wiki/solve` was removed in API version 0.3.0.
+`/wiki/policy-pack` remains an experimental surface. The service does not construct final codes: `/wiki/solve` was removed in API version 0.3.0, and the `policy_contract` response field and `GET /wiki/rules` in 0.4.0.
 
 ## Architecture
 
@@ -139,7 +139,7 @@ Use `/wiki/ask-rag` to compare vector retrieval with page selection. Set `retrie
 
 For wiki retrieval, `retrieval_strategy: "diverse_pages"` treats `limit` as a unique-page budget. The compatibility default remains `legacy_topk`.
 
-Use `/wiki/context-pack` when another model will do the principal reasoning. It returns `RUNTIME_RULES.md`, selected guidance pages, the policy contract, and trace metadata without synthesizing a final answer.
+Use `/wiki/context-pack` when another model will do the principal reasoning. It returns `RUNTIME_RULES.md`, selected guidance pages, and trace metadata without synthesizing a final answer.
 
 Page selection, literal search and context delivery have no default result cap. Optional `max_pages` or search `limit` values set a budget. A coding pack needs at least four slots for runtime, base, facet and validation. Graph expansion is opt-in. Selected coding pages include the complete body, with worked examples, source references and appendices. Larger contexts can cost more. Model context windows and caller-side tool limits still apply.
 
@@ -147,7 +147,7 @@ The experimental vector route uses `limit` for nearest results (default seven). 
 
 ## Source and rule tracking
 
-Wiki pages are prose with the source stated in the sentence. The [rule register](docs/rule-register.md) and `GET /wiki/rules` cover only `policy-contract.md`, the one file that still carries statement tags. The [publication monitor](docs/publication-monitor.md) links changed evidence back to affected statements. The [December review](reports/guidance-repair/2026-12-28/review.md) records corrections and outstanding disagreements. Controlled terminology stays in the catalogue service.
+Wiki pages are prose with the source stated in the sentence. There is no rule register and no structured policy contract: both were retired in API version 0.4.0. The [publication monitor](docs/publication-monitor.md) links changed evidence back to the pages that cite it. The [December review](reports/guidance-repair/2026-12-28/review.md) records corrections and outstanding disagreements. Controlled terminology stays in the catalogue service.
 
 ## Qdrant RAG
 
