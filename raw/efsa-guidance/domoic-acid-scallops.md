@@ -114,7 +114,7 @@ Use this table only for domoic acid in scallops. Species or part alone cannot es
 
 ## Relevant Policy
 
-[[policy-contract]] Decision Procedure step 5 governs this page: apply domain-specific reporting overlays only after the ordinary FoodEx2 base and facet structure is understood. [[policy-contract]] `C09` applies when the needed exact mapping is not present in the candidate list or source data: do not invent a code.
+Apply domain-specific reporting overlays only after the ordinary FoodEx2 base and facet structure is understood. When the needed exact mapping is not present in the candidate list or source data, do not invent a code.
 
 ## Relevant Business Rules
 

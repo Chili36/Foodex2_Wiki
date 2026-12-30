@@ -36,7 +36,7 @@ The animal's age is recorded in `F31`, but the general age classes are narrow in
 
 ## Relevant Policy
 
-[[policy-contract]] `C08` applies: add only facets that contribute information not already implicit in the base term.
+Add only facets that contribute information not already implicit in the base term; see [[implicit-vs-explicit-facets]].
 
 ## Relevant Business Rules
 

@@ -257,8 +257,7 @@ These are the semaphore levels in the validator's bundled `data/warningMessages.
 
 ## Relevant Policy
 
-- [[policy-contract]] is not an independent rulebook. It is the solver-facing execution order distilled from this page plus the ordinary guidance pages.
-- When a policy item cites a `BRxx` rule from this page, treat the `BRxx` rule as the controlling authority and the policy item as an application-order shortcut for the solver.
+- When a guidance page cites a `BRxx` rule from this page, the `BRxx` rule is the controlling authority for what the validator checks. The guidance page explains how to apply it and does not replace it.
 
 ## Relevant Business Rules
 

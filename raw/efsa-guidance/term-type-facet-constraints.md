@@ -70,7 +70,7 @@ In the local validator `A03ZN#F27.A00VV` (pizza with basil) fails `BR04`. The co
 
 ## Relevant Policy
 
-[[policy-contract]] `C01`, `C07`, and `C08` govern this page directly: determine the food type first, choose the matching origin-facet family, and avoid redundant explicit facets. [[policy-contract]] Decision Procedure steps 1 and 3 are the main operational fit: classify the food type, then apply origin and tie-break rules before final code composition.
+Determine the food type first, choose the matching origin-facet family, and avoid redundant explicit facets. In practice: classify the food type ([[base-term-selection]]), then apply origin and tie-break rules before final code composition.
 
 ## Relevant Business Rules
 

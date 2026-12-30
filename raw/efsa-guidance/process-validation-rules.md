@@ -58,7 +58,7 @@ For a derivative with two explicit processes, retain the sample information, che
 
 ## Relevant Policy
 
-[[policy-contract]] `C03`, `C04`, and `C08` explain the policy side of these checks: do not rebuild derivative foods from raw plus `F28`, do not repeat implicit process, and keep only justified explicit process detail. [[policy-contract]] `R-PROC-001`, `R-PROC-002`, `R-PROC-003`, and `AP-001` apply: preserve stated processes, respect implicit specificity, use evidence for applicable active validation, and do not reconstruct standard derivatives as raw-plus-`F28`.
+These checks follow from three coding choices: do not rebuild derivative foods from raw plus `F28`, do not repeat implicit process, and keep only justified explicit process detail. Preserve stated processes, respect implicit specificity, and use evidence for applicable active validation; see [[process-facets]] and [[base-term-selection]].
 
 ## Relevant Business Rules
 

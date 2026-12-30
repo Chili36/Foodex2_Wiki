@@ -99,7 +99,7 @@ A `mixed vegetable salad` with balanced different-nature ingredients is coded `A
 
 ## Relevant Policy
 
-[[policy-contract]] `C01`, `C02`, `C03`, `C06`, and `C09` govern this page directly: determine food type first, read candidate wording and any available coverage text, prefer reportable non-hierarchy terms, and apply specificity only within the selected food type. Decision Procedure steps 1 to 3 of the [[policy-contract]] are the operative order here: classify the food, compare candidates within that type, then resolve origin and tie-break questions before composing facets.
+The order matters on this page: determine food type first, read candidate wording and any available coverage text, prefer reportable non-hierarchy terms, and apply specificity only within the selected food type. Classify the food, compare candidates within that type, then resolve origin and tie-break questions before composing facets; [[term-type-facet-constraints]] and [[facet-coding-rules]] take over from there.
 
 ## Relevant Business Rules
 

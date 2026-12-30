@@ -49,7 +49,7 @@ Read [[foodex2-overview]] for the stable logic of revision 2, and the year pages
 
 ## Relevant Policy
 
-[[policy-contract]] `C05` applies directly: maintenance pages provide historical context, but historical states do not override current higher-priority policy rules. [[policy-contract]] `C09` matters here as well: use the maintenance trail to understand current scope, reportability, and catalogue fit before selecting a candidate.
+Maintenance pages provide historical context, but historical states do not override current guidance. Use the maintenance trail to understand current scope, reportability, and catalogue fit before selecting a candidate; see [[base-term-selection]].
 
 ## Relevant Business Rules
 

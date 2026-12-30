@@ -260,7 +260,7 @@ Recommended sections by page type:
 - Prefer inline links when one page directly depends on another concept.
 - Use `related` in frontmatter for near neighbors.
 - Add `Relevant Business Rules` only for `BRxx` rules that materially constrain the page.
-- Add `Relevant Policy` when runtime decision order matters for the page.
+- Use `Relevant Policy` to say in prose how the page fits the order of coding decisions, with links to the guidance pages that hold the neighbouring steps. Do not link `policy-contract.md` from a guidance page.
 - Avoid backlink spam. The purpose is navigation, not exhaustiveness.
 
 ## Relationship Model
@@ -275,7 +275,7 @@ Today the main edge types are:
 
 - `related` in frontmatter: explicit near-neighbor edges between pages.
 - Inline `[[page]]` links in the body: conceptual dependency edges used inside explanations, examples, and rule references.
-- `Relevant Policy`: control-layer edges from an operational page to `policy-contract.md`.
+- `Relevant Policy`: edges from a page to the guidance pages that hold the neighbouring coding decisions.
 - `Relevant Business Rules`: validator-layer edges from an operational page to `business-rules.md` and specific `BRxx` constraints.
 - `index.md`: catalog and hub node that helps selectors and humans discover the first hop into the graph.
 

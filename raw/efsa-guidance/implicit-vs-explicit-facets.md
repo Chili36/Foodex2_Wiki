@@ -46,7 +46,7 @@ An explicit facet earns its place when it says something the base term does not 
 | Derivative (broad group) | `F27 Source-commodities` (broad) | the derivative group covers multiple source commodities and the specific one is known; add explicit F27 to narrow, do not fall back to raw + F28 |
 | Composite | `F04 Ingredient` | characterising ingredients must be stated or a mixed-nature product is coded as composite |
 
-The broad derivative group is where coders most often go wrong. When a derivative base term carries a broad implicit F27, narrow it with an explicit F27 pointing to the specific source commodity. Do not abandon the derivative base term and reconstruct the food from the raw commodity plus F28: that violates [[policy-contract|AP-001]] and loses the derivative classification. The explicit F27 refines the implicit one; it does not replace the base term. (EFSA guidance p48, p55; local validator notes)
+The broad derivative group is where coders most often go wrong. When a derivative base term carries a broad implicit F27, narrow it with an explicit F27 pointing to the specific source commodity. Do not abandon the derivative base term and reconstruct the food from the raw commodity plus F28: that loses the derivative classification; see [[base-term-selection]]. The explicit F27 refines the implicit one; it does not replace the base term. (EFSA guidance p48, p55; local validator notes)
 
 Repeating an implicit facet explicitly is not always harmless. In VMPR workflows, explicit facets can override the implicit categorisation if they are reported, so unnecessary explicit repetition is not neutral. See [[vmpr-foodex2]] for the domain-specific overlay. (ChemMon 2026 p33)
 
@@ -66,7 +66,7 @@ Each example narrows or completes what the base term carries, using the origin f
 
 ## Relevant Policy
 
-[[policy-contract]] `C04` and `C08` govern this page directly: do not restate what the base already implies, and add only explicit facets that contribute new information. `R-IMPLICIT-001`, `R-FACET-001`, and `AP-001` cover the main failure mode here: do not rebuild a standard derivative from a raw base plus `F28`, and do not keep explicit facets that merely duplicate implicit properties. `R-ORIGIN-001` to `R-ORIGIN-003` explain why raw, derivative, and composite terms use different origin-facet families.
+Do not restate what the base already implies, and add only explicit facets that contribute new information. The main failure mode is rebuilding a standard derivative from a raw base plus `F28`, or keeping explicit facets that merely duplicate implicit properties; [[base-term-selection]] and [[process-facets]] cover the first. Raw, derivative, and composite terms use different origin-facet families, and [[term-type-facet-constraints]] explains why.
 
 ## Relevant Business Rules
 

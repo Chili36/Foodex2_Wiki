@@ -72,7 +72,7 @@ An adapted example with known bitter chocolate coating on candied citrus peel is
 
 ## Relevant Policy
 
-[[policy-contract]] `C07` is the main policy hook for this page: composites use `F04` for characterising ingredients, while derivatives use `F27` for constitutive source and may use `F04` only for later-added minor ingredients. `R-ORIGIN-001` and `R-ORIGIN-002` keep derivative source logic and composite ingredient logic separate. `C08` still applies: add ingredient facets only when they materially improve the description.
+Composites use `F04` for characterising ingredients, while derivatives use `F27` for constitutive source and may use `F04` only for later-added minor ingredients. Keep derivative source logic and composite ingredient logic separate; see [[term-type-facet-constraints]]. Add ingredient facets only when they materially improve the description.
 
 ## Relevant Business Rules
 

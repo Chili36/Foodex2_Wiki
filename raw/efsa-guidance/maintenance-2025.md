@@ -76,7 +76,7 @@ The 21-page PDF is retained as the source. Appendix A (the full change spreadshe
 
 ## Relevant Policy
 
-[[policy-contract]] `C05` and `C09` apply: use release history to understand catalogue changes, then check current candidate scope and reportability; historical states do not override current higher-priority evidence. [[policy-contract]] `C08` and `C10` apply: do not repeat implicit facets, and activate reporting-domain requirements only in the relevant domain.
+Use release history to understand catalogue changes, then check current candidate scope and reportability; historical states do not override current evidence. Do not repeat implicit facets ([[implicit-vs-explicit-facets]]), and activate reporting-domain requirements only in the relevant domain.
 
 ## Relevant Business Rules
 

@@ -117,7 +117,7 @@ For acrylamide on potato crisps made from fresh potatoes use `A011L#F33.A169D`. 
 
 ## Relevant Policy
 
-[[policy-contract]] `C07` and `C08` still govern domain overlays: even when a workflow requires explicit facets, the facet family and duplication logic must stay consistent with the chosen food type. [[policy-contract]] Decision Procedure step 5 is the main hook for this page. Apply these checks as a final domain overlay after ordinary FoodEx2 coding decisions have already been made.
+Domain overlays do not change the coding core: even when a workflow requires explicit facets, the facet family and duplication logic must stay consistent with the chosen food type ([[term-type-facet-constraints]], [[implicit-vs-explicit-facets]]). Apply these checks as a final domain overlay after ordinary FoodEx2 coding decisions have already been made.
 
 ## Relevant Business Rules
 

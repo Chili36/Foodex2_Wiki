@@ -97,7 +97,7 @@ A vitamin supplement in an additives context may need physical-state and additiv
 
 ## Relevant Policy
 
-[[facet-coding-rules]] gives the ordinary facet-selection rule; this page identifies when additives/flavourings reporting makes `F33`, `F03`, or `F23` operationally important. [[implicit-vs-explicit-facets]] controls duplication: required `F33` does not mean repeat an implicit `F33`. [[domain-specific-validation]] contains the validation checks for mandatory additive and flavouring legislative categories. [[policy-contract]] `C08` and `C10` apply: avoid redundant facets and keep additive/flavouring obligations conditional on that reporting domain.
+[[facet-coding-rules]] gives the ordinary facet-selection rule; this page identifies when additives/flavourings reporting makes `F33`, `F03`, or `F23` operationally important. [[implicit-vs-explicit-facets]] controls duplication: required `F33` does not mean repeat an implicit `F33`. [[domain-specific-validation]] contains the validation checks for mandatory additive and flavouring legislative categories. Avoid redundant facets, and keep additive and flavouring obligations conditional on that reporting domain.
 
 ## Relevant Business Rules
 

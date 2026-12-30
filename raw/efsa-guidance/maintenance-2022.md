@@ -36,7 +36,7 @@ Covers MTX 13.1, 13.2 and the January 2023 major release MTX 14.0. (2022 mainten
 
 ## Relevant Policy
 
-[[policy-contract]] `C05` applies directly: historical examples and older catalogue states do not override higher-priority current policy rules. [[policy-contract]] `C09` matters here as well: maintenance pages help explain current candidate coverage, term placement, and catalogue fit before a candidate is selected.
+Historical examples and older catalogue states do not override current guidance. Maintenance pages help explain current candidate coverage, term placement, and catalogue fit before a candidate is selected; see [[base-term-selection]].
 
 ## Relevant Business Rules
 

@@ -66,7 +66,7 @@ Take a code where an explicit facet duplicates one already implicit in the base 
 
 ## Relevant Policy
 
-[[policy-contract]] Decision Procedure step 5 and `R-SYNTAX-001` / `R-LENGTH-001` govern this page directly: structural validation is the final gate before a composed code is accepted. [[policy-contract]] `R-FACET-001` explains why duplicate implicit detail should be removed before the final code is treated as clean.
+Structural validation is the final gate before a composed code is accepted; [[code-string-format]] gives the syntax and the note on field length. Remove duplicate implicit detail before the final code is treated as clean; see [[implicit-vs-explicit-facets]].
 
 ## Relevant Business Rules
 

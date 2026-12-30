@@ -93,7 +93,7 @@ The sample `dried kangaroo meat` is coded `A04MP#F27.A01RS`. Drying is implicit 
 
 ## Relevant Policy
 
-[[policy-contract]] `C03`, `C04`, and `C08` govern this page directly: prefer derivative bases when a standard processed group exists, do not restate implicit processes, and add only process detail that contributes new information. `R-DERIV-001`, `R-PROC-001`, `R-PROC-002`, `R-PROC-003`, `TB-001`, and `AP-001` cover the main decision pattern here: raw plus `F28` is not an acceptable reconstruction when the derivative base already exists, and explicit processes must respect implicit/detail ordering and root-scoped ordinal validation.
+Prefer derivative bases when a standard processed group exists, do not restate implicit processes, and add only process detail that contributes new information. Raw plus `F28` is not an acceptable reconstruction when the derivative base already exists ([[base-term-selection]]), and explicit processes must respect implicit/detail ordering and root-scoped ordinal validation ([[process-validation-rules]]).
 
 ## Relevant Business Rules
 

@@ -276,9 +276,9 @@ If a PDF has a sparse text layer, the runner warns instead of treating title-pag
 
 ## Relevant Policy
 
-- [[policy-contract]] `C02`: the base-term choice remains the main decision surface; maintenance should preserve decision-order clarity.
-- [[policy-contract]] `C05`: rules outrank examples, so lint should flag pages where examples read like rules.
-- [[policy-contract]] `C10`: domain overlays are opt-in, so maintenance should check routing signals rather than broadening default prompt context.
+- The base-term choice remains the main decision surface; maintenance should preserve decision-order clarity. See [[base-term-selection]].
+- An example illustrates a rule and does not override it, so lint should flag pages where examples read like rules. See [[foodex2-overview]].
+- Domain overlays are opt-in, so maintenance should check routing signals rather than broadening default prompt context.
 
 ## Relevant Business Rules
 

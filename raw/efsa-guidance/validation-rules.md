@@ -102,7 +102,7 @@ Sample unflagged records at random to catch less common errors. (EFSA guidance p
 
 ## Relevant Policy
 
-[[policy-contract]] Decision Procedure step 5 is the direct policy hook for this page: validation happens after food type, base term, and facet logic have already been resolved. [[policy-contract]] `R-SYNTAX-001`, `R-LENGTH-001`, and `R-FACET-001` explain the core policy expectations that the validator then checks structurally or through `BRxx` rules.
+Validation happens after food type, base term, and facet logic have already been resolved. The validator then checks, structurally or through `BRxx` rules, what the coder is expected to have done: canonical syntax and any documented field length ([[code-string-format]]), and no duplicate implicit detail ([[implicit-vs-explicit-facets]]).
 
 ## Relevant Business Rules
 

@@ -85,9 +85,17 @@ The sample `orange nectar, calcium-fortified, sugar free, organic` is coded `A03
 
 For quinoa flour the historical parent `A04KS#F27.A000R` reflects the 2020 update omitting `F26.A07XE` when origin specifies the food. Also consider the narrower `A04KT#F27.A000R` for flours not separately listed. See [[missing-terms-and-generic-fallback]]. (EFSA guidance p48, Training p6, ANSES guidance p49, p80, 2020 maintenance p11)
 
+## Reading The Sources
+
+Wiki interpretation, not EFSA text: two habits keep the sources apart when reading any page of this wiki.
+
+An example illustrates a rule and does not override it. The examples on this page and elsewhere orient the reader; where an example seems to differ from the general guidance on a more specific page, follow the guidance and read the example as an illustration of one case.
+
+General FoodEx2 guidance, with the maintenance changes that apply, is separate from what one data collection requires. Check the reporting domain, the conditions and the edition before applying a reporting rule; see [[chemical-monitoring-foodex2]]. Recommendations, examples and wiki interpretations are labelled as such. A forecast is not an effective rule until the applicable edition confirms it. An unresolved conflict between sources is reported, not settled silently.
+
 ## Relevant Policy
 
-[[policy-contract]] `C01`, `C02`, and `C06` provide the worldview behind this page: determine food type first, evaluate specificity within that type, and avoid hierarchy terms as coding bases. `C05` matters here as well: the examples in this overview orient the reader, but the binding decision order still comes from the policy layer and the more specific operational pages.
+Three ideas run through this page: determine food type first, evaluate specificity within that type, and avoid hierarchy terms as coding bases. [[base-term-selection]] works them out.
 
 ## Relevant Business Rules
 

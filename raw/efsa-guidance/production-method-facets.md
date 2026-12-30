@@ -45,7 +45,7 @@ For pig farm-type reporting in the MRSA/SIGMA context, `A1A9M Farrow-to-finish`,
 
 ## Relevant Policy
 
-[[policy-contract]] `R-DESC-001` allows `F21` to be added when the information is present and not already implicit.
+`F21` can be added when the information is present and not already implicit; see [[implicit-vs-explicit-facets]].
 
 ## Relevant Business Rules
 
