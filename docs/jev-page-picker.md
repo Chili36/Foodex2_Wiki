@@ -52,7 +52,7 @@ optimization.
 - Preserve existing model overrides and provider routing. `TYPESAFE_API_KEY`
   enables Jev; selecting another model uses that provider's credentials.
 
-The API's answerer, solver and policy generation are separate model roles.
+The API's answerer and policy generation are separate model roles.
 
 References: [TypeSafe HTTP API](https://docs.typesafe.ai/api),
 [Score primitive](https://docs.typesafe.ai/primitives/score),

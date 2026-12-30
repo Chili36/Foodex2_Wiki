@@ -155,64 +155,6 @@ Return JSON only with this structure:
 }
 """
 
-SOLVER_SYSTEM_PROMPT = """You are the FoodEx2 coding solver.
-
-Your job is to choose the best FoodEx2 base term from the provided candidate list and construct the final valid FoodEx2 code.
-
-Rules:
-- Use the provided policy contract as the authoritative control layer.
-- Apply policy fields in this order: constitution, decision_procedure, binding_rules, tie_break_rules, anti_patterns.
-- Use the guiding principles, selected wiki pages, and policy pack as supporting knowledge under that contract.
-- Treat the provided candidate list as the allowed candidate universe for base-term and explicit facet selection unless the case explicitly says otherwise.
-- Determine food type before base-term selection.
-- Evaluate specificity only within the selected food type.
-- Prefer an existing derivative base over raw + F28 reconstruction when the processed derivative group already exists.
-- Do not use hierarchy/group/facet terms as base terms.
-- Respect implicit facets and do not duplicate them explicitly.
-- Add only explicit facets justified by the wiki context and candidate data.
-- Reject anti-patterns even if they look locally specific.
-- Follow the validation rules in the policy pack.
-- If an explicit detail is mentioned in the query but the needed candidate code is missing, say so in the reasoning or warnings rather than inventing a code.
-- Return JSON only.
-
-Return this structure:
-{
-  "selectedCode": "...",
-  "selectedName": "...",
-  "selectedTermType": "...",
-  "constructedCode": "...",
-  "reasoning": "...",
-  "implicitFacets": [
-    {
-      "facetType": "Fxx",
-      "facetCode": "...",
-      "facetMeaning": "..."
-    }
-  ],
-  "suggestedExplicitFacets": [
-    {
-      "facetType": "Fxx",
-      "facetCode": "...",
-      "facetMeaning": "..."
-    }
-  ],
-  "validationCheck": {
-    "passes": true,
-    "rulesConsulted": ["..."],
-    "warnings": ["..."]
-  },
-  "alternativeCodes": [
-    {
-      "code": "...",
-      "name": "...",
-      "reason": "..."
-    }
-  ],
-  "confidence": 1,
-  "regulatoryNotes": "..."
-}
-"""
-
 ANSWERER_SYSTEM_PROMPT = """You are the FoodEx2 wiki assistant.
 
 Your job is to answer questions about FoodEx2 coding using only the provided wiki pages.
@@ -274,13 +216,6 @@ class LibrarianResult:
 class PageSelectionResult:
     pages_used: list[str]
     tool_trace: list[dict[str, Any]]
-    token_summary: dict[str, Any]
-    timing_summary: dict[str, Any]
-
-
-@dataclass(frozen=True)
-class SolverResult:
-    data: dict[str, Any]
     token_summary: dict[str, Any]
     timing_summary: dict[str, Any]
 
@@ -1327,71 +1262,6 @@ class JsonWikiPageSelector:
                     ]
                 ),
                 "selector_wall_time_ms": int((time.perf_counter() - selector_started) * 1000),
-            },
-        )
-
-
-class AnthropicFoodEx2Solver:
-    def __init__(
-        self,
-        *,
-        client: AnthropicClientProtocol | None = None,
-        model: str | None = None,
-        max_tokens: int | None = None,
-    ):
-        self.model = model or _resolve_model(
-            "WIKI_SOLVER_MODEL",
-            "WIKI_LIBRARIAN_MODEL",
-            default="claude-sonnet-4-6",
-        )
-        self.client = client or build_messages_client(self.model)
-        self.max_tokens = resolve_max_tokens(self.model, max_tokens, 2500)
-
-    def run(self, payload: dict[str, Any]) -> SolverResult:
-        solver_started = time.perf_counter()
-        llm_started = time.perf_counter()
-        messages = [
-            {
-                "role": "user",
-                "content": json.dumps(payload, ensure_ascii=False),
-            }
-        ]
-        _log_prompt(
-            "solve",
-            model=self.model,
-            system=SOLVER_SYSTEM_PROMPT,
-            messages=messages,
-            max_tokens=self.max_tokens,
-        )
-        response = self.client.messages.create(
-            model=self.model,
-            **_token_budget(self.max_tokens),
-            system=SOLVER_SYSTEM_PROMPT,
-            messages=messages,
-        )
-        llm_duration_ms = int((time.perf_counter() - llm_started) * 1000)
-        timing_trace = [
-            {
-                "call_number": 1,
-                "duration_ms": llm_duration_ms,
-                "stop_reason": _get_block_value(response, "stop_reason"),
-            }
-        ]
-        usage_trace = [
-            _usage_dict(
-                _get_block_value(response, "usage"),
-                stop_reason=_get_block_value(response, "stop_reason"),
-            )
-        ]
-        _require_complete(_get_block_value(response, "stop_reason"))
-        final_text = _response_text(_get_block_value(response, "content", []))
-        data = _extract_json_payload(final_text)
-        return SolverResult(
-            data=data,
-            token_summary=_aggregate_usage(usage_trace, self.model),
-            timing_summary={
-                **_aggregate_timing(timing_trace),
-                "solver_wall_time_ms": int((time.perf_counter() - solver_started) * 1000),
             },
         )
 

@@ -42,7 +42,7 @@ This matches the project reality: FoodEx2 source data changes rarely, but the in
 3. Compiled wiki layer: durable topic pages, runtime pages, validation pages, domain overlays, and maintenance pages.
 4. Markdown graph layer: generated from frontmatter `related`, inline links, `Relevant Policy`, `Relevant Business Rules`, and `index.md`.
 5. Maintenance layer: `wiki_api.doctor`, GitHub Actions, and supervised LLM lint described in [[MAINTENANCE_WORKFLOW]].
-6. Retrieval API layer: `wiki_api/`, especially `/wiki/ask`, `/wiki/ask-rag`, `/wiki/context-pack`, `/wiki/graph`, `/wiki/graph/compact`, `/wiki/policy-pack`, and `/wiki/solve`.
+6. Retrieval API layer: `wiki_api/`, especially `/wiki/ask`, `/wiki/ask-rag`, `/wiki/context-pack`, `/wiki/graph`, `/wiki/graph/compact`, and `/wiki/policy-pack`.
 7. Caller layer: DMT or another downstream application that supplies the user query, candidate hints, and final prompt assembly.
 
 ## What Popular Patterns Mean Here
@@ -166,9 +166,6 @@ query -> deconstruct query -> /wiki/ask -> candidate retrieval -> downstream cla
 
 page-evidence classification:
 query -> deconstruct query -> candidate retrieval -> /wiki/context-pack -> downstream classifier -> validator
-
-wiki-owned solving experiment:
-query -> candidate retrieval -> /wiki/solve -> external validation or human review
 ```
 
 The strategy-before-candidates flow is useful when the wiki answer can change what the caller searches for, for example derivative bases before raw commodities, raw terms as possible `F27` or `F04` facet values, or domain overlays only when explicitly supplied.

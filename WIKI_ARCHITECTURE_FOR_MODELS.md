@@ -76,9 +76,9 @@ The wiki is not a replacement validator.
 
 It documents validator behavior, known divergences, and business-rule policy, but the final code still needs validation by the FoodEx2 validator when a caller is constructing reportable codes.
 
-The wiki is not an autonomous solver by default.
+The wiki is not a solver.
 
-`/wiki/solve` exists for experiments, but the production stance is usually that DMT or another downstream classifier builds and validates the final FoodEx2 code using wiki guidance, candidate data, and validator output.
+DMT or another downstream agent builds and validates the final FoodEx2 code using wiki guidance, candidate data, and validator output. The experimental `/wiki/solve` endpoint was removed in API version 0.3.0.
 
 The wiki is not a raw RAG dump.
 
@@ -95,7 +95,7 @@ flowchart TD
     C --> D["Markdown graph: frontmatter, wikilinks, index, policy edges, BR edges"]
     C --> E["Runtime projection: cleaned page content and prompt-ready packs"]
     C --> F["Derived Qdrant indexes: wiki markdown and source docs"]
-    D --> G["Wiki API: ask, ask-rag, context-pack, policy-pack, graph, solve"]
+    D --> G["Wiki API: ask, ask-rag, context-pack, policy-pack, graph"]
     E --> G
     F --> G
     G --> H["Caller layer: DMT or another FoodEx2 classifier"]
@@ -248,7 +248,7 @@ Responsibilities:
 - supply domain context when known
 - supply candidate terms, catalogue evidence, and validator output when building a code
 - decide which wiki surface is appropriate
-- construct and validate the final code unless explicitly using `/wiki/solve`
+- construct and validate the final code
 
 The caller should not have to know the wiki's page graph. It should ask the wiki for guidance or context and then combine that with catalogue and validator evidence.
 
@@ -410,7 +410,6 @@ flowchart LR
     B -->|"vector retrieval A/B"| D["POST /wiki/ask-rag"]
     B -->|"prompt-ready page evidence"| E["POST /wiki/context-pack"]
     B -->|"synthesized policy packet"| F["POST /wiki/policy-pack"]
-    B -->|"experimental final code"| G["POST /wiki/solve"]
     B -->|"navigation/debugging"| H["GET /wiki/pages, /wiki/search, /wiki/graph"]
 ```
 
@@ -566,16 +565,6 @@ It returns:
 
 This endpoint is heavier than `/wiki/context-pack` because it asks the librarian to synthesize a policy packet.
 
-### `POST /wiki/solve`
-
-Experimental wiki-owned solver.
-
-Use only when the experiment explicitly wants the wiki service to select a candidate and construct the final code.
-
-Production caveat:
-
-Downstream systems normally should not outsource final FoodEx2 coding to the wiki. The caller usually has better access to the candidate universe, catalogue data, validator output, dataset-specific context, and evaluation harness.
-
 ### `GET /wiki/rag/status`
 
 Deterministic Qdrant wiki-index health endpoint.
@@ -614,7 +603,7 @@ Provider selection is model-name based unless the environment forces local routi
 - `lmstudio:<model>`, `lm-studio:<model>`, `lmstudio/<model>`, or `lm-studio/<model>` route to LM Studio.
 - `WIKI_LLM_PROVIDER=lmstudio`, `lm-studio`, or `local` forces local LM Studio routing.
 
-Environment variables define defaults for each role, including the librarian, context selector, answerer, lint, intake, and solver roles.
+Environment variables define defaults for each role, including the librarian, context selector, answerer, lint, and intake roles.
 
 `/wiki/ask` also accepts per-request selector and answerer overrides:
 
