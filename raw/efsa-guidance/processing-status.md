@@ -78,7 +78,7 @@ The sample `dried turmeric root` is coded `A01AC`. Ordinary drying is the standa
 
 ## Relevant Policy
 
-[[policy-contract]] `C03`, `C04` and `C08` apply: prefer an existing derivative, do not restate an implicit process, and add only detail the base term lacks. [[base-term-selection]] chooses the base-term class. [[process-facets]] covers treatments applied to a raw commodity.
+Prefer an existing derivative, do not restate an implicit process, and add only detail the base term lacks. [[base-term-selection]] chooses the base-term class. [[process-facets]] covers treatments applied to a raw commodity.
 
 ## Relevant Business Rules
 

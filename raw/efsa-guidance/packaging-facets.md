@@ -77,7 +77,7 @@ For `preserved cucumbers in a glass jar` the source gives a pattern and no singl
 
 ## Relevant Policy
 
-[[policy-contract]] `C08` and Decision Procedure step 4 govern this page: packaging facets are optional explicit descriptors and should only be added when the packaging detail matters for the coding purpose. `R-FACET-001` still applies. Do not add packaging facets that merely restate unsupported or already implicit information.
+Packaging facets are optional explicit descriptors and should only be added when the packaging detail matters for the coding purpose. Do not add packaging facets that merely restate unsupported or already implicit information; see [[implicit-vs-explicit-facets]].
 
 ## Relevant Business Rules
 

@@ -100,7 +100,7 @@ For acrylamide results on French fries from fresh potatoes, use `A0BYV#F33.A169H
 
 ## Relevant Policy
 
-[[policy-contract]] `C01`, `C07`, and `C08` still govern the coding core here: choose the right food type and facet family first, then add only the domain-mandated explicit descriptors. Decision Procedure step 5 of the [[policy-contract]] is the main handoff point for this page. Use it as a domain overlay after ordinary FoodEx2 coding structure is in place, not instead of it.
+The coding core is unchanged here: choose the right food type and facet family first ([[base-term-selection]], [[term-type-facet-constraints]]), then add only the domain-mandated explicit descriptors. Use this page as a domain overlay after ordinary FoodEx2 coding structure is in place, not instead of it.
 
 ## Relevant Business Rules
 

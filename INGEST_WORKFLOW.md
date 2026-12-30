@@ -154,7 +154,7 @@ Every created or materially changed prompt-facing page gets a `select_when` hint
 
 For every page touched during ingest or maintenance, explicitly ask:
 
-- Which policy rules from `[[policy-contract]]` govern this topic?
+- Where does this topic sit in the order of coding decisions, and which guidance pages hold the steps before and after it?
 - Which `BRxx` rules from `[[business-rules]]` materially constrain this topic?
 
 This applies even when the truthful answer is:
@@ -180,9 +180,10 @@ Preferred pattern inside the page:
 ```md
 ## Relevant Policy
 
-- [[policy-contract]] `C01`: determine food type before choosing the base term
-- [[policy-contract]] `C08`: add only explicit facets that are not already implicit
+Determine the food type before choosing the base term; see [[base-term-selection]]. Add only explicit facets that are not already implicit; see [[implicit-vs-explicit-facets]].
 ```
+
+Write it as prose and link the guidance pages. Do not link `policy-contract.md` or cite its rule identifiers.
 
 And, where applicable:
 

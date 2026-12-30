@@ -83,7 +83,7 @@ This page is downstream reporting logic, not base-term policy. Use [[base-term-s
 
 ## Relevant Policy
 
-[[policy-contract]] `C07` and `C08` govern this page indirectly: the downstream mapping depends on the correct facet family being used for the chosen food type and on avoiding redundant or misleading explicit facets. Decision Procedure step 5 of the [[policy-contract]] is the main hook here. This mapping is applied after the FoodEx2 code has already been composed, not instead of the ordinary coding workflow.
+The downstream mapping depends on the correct facet family being used for the chosen food type and on avoiding redundant or misleading explicit facets ([[term-type-facet-constraints]], [[implicit-vs-explicit-facets]]). This mapping is applied after the FoodEx2 code has already been composed, not instead of the ordinary coding workflow.
 
 ## Relevant Business Rules
 

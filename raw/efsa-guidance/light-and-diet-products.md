@@ -39,7 +39,7 @@ Wiki interpretation, not EFSA text: the orange nectar example on p40 has `sugar 
 
 ## Relevant Policy
 
-[[policy-contract]] `C08` and `R-DESC-001` apply here: add `F10` only when it is not already implicit in the base term.
+Add `F10` only when it is not already implicit in the base term; see [[implicit-vs-explicit-facets]].
 
 ## Relevant Business Rules
 

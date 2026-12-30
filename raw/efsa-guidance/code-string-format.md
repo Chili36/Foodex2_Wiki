@@ -35,6 +35,10 @@ Spaces are not allowed. Only one FoodEx2 code should be stored in the field. (EF
 
 Facet order is not fixed by the string grammar, but EFSA/ANSES guidance recommends increasing alphanumeric order by facet header for consistent automated handling. (EFSA guidance p40; ANSES guidance p24)
 
+The number of added facet descriptors is, in principle, not limited. For practical purposes, add only facets that define a sub-group within the food group more precisely. Individual facets can still have their own limits; see [[structural-validation]]. (EFSA guidance p40)
+
+Wiki interpretation, not EFSA text: a data field that receives the code may have a documented length limit. Check it, and if a code is longer, flag the problem and keep the complete code. Never cut a code to make it fit. In ChemMon the 250-character limit belongs to the text fields, not to the matrix code fields; see [[domain-specific-validation]].
+
 ## Worked Examples
 
 The sample `orange nectar` is coded `A03BG`. It is valid because the base term stands alone. (EFSA guidance p40)
@@ -45,7 +49,7 @@ An adapted example with known bitter chocolate coating on candied citrus peel is
 
 ## Relevant Policy
 
-[[policy-contract]] `R-SYNTAX-001` and `R-LENGTH-001` govern this page directly: final codes must use the canonical `base#facetType.code($facetType2.code2...)` syntax and respect any documented length limit for the receiving field. Decision Procedure step 5 of the [[policy-contract]] is where this page applies. Syntax is checked after the coding choice has been made but before the result is accepted as complete.
+Final codes use the canonical `base#facetType.code($facetType2.code2...)` syntax and respect any documented length limit for the receiving field. Syntax is checked after the coding choice has been made but before the result is accepted as complete; see [[structural-validation]].
 
 ## Relevant Business Rules
 

@@ -102,7 +102,7 @@ A plant name missing from the pesticide candidate set should be coded to the nea
 
 ## Relevant Policy
 
-[[base-term-selection]] remains the base-term authority. This page only adds the pesticide MATRIX constraint after the ordinary FoodEx2 type decision. [[contaminants-foodex2]] is a separate overlay. The two domains may produce different facet requirements for the same literal food text. [[implicit-vs-explicit-facets]] controls whether a source detail is already implicit or must be added explicitly. [[policy-contract]] `C05`, `C09` and `C10` apply: use current candidate scope and mappings, and keep the pesticide overlay conditional on the reporting domain.
+[[base-term-selection]] remains the base-term authority. This page only adds the pesticide MATRIX constraint after the ordinary FoodEx2 type decision. [[contaminants-foodex2]] is a separate overlay. The two domains may produce different facet requirements for the same literal food text. [[implicit-vs-explicit-facets]] controls whether a source detail is already implicit or must be added explicitly. Use current candidate scope and mappings, and keep the pesticide overlay conditional on the reporting domain.
 
 ## Relevant Business Rules
 

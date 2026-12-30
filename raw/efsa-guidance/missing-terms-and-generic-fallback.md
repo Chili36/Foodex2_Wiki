@@ -46,7 +46,7 @@ The sample `kangaroo fresh fat tissue` becomes `A0F3G#F01.A0F2G`: a generic raw 
 
 ## Relevant Policy
 
-[[policy-contract]] `R-F26-001` separates a known food missing from the list from genuinely unknown detail. [[base-term-selection]] chooses the food type and ranks candidates before this fallback applies.
+Keep a known food that is missing from the list apart from genuinely unknown detail. [[base-term-selection]] chooses the food type and ranks candidates before this fallback applies.
 
 ## Relevant Business Rules
 

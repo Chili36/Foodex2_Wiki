@@ -5,6 +5,13 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | Guidance pages no longer depend on the policy contract (#119)
+
+- The 55 links from 34 guidance pages to `policy-contract.md` are replaced with the explanation in plain words and links to the guidance pages that hold it. The `Relevant Policy` headings stay.
+- `code-string-format.md` gains the one statement that existed only in the contract: the number of added facet descriptors is in principle not limited (EFSA guidance p40), and a code longer than a receiving field is flagged, never cut.
+- `foodex2-overview.md` gains a section "Reading The Sources" with the two reading principles: an example does not override a rule, and general guidance is separate from what one data collection requires.
+- `policy-contract.md` itself and the API are unchanged.
+
 ## [2026-12-30] maintenance | The solve endpoint is removed (#119)
 
 - `POST /wiki/solve`, its solver model role and `WIKI_SOLVER_MODEL` are removed. The wiki explains and the caller decides the code.

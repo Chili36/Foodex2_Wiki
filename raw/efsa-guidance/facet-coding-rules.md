@@ -137,7 +137,7 @@ A `cow hair sample` in VMPR is coded `A0C60#F02.A0ESP$F01.A057E`. In this specia
 
 ## Relevant Policy
 
-[[policy-contract]] `C07` and `C08` are the main policy layer for this page: pick the facet family that matches the chosen food type and add only information that is not already implicit in the base term. `R-FACET-001` and `R-DESC-001` explain the main coding discipline here: remove redundant explicit detail, but keep descriptive facets such as `F10` and `F21` when they add real information.
+Pick the facet family that matches the chosen food type ([[term-type-facet-constraints]]) and add only information that is not already implicit in the base term ([[implicit-vs-explicit-facets]]). Remove redundant explicit detail, but keep descriptive facets such as `F10` and `F21` when they add real information.
 
 ## Relevant Business Rules
 
