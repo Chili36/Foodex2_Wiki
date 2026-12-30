@@ -1,9 +1,46 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-29"
+last_updated: "2026-12-30"
 ---
 
 # Log
+
+## [2026-12-30] maintenance | Business rules list no longer tagged (#110)
+
+- `business-rules.md` keeps its form as a list of `BR01`-`BR31` and loses its statement tags. Five rules whose EFSA page reference lived only in a tag now state it (`BR03`, `BR04`, `BR12`, `BR23`, `BR24`).
+- Every guidance page is now plain Markdown. Tags remain only on `policy-contract.md`, `selection-policy.md` and `RUNTIME_RULES.md`, which the service reads; the register covers those 87 statements.
+- The doctor no longer lists active conflicts or pending forecasts, because both lists were built from tags. The conflicts are still stated on their pages: BR10 and BR19 on `business-rules.md`, N371A on `domain-specific-validation.md`, Plan 3 on `vmpr-foodex2.md`.
+
+## [2026-12-30] maintenance | Maintenance history pages rewritten as prose (#110)
+
+- `maintenance-history.md` and the nine year pages from 2015 to 2025 no longer carry statement tags. They are chronologies, so the rewrite is light: statements from the same report page are joined into paragraphs, and the tables stay.
+- Every code, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence.
+
+## [2026-12-30] maintenance | Validation pages rewritten as prose (#110)
+
+- Five pages are now connected explanation without statement tags: `validation-rules.md`, `structural-validation.md`, `term-type-facet-constraints.md`, `process-validation-rules.md` and `domain-specific-validation.md`. The severity table, the term-type matrix and the validation order stay as they were.
+- `domain-specific-validation.md` groups its facet checks by domain (veterinary residues, additives and flavourings, contaminants). No check was added or removed.
+- Every code, rule identifier, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence.
+- The rule register covers 239 statements on 14 pages, down from 345 on 19. Fifteen tags on `policy-contract.md`, `selection-policy.md` and `RUNTIME_RULES.md` lose a `depends=` link to statements that no longer have an ID; their text is unchanged.
+
+## [2026-12-30] maintenance | Chemical monitoring pages rewritten as prose (#110)
+
+- Seven pages are now connected explanation without statement tags: `chemical-monitoring-foodex2.md`, `pesticides-foodex2.md`, `contaminants-foodex2.md`, `domoic-acid-scallops.md`, `vmpr-foodex2.md`, `vmpr-legislative-mapping.md` and `additives-flavourings-foodex2.md`. Tables and the two numbered mapping procedures stay as they were.
+- Every code, rule identifier, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence.
+- The forecasts that await the 2027 edition (CHEMON90_a, CHEMON103, CHEMON86) are still stated on the pages, but the doctor no longer lists them as pending entries, because that list was built from tags.
+- The rule register covers 345 statements on 19 pages, down from 523 on 26.
+
+## [2026-12-30] maintenance | General guidance pages rewritten as prose (#110)
+
+- Fourteen pages are now connected explanation without statement tags: `base-term-selection.md`, `missing-terms-and-generic-fallback.md`, `foodex2-overview.md`, `processing-status.md`, `process-facets.md`, `packaging-facets.md`, `facet-coding-rules.md`, `ingredient-facets.md`, `light-and-diet-products.md`, `production-method-facets.md`, `animal-sampling-facets.md`, `code-string-format.md`, `anses-codification-guidance.md` and `process-descriptor-reference.md`, which stays a list.
+- Every code, rule identifier, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence. `processing-status.md` lost the duplicate statements left by the page split.
+- The rule register covers 523 statements on 26 pages, down from 738 on 40.
+
+## [2026-12-30] maintenance | First page rewritten as prose (#110)
+
+- `implicit-vs-explicit-facets.md` is now connected explanation without statement tags. Every identifier, link and citation of the old page is kept; two citations came from the removed tags and one link now points at `missing-terms-and-generic-fallback.md`.
+- `SCHEMA.md` states the principle: a wiki page is prose a person can edit. The rule register skips a page that carries no tags, so its 14 statements left the register (752 to 738).
+- Editing or adding a page no longer raises a stale-audit warning. Only a changed source file does; the doctor reports how many pages were edited since the last review.
 
 ## [2026-12-29] maintenance | Split three overgrown pages into single-topic pages (#103)
 

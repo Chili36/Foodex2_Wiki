@@ -59,13 +59,16 @@ def test_fixed_cost_is_the_selector_prompt_and_the_policy_contract():
 
 def test_label_share_is_the_part_of_a_pack_taken_by_rule_labels():
     report = token_baseline.measure(
-        STORE, selection_cases=[case("business-rules.md")], ask_cases=[]
+        STORE, selection_cases=[case("policy-contract.md")], ask_cases=[]
     )
     share = report["endpoints"]["context-pack"]["label_share"]
     assert 0.05 < share < 0.4
-    row = next(p for p in report["pages"] if p["page"] == "business-rules.md")
-    assert "[BR-009 ·" in pack("business-rules.md")
+    row = next(p for p in report["pages"] if p["page"] == "policy-contract.md")
+    assert "[POL-033 ·" in pack("policy-contract.md")
     assert 0 < row["label_chars"] < row["context_pack_chars"]
+    # A page written as prose carries no labels at all.
+    prose = next(p for p in report["pages"] if p["page"] == "business-rules.md")
+    assert prose["label_chars"] == 0
 
 
 def test_pages_are_listed_largest_first_with_the_revision_they_were_read_at():

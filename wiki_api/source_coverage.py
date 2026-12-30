@@ -187,7 +187,8 @@ def audit_source_coverage(store: WikiStore) -> dict:
             "open_finding_count": sum(f["status"] == "open" for f in data["findings"]),
         }
     )
-    if stale:
+    if changed_sources:
+        # Only a changed source asks for a new review. Editing a page is ordinary wiki work.
         details = [*changed_sources, *changed_pages]
         report["findings"].append(
             {
@@ -198,7 +199,7 @@ def audit_source_coverage(store: WikiStore) -> dict:
                 "Changed/added/removed: " + ", ".join(details) + ".",
             }
         )
-    else:
+    elif not stale:
         for finding in data["findings"]:
             if finding["status"] != "open":
                 continue

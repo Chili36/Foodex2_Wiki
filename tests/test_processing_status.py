@@ -52,7 +52,10 @@ def test_examples_match_the_proposed_outcomes_without_routing():
     text, = evidence("processing-status.md", "ask")
     for item in CASES:
         if item["id"] in {"HERB-01", "HERB-02", "SPICE-02", "SPICE-03"}:
-            assert f'Before: `{item["input"].lower()}`. After: `{item["expected_code"]}`.' in text
+            assert any(
+                f'`{item["input"].lower()}`' in line and f'`{item["expected_code"]}`' in line
+                for line in text.splitlines()
+            ), item["id"]
 
 
 def test_coding_contrasts_and_independent_facets():

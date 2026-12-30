@@ -118,7 +118,7 @@ keywords or term types to page filenames.
 
 ### Reading The Candidate List
 
-<!-- rule: SEL-001 wiki+core:24-25+m2019:8 retrieval policy depends=TYPE-001 -->
+<!-- rule: SEL-001 wiki+core:24-25+m2019:8 retrieval policy -->
 - Candidate `termType` values follow the FoodEx2 term-type model:
   `r` raw commodity, `d` derivative, `c` composite, `s` simple composite,
   `g` broad or mixed, `f` facet descriptor and `n` natural source.
@@ -130,7 +130,7 @@ keywords or term types to page filenames.
   already implicit in a derivative base and which need explicit facets.
   Prefer pages whose selection hints cover implicit-versus-explicit
   reasoning and raw-versus-derivative process boundaries.
-<!-- rule: SEL-003 wiki+core:24-25,57+br retrieval policy depends=TYPE-002,TYPE-003 -->
+<!-- rule: SEL-003 wiki+core:24-25,57+br retrieval policy -->
 - When eligibility is unclear, prefer guidance on the candidate's scope,
   detail and reportability in the target hierarchy. Neither `g` nor `n`
   alone disqualifies a candidate. Facet terms cannot be bases. Prefer a

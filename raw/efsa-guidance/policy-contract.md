@@ -59,15 +59,15 @@ Use the cited business rules and guidance pages as the controlling sources under
 - `C01` [priority 100]: Determine food type before choosing the base term. {derived_from: foodex2-overview.md; base-term-selection.md; term-type-facet-constraints.md}
 <!-- rule: POL-002 wiki+core:24-25 general policy -->
 - `C02` [priority 95]: Evaluate specificity only within the chosen food type. {derived_from: base-term-selection.md; term-type-facet-constraints.md}
-<!-- rule: POL-003 wiki+core:43-44,58 general policy depends=BR-027 -->
+<!-- rule: POL-003 wiki+core:43-44,58 general policy -->
 - `C03` [priority 95]: Prefer an existing derivative base over reconstructing the food from a raw commodity plus `F28` when FoodEx2 already has the processed group. {derived_from: base-term-selection.md; process-facets.md; business-rules.md BR19}
 <!-- rule: POL-004 wiki+core:39-40 general policy -->
 - `C04` [priority 90]: Do not restate a process already implicit in the chosen base term. {derived_from: implicit-vs-explicit-facets.md; process-facets.md; business-rules.md BR16}
 <!-- rule: POL-005 wiki general policy -->
 - `C05` [priority 85]: Examples illustrate rules and never override higher-priority binding rules. {derived_from: execution-layer}
-<!-- rule: POL-006 wiki+core:24-25,28+m2019:8 general policy depends=TYPE-001,TYPE-003,BR-015 -->
+<!-- rule: POL-006 wiki+core:24-25,28+m2019:8 general policy -->
 - `C06` [priority 92]: Choose the most detailed supported non-hierarchy term reportable in the target hierarchy. Check detail level separately from term type. Both `g` (broad or mixed) and `n` (natural source) can qualify. {derived_from: foodex2-overview.md; base-term-selection.md; business-rules.md BR08; business-rules.md BR23; business-rules.md BR24}
-<!-- rule: POL-007 wiki+core:19-20,23,48-49+br general policy depends=TYPE-005,TYPE-006,TYPE-010 -->
+<!-- rule: POL-007 wiki+core:19-20,23,48-49+br general policy -->
 - `C07` [priority 92]: Raw commodities normally carry `F01` implicitly. Explicit `F01` can supply a missing source or narrow a generic one. Derivatives use `F27` for the source commodity. Composites use `F04` for characterising ingredients. On raw foods and derivatives use `F04` only for minor added ingredients. {derived_from: term-type-facet-constraints.md; implicit-vs-explicit-facets.md; ingredient-facets.md; business-rules.md BR03; business-rules.md BR04; business-rules.md BR05; business-rules.md BR06; business-rules.md BR07; business-rules.md BR12}
 <!-- rule: POL-008 wiki+core:20,39-40 general policy -->
 - `C08` [priority 90]: Add only explicit facets that contribute information not already implicit in the chosen base term. {derived_from: implicit-vs-explicit-facets.md; facet-coding-rules.md}
@@ -86,7 +86,7 @@ Use the cited business rules and guidance pages as the controlling sources under
 3. `apply_origin_and_tie_break_rules`: Use origin-facet family, processed-term priority, and anti-pattern rejection before local specificity. {derived_from: implicit-vs-explicit-facets.md; ingredient-facets.md; process-facets.md; business-rules.md BR19}
 <!-- rule: POL-014 wiki+core:39-40 general policy depends=POL-008 -->
 4. `compose_code`: Choose the base term, then add only justified explicit facets. {derived_from: facet-coding-rules.md; code-string-format.md; implicit-vs-explicit-facets.md}
-<!-- rule: POL-015 wiki+br validation policy depends=VAL-001 -->
+<!-- rule: POL-015 wiki+br validation policy -->
 5. `validate_output`: Check syntax, hierarchy/reportability, facet compatibility, and process/cardinality conflicts before accepting the final code. {derived_from: validation-rules.md; structural-validation.md; business-rules.md}
 
 ## Binding Rules
@@ -97,22 +97,22 @@ Use the cited business rules and guidance pages as the controlling sources under
 <!-- rule: POL-017 wiki+core:39-40 general policy depends=POL-004 -->
 - `R-IMPLICIT-001` when `chosen_base_already_implies_process=true`: must not add the same process again as explicit `F28`. {derived_from: implicit-vs-explicit-facets.md; process-facets.md; business-rules.md BR16}
 
-<!-- rule: POL-018 wiki+core:24-25,57+br general policy depends=POL-006,BR-036,BR-037 -->
+<!-- rule: POL-018 wiki+core:24-25,57+br general policy depends=POL-006 -->
 - `R-HIER-001` when `a reportable non-hierarchy candidate exists`: must not select a hierarchy term as the coding base. {derived_from: base-term-selection.md; business-rules.md BR08; business-rules.md BR23; business-rules.md BR24}
 
-<!-- rule: POL-019 wiki+br+core:19-20,56 general policy depends=TYPE-006,BR-013,BR-014 -->
+<!-- rule: POL-019 wiki+br+core:19-20,56 general policy -->
 - `R-ORIGIN-001` when `food_type=derivative`: must use `F27` for the source commodity, taking implicit facets into account. Supplementary `F01` requires exactly one `F27`, implicit or explicit (BR06–07). Never invent an `F27` to permit `F01`. Reserve `F04` for minor additions. {derived_from: term-type-facet-constraints.md; implicit-vs-explicit-facets.md; ingredient-facets.md; business-rules.md BR05; business-rules.md BR06; business-rules.md BR07}
 
-<!-- rule: POL-020 wiki+br+core:19-20 general policy depends=TYPE-010 -->
+<!-- rule: POL-020 wiki+br+core:19-20 general policy -->
 - `R-ORIGIN-002` when `food_type=composite`: must express characterising origin with `F04` rather than `F27` or `F01`. {derived_from: ingredient-facets.md; term-type-facet-constraints.md; business-rules.md BR03; business-rules.md BR04}
 
-<!-- rule: POL-021 wiki+core:19-20,39-40 general policy depends=TYPE-005 -->
+<!-- rule: POL-021 wiki+core:19-20,39-40 general policy -->
 - `R-ORIGIN-003` when `food_type=raw_primary_commodity`: must not add explicit `F01` merely to restate the selected raw base commodity. {derived_from: implicit-vs-explicit-facets.md; term-type-facet-constraints.md}
 
-<!-- rule: POL-022 wiki+core:48-49,54-56 general policy depends=TYPE-005 -->
+<!-- rule: POL-022 wiki+core:48-49,54-56 general policy -->
 - `R-ORIGIN-004` when `food_type=raw_primary_commodity and a known source is absent or more specific than the inherited source`: may add explicit `F01` as a restriction to the more detailed source or to supply a missing source on a matching generic raw base. Check inherited facets first. {derived_from: implicit-vs-explicit-facets.md; base-term-selection.md; term-type-facet-constraints.md}
 
-<!-- rule: POL-023 wiki+core:23+br general policy depends=BR-020 -->
+<!-- rule: POL-023 wiki+core:23+br general policy -->
 - `R-INGREDIENT-001` when `food_type=raw_primary_commodity or food_type=derivative and explicit F04 is present`: must use `F04` only for a minor later-added ingredient, coating, flavouring, or decoration; it must not encode the constitutive source. {derived_from: ingredient-facets.md; term-type-facet-constraints.md; business-rules.md BR12}
 
 <!-- rule: POL-024 wiki+core:20,39-40 general policy depends=POL-008 -->
@@ -130,31 +130,31 @@ Use the cited business rules and guidance pages as the controlling sources under
 <!-- rule: POL-028 wiki+core:36,47 general policy depends=POL-008 -->
 - `R-DESC-001` when `F10 or F21 information is present and not already implicit in a reportable base term`: may add the descriptive facet explicitly. {derived_from: facet-coding-rules.md}
 
-<!-- rule: POL-029 wiki+core:17-19,47 general policy depends=PVAL-001 -->
+<!-- rule: POL-029 wiki+core:17-19,47 general policy -->
 - `R-PROC-001` when `the sample states one or more processes`: must preserve every stated process. Rank applicable processed base groups and record other meaningful treatments through legal `F28` descriptors. If details conflict, retain the evidence and flag the conflict. (EFSA guidance p17-19, p47) {derived_from: base-term-selection.md; process-validation-rules.md; process-facets.md}
 
-<!-- rule: POL-030 wiki+br validation policy depends=BR-025 -->
+<!-- rule: POL-030 wiki+br validation policy -->
 - `R-PROC-002` when `the chosen base already implies a process`: must ensure any remaining explicit `F28` is at least as specific as the implicit process. {derived_from: process-facets.md; process-validation-rules.md; business-rules.md BR16}
 
-<!-- rule: POL-031 wiki+observed validation policy depends=BR-039,BR-041,BR-043 -->
+<!-- rule: POL-031 wiki+observed validation policy -->
 - `R-PROC-003` when `process validation is needed`: must distinguish active validation from dormant rule definitions. BR26 is inactive in the observed ICT call path: do not require it, reject a code solely on its dormant definition, or report a routine BR26 deferral. Only consider BR26 when the workflow explicitly requires the sibling validator's local check. For applicable BR27 validation, use root-scoped catalogue evidence or a verified validator result; if unavailable, leave BR27 unverified rather than infer the result. {derived_from: business-rules.md BR26; business-rules.md BR27; process-validation-rules.md}
 
-<!-- rule: POL-032 wiki+observed+br validation policy depends=BR-038 -->
+<!-- rule: POL-032 wiki+observed+br validation policy -->
 - `R-CARD-001` when `using F01, F02, F03, F07, F11, F22, F24, F26, F30, F32, or F34`: must keep only one value for that facet family. {derived_from: business-rules.md BR25; structural-validation.md}
 
-<!-- rule: POL-033 wiki+core:36+cm2026:42,117 reporting policy topic=F33 depends=STR-007,STR-008 -->
+<!-- rule: POL-033 wiki+core:36+cm2026:42,117 reporting policy topic=F33 -->
 - `R-F33-001` when `a legislative class is relevant`: must check the applicable reporting rule and distinguish sublists. Use one descriptor per sublist, with repetition across applicable sublists (EFSA guidance p36). In ChemMon 2026 acrylamide monitoring, an implicit additive class does not satisfy the explicit acrylamide class requirement (CHEMON12 p42, p117). {derived_from: facet-coding-rules.md; structural-validation.md; contaminants-foodex2.md}
 
-<!-- rule: POL-034 wiki+core:23-24,48-49+br validation policy depends=BR-009,BR-012 -->
+<!-- rule: POL-034 wiki+core:23-24,48-49+br validation policy -->
 - `R-F27-001` when `an explicit F27 is used`: must check the commodity chain. For a raw mixture use children of the base or implicit source commodity. For a derivative supply missing origin or refine the inherited source commodity. {derived_from: term-type-facet-constraints.md; business-rules.md BR01; business-rules.md BR05}
 
-<!-- rule: POL-035 wiki+idata+core:43-44+observed general interpretation topic=powder depends=TYPE-007,TYPE-008,TYPE-009 -->
+<!-- rule: POL-035 wiki+idata+core:43-44+observed general interpretation topic=powder -->
 - `R-F03-001` when `food_type=raw_primary_commodity and F03 descriptor is in the BR13 disintegration list`: must not add that `F03` to the final code. BR13 rejection alone does not determine the base-term class. Check scope and processing. If available, use an applicable derivative base, including a suitable generic derivative. Otherwise retain a raw base that covers the product and record known permitted grinding as `F28.A07LA` when it is not already implicit. Do not infer catalogue absence from missing search results. The EFSA IDATA reply concerned turmeric powder. Wiki interpretation, not EFSA text: "Powder" counts as grinding evidence when the food is identified and the raw base covers the product, unless the source states another process. {derived_from: term-type-facet-constraints.md; process-facets.md; base-term-selection.md; business-rules.md BR13}
 
-<!-- rule: POL-036 wiki+br validation policy depends=BR-013,BR-014 -->
+<!-- rule: POL-036 wiki+br validation policy -->
 - `R-F01-004` when `food_type=derivative and explicit F01 is present`: must use `F01` only when the derivative rules permit it, including the single-`F27` dependency. {derived_from: term-type-facet-constraints.md; business-rules.md BR06; business-rules.md BR07}
 
-<!-- rule: POL-037 wiki+core:39-40+br general policy depends=STR-001,STR-002 -->
+<!-- rule: POL-037 wiki+core:39-40+br general policy -->
 - `R-SYNTAX-001` when `composing the final code`: must use the syntax `base#facetType.code($facetType2.code2...)`. {derived_from: code-string-format.md; business-rules.md BR29}
 
 <!-- rule: POL-038 wiki+core:40 reporting policy topic=field_length -->

@@ -128,30 +128,23 @@ def test_chocolate_subtype_is_explicit_in_adapted_examples(name):
     )
 
 
-def test_mixed_source_pages_preserve_distinct_authorities_and_conditions():
-    """Scope follows each statement even on a general-purpose page."""
-    from wiki_api.rules import read_register
-
-    rows = {r["id"]: r for r in read_register(STORE.root)[1]}
-    reply = rows["PROC-021"]
-    extension = rows["PROC-022"]
-    assert reply["family"] == "clarification" and reply["kind"] == "example"
-    assert extension["family"] == "wiki" and extension["kind"] == "interpretation"
-    assert reply["id"] in extension["depends"].split(",")
-    assert any(e["source"] == "idata" for e in extension["evidence"])
-
-    # Two ChemMon checks on the same guidance page have distinct scopes.
-    assert rows["FAC-025"]["family"] == "foodex2"
-    assert rows["FAC-025"]["scope"] == "general"
-    assert rows["FAC-026"]["scope"] == "vmpr"
-    assert rows["FAC-026"]["severity"] == "warning"
-    assert rows["FAC-042"]["scope"] == "contaminants"
-    assert rows["FAC-042"]["severity"] == "error"
-    assert rows["FAC-042"]["collection"] == rows["FAC-026"]["collection"] == "2026"
-    assert rows["PKG-007"]["kind"] == "requirement"
-    assert rows["PKG-019"]["kind"] == "recommendation"
-    assert "severity" not in rows["PKG-019"]
-    assert rows["PKG-008"]["family"] == "wiki"
-    assert rows["AN-029"]["evidence"][0] == {"source": "m2020", "pages": "11"}
-    assert rows["AN-033"]["family"] == "supporting"
-    assert rows["AN-036"]["family"] == "foodex2"
+def test_mixed_source_pages_preserve_distinct_authorities_and_conditions(evidence):
+    """A source, a wiki interpretation and a domain condition stay distinguishable in the text."""
+    process = evidence("process-facets")
+    check_line(process, "EFSA IDATA", "A01AC#F28.A07LA")
+    check_line(process, INTERPRETATION, "extend the turmeric example", "spray-dried extract")
+    assert not any(
+        INTERPRETATION in line and "IDATA clarification for turmeric powder is" in line
+        for line in process.splitlines()
+    )
+    facets = evidence("facet-coding-rules")
+    check_line(facets, "CHEMON91", "single VMPR class", "ChemMon 2026 p137")
+    check_line(facets, "CHEMON12", "acrylamide", "ChemMon 2026 p42, p91, p117")
+    packaging = evidence("packaging-facets")
+    check_line(packaging, "EFSA rule:", "bisphenols", "mandatory", "CHEMON14")
+    check_line(packaging, "PAH", "recommends", "CHEMON15", "does not require")
+    check_line(packaging, INTERPRETATION, "Do not invent a packaging material")
+    anses = evidence("anses-codification-guidance")
+    check_line(anses, "Add Other only", "2020 maintenance p11")
+    check_line(anses, "ANSES suggests", "harmonisation convention")
+    check_line(anses, "EFSA extends", "non-negligible minority", "EFSA guidance p50")

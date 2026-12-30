@@ -55,7 +55,7 @@
     "RUNTIME_RULES.md": "bb074c4824aab71af532dfad7a80d21f049f75c53507ab68b319f3f0f1d7c4f7",
     "additives-flavourings-foodex2.md": "5139767b049b2723d9552d5e222b5c46f5bb912fe128666ebfade251285ec60a",
     "animal-sampling-facets.md": "298f7c22b1120c70199b40469e1681c25dccc95144de3fe68c5508ece0fc30a0",
-    "anses-codification-guidance.md": "b147d32f9b9ac8388439165e50f51c864d768d84b61133b8a2d3a53d62f20b87",
+    "anses-codification-guidance.md": "0ae27ed12221abaa66d643c5d7bb9b2e5c2bedf7a4a873a9e9c66ea0b19610b0",
     "base-term-selection.md": "2dad0594f90bbdbf0cc1e8d7a76921a3debf838bef005b00189f57e53577ec28",
     "business-rules.md": "acbda724ce39a9109ac3b88aa6040caf2bd3238c0c59bd4b8a1a622dd11a567f",
     "chemical-monitoring-foodex2.md": "0b75051ce40f599370eb61cf7d6c52c89933eadc3dcf5fc6bcbb3e6b8d88946a",
@@ -63,9 +63,9 @@
     "contaminants-foodex2.md": "a4977dabc35eaea7b5cd6d515f89dd4436f1d597e07da1f438fa9ae6a6ca9c81",
     "domain-specific-validation.md": "a2ff5beb8d65b83fe19fd42544052a3bb3a5980846db163a14a46c27819accae",
     "domoic-acid-scallops.md": "214a2b1ce1b3578f7c82773e98c0f67f876d109abc2c261b9445dd328d8f1e64",
-    "facet-coding-rules.md": "e2c26a453d725bbd2ad76734fe6c7f35f9346e0854e7af5c8a071333a08b9b3e",
+    "facet-coding-rules.md": "d212d65ebc0d07a2600e8a923df483a8768e0464df25d32a85a4f561d3394c88",
     "foodex2-overview.md": "398fcbdc9f595af4f0ad753ac0785cb6d0cb2aed4b993f2696c7d2336d97215f",
-    "implicit-vs-explicit-facets.md": "ede9b66470baa144ae2bc3992a254e031f835d395bddec89d95803952a537555",
+    "implicit-vs-explicit-facets.md": "06fdcab0307735316055226a599ff7fd512cf55f85757f6e5166e0056e56b5d0",
     "ingredient-facets.md": "0500818f2653e2fed42c85eba6297edd74a60f0135b51c2fc64a5b960ae99cba",
     "light-and-diet-products.md": "ff7030952e3cc42cf1af4f209d83fc3c1f07c9a9d5bbeaae450491a042b11838",
     "maintenance-2015.md": "926eb15613766a8e677764fcabdb80e56348f521418a36c5803d6b2a8464d48f",
@@ -981,6 +981,19 @@
       ],
       "source_files_unchanged": true,
       "summary": "Page split (#103), not a semantic review. 59 statements moved unchanged into six new pages; the rule register was compared before and after (752 entries, same identifiers, evidence, scope, kind and status). Nine cross-references were reworded and links on 15 other pages repointed. One resolution excerpt now sits on production-method-facets.md. No finding was reopened."
+    },
+    {
+      "reviewed_at": "2026-12-30",
+      "report": "reports/prose-pilot/2026-12-30/review.md",
+      "previous_report": "reports/token-baseline/2026-12-29/split.md",
+      "previous_reviewed_at": "2026-12-29",
+      "changed_pages_reviewed": [
+        "anses-codification-guidance.md",
+        "facet-coding-rules.md",
+        "implicit-vs-explicit-facets.md"
+      ],
+      "source_files_unchanged": true,
+      "summary": "Form change, not a semantic review: implicit-vs-explicit-facets.md rewritten as connected prose without statement tags (#110). All identifiers, links and citations kept; two tags on other pages lost a depends reference."
     }
   ]
 }

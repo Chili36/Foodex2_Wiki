@@ -16,41 +16,35 @@ related:
   - "[[domain-specific-validation]]"
   - "[[facet-coding-rules]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-30"
 ---
 
 # Domoic Acid In Scallops
 
 ## Use Only For Domoic Acid Scallop Reporting
 
-<!-- rule: SCA-001 wiki+scallops contaminants policy topic=scallops -->
-- This page is a conditional chemical-monitoring contaminants overlay. Use it when the analysis context is domoic acid and the matrix is scallop.
-<!-- rule: SCA-002 wiki+scallops contaminants policy topic=scallops -->
-- Do not generalise this lookup to all shellfish, all scallops, or all contaminants. For ordinary contaminant cases, start with [[contaminants-foodex2]] and the candidate list returned by MTX.
-<!-- rule: SCA-003 wiki+scallops+csv contaminants policy topic=scallops -->
-- If the request or upstream metadata identifies domoic acid in scallops, treat the matrix mapping below as the reportable source for `sampMatCode` and `sampMatText`.
+This page is a conditional chemical-monitoring contaminants overlay. Use it when the analysis context is domoic acid and the matrix is scallop. If the request or upstream metadata identifies domoic acid in scallops, treat the matrix mapping below as the reportable source for `sampMatCode` and `sampMatText`.
+
+Do not generalise this lookup to all shellfish, all scallops, or all contaminants. For ordinary contaminant cases, start with [[contaminants-foodex2]] and the candidate list returned by MTX.
 
 ## Reporting Rule
 
-<!-- rule: SCA-004 scallops+csv contaminants recommendation topic=scallops -->
-- Choose the row for the species and part analysed. Report its `sampMatCode`. Column E of the scallop workbook strongly recommends the description in column D for `sampMatText`.
-<!-- rule: SCA-005 cm2026:103+scallops+csv contaminants requirement severity=error topic=scallops depends=CM-014,SCA-011 -->
-- For the six rows with `F26.A07XE` Other, GBR15 requires `sampMatText` (error if missing). The rule does not prescribe the exact wording. (ChemMon 2026 p103)
-<!-- rule: SCA-006 scallops+csv contaminants mapping topic=scallops -->
-- The workbook reserves `Pecten spp.` for species absent from MTX (Sheet1 rows 52–61).
-<!-- rule: SCA-007 wiki+scallops+csv contaminants interpretation topic=scallops depends=SCA-006 -->
-- Wiki interpretation, not EFSA text: an unidentified scallop may belong to a listed species. Unknown identity alone does not establish a catalogue gap.
-<!-- rule: SCA-008 cm2026:58,119 contaminants recommendation topic=scallops -->
-- Report `origFishAreaCode` from FAREA where possible. CHEMON20 concerns other named parameters and does not create a domoic acid requirement. (ChemMon 2026 p58, p119)
-<!-- rule: SCA-009 wiki+scallops contaminants policy topic=scallops -->
-- Do not invent a scallop species, part, `sampMatCode`, or `sampMatText` that is not present in the lookup. If the source sample description is ambiguous, preserve the uncertainty outside the FoodEx2 code and ask for clarification when the workflow allows it.
+Domoic acid levels differ between the parts of a scallop, so the report has to say which species and which part was analysed. EFSA supplies a workbook with one code for each combination.
+
+Choose the row for the species and part analysed. Report its `sampMatCode`. Column E of the scallop workbook strongly recommends the description in column D for `sampMatText`.
+
+For the six rows with `F26.A07XE` Other, GBR15 requires `sampMatText` (error if missing). The rule does not prescribe the exact wording. (ChemMon 2026 p103)
+
+The workbook reserves `Pecten spp.` for species absent from MTX (Sheet1 rows 52–61). Wiki interpretation, not EFSA text: an unidentified scallop may belong to a listed species. Unknown identity alone does not establish a catalogue gap.
+
+Report `origFishAreaCode` from FAREA where possible. CHEMON20 concerns other named parameters and does not create a domoic acid requirement. (ChemMon 2026 p58, p119)
+
+Do not invent a scallop species, part, `sampMatCode`, or `sampMatText` that is not present in the lookup. If the source sample description is ambiguous, preserve the uncertainty outside the FoodEx2 code and ask for clarification when the workflow allows it.
 
 ## Reportable Scallop Matrix Lookup
 
-<!-- rule: SCA-010 scallops+csv contaminants mapping topic=scallops -->
 The table is normalised from `Reportable Scallops list of FoodEx2 codes - MTX.xlsx`; `domoic_acid_scallops_mtx.csv` is the machine-readable extract committed with the source file.
 
-<!-- rule: SCA-011 scallops+csv contaminants mapping topic=scallops -->
 | Scientific name | Part analysed | sampMatCode | sampMatText |
 | --- | --- | --- | --- |
 | Chlamys islandica | Entire animal | `A02HN#F01.A0B0P$F03.A06HY` | Chlamys islandica, Entire animal |
@@ -116,15 +110,12 @@ The table is normalised from `Reportable Scallops list of FoodEx2 codes - MTX.xl
 
 ## Retrieval Signals
 
-- Use this table only for domoic acid in scallops. Species or part alone cannot establish the analyte.
-- The table is intentionally exact reference data. Use the row values directly instead of reconstructing these scallop matrices from memory.
+Use this table only for domoic acid in scallops. Species or part alone cannot establish the analyte. The table is intentionally exact reference data. Use the row values directly instead of reconstructing these scallop matrices from memory.
 
 ## Relevant Policy
 
-- [[policy-contract]] Decision Procedure step 5 governs this page: apply domain-specific reporting overlays only after the ordinary FoodEx2 base and facet structure is understood.
-- [[policy-contract]] `C09` applies when the needed exact mapping is not present in the candidate list or source data: do not invent a code.
+[[policy-contract]] Decision Procedure step 5 governs this page: apply domain-specific reporting overlays only after the ordinary FoodEx2 base and facet structure is understood. [[policy-contract]] `C09` applies when the needed exact mapping is not present in the candidate list or source data: do not invent a code.
 
 ## Relevant Business Rules
 
-- `BR14` and `BR15`: contextual validation paths activate only in the relevant reporting workflows. See [[business-rules]].
-- `BR30` and `BR31`: explicit facets must use valid categories and descriptors. See [[business-rules]].
+Under `BR14` and `BR15`, contextual validation paths activate only in the relevant reporting workflows. Under `BR30` and `BR31`, explicit facets must use valid categories and descriptors. See [[business-rules]].

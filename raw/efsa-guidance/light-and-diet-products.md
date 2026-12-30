@@ -12,32 +12,35 @@ sources:
 related:
   - "[[facet-coding-rules]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-29"
+last_updated: "2026-12-30"
 ---
 
 # Light And Diet Products
 
-## Light And Diet Products
+## What Makes A Product Light
 
-<!-- rule: FAC-027 core:51 general guidance topic=light -->
-- EFSA rule: no-sugar, low-sugar and reduced-fat alternatives of a standard product are reported with `F10.A0CRG` (light). They are often called `light`, `diet` or `zero`, and what distinguishes them is the reduced caloric content. (EFSA guidance p51)
-<!-- rule: FAC-028 wiki+core:51 general interpretation topic=light depends=FAC-027 -->
-- Wiki interpretation, not EFSA text: a low-fat, low-sugar or sugar-free version of a product that normally contains more fat or sugar counts as such an alternative, even when the source does not say `light` or mention calories. Low-fat yoghurt therefore takes `F10.A0CRG` with `F10.A077C`. If the source explicitly states unchanged energy, do not assume reduced calories from the substitution alone.
-<!-- rule: FAC-029 core:51-52 general guidance topic=light -->
-- EFSA rule: the other descriptors say how the calories were reduced, and should not be reported for these products without `F10.A0CRG`. They include `F10.A077C` low fat, `F10.A077D` fat free, `F10.A077H` skimmed, `F10.A077K` without added sugar, `F10.A077M` low or reduced sugar and `F10.A077L` sugar free. Name the sweetener in `F08` when it is known; EFSA calls this particularly important. (EFSA guidance p51-52)
-<!-- rule: FAC-030 core:51 general example topic=light -->
-- Some groups already carry `F10.A0CRG`, for example `A03FV`, `A03FX` and `A044Y`. Do not repeat it there. (EFSA guidance p51; MTX 17.2)
-<!-- rule: FAC-031 wiki+core:51 general interpretation topic=light depends=FAC-027 -->
-- Wiki interpretation, not EFSA text: EFSA bases the rule on reduced calories but also lists the lactose descriptors in the same table. A product that is only lactose free or low in lactose is not a light product, so it takes `F10.A0CQD` or `F10.A0B8N` without `F10.A0CRG`.
-<!-- rule: FAC-032 wiki+core:51 general interpretation topic=light depends=FAC-027 -->
-- Wiki interpretation, not EFSA text: a food that is naturally low in fat or sugar is not a light product. `F10.A077C` covers `naturally or reduced`, so lean meat takes it without `F10.A0CRG`.
-<!-- rule: FAC-033 wiki+core:40,51 general interpretation topic=light depends=FAC-027 -->
-- Wiki interpretation, not EFSA text: the orange nectar example on p40 has `sugar free` without `F10.A0CRG`. It illustrates the code format; for coding, follow the rule on p51.
+Many foods are sold in a version with less sugar or fat than the standard product, usually labelled `light`, `diet` or `zero`. EFSA rule: no-sugar, low-sugar and reduced-fat alternatives of a standard product are reported with `F10.A0CRG` (light). They are often called `light`, `diet` or `zero`, and what distinguishes them is the reduced caloric content. (EFSA guidance p51)
+
+Wiki interpretation, not EFSA text: a low-fat, low-sugar or sugar-free version of a product that normally contains more fat or sugar counts as such an alternative, even when the source does not say `light` or mention calories. Low-fat yoghurt therefore takes `F10.A0CRG` with `F10.A077C`. If the source explicitly states unchanged energy, do not assume reduced calories from the substitution alone.
+
+The light descriptor says that calories were reduced; a second descriptor says how. EFSA rule: the other descriptors say how the calories were reduced, and should not be reported for these products without `F10.A0CRG`. They include `F10.A077C` low fat, `F10.A077D` fat free, `F10.A077H` skimmed, `F10.A077K` without added sugar, `F10.A077M` low or reduced sugar and `F10.A077L` sugar free. Name the sweetener in `F08` when it is known; EFSA calls this particularly important. (EFSA guidance p51-52)
+
+Some groups already carry `F10.A0CRG`, for example `A03FV`, `A03FX` and `A044Y`. Do not repeat it there. (EFSA guidance p51; MTX 17.2)
+
+## What Is Not A Light Product
+
+Because the rule rests on reduced calories, three look-alike cases fall outside it.
+
+Wiki interpretation, not EFSA text: EFSA bases the rule on reduced calories but also lists the lactose descriptors in the same table. A product that is only lactose free or low in lactose is not a light product, so it takes `F10.A0CQD` or `F10.A0B8N` without `F10.A0CRG`.
+
+Wiki interpretation, not EFSA text: a food that is naturally low in fat or sugar is not a light product. `F10.A077C` covers `naturally or reduced`, so lean meat takes it without `F10.A0CRG`.
+
+Wiki interpretation, not EFSA text: the orange nectar example on p40 has `sugar free` without `F10.A0CRG`. It illustrates the code format; for coding, follow the rule on p51.
 
 ## Relevant Policy
 
-- [[policy-contract]] `C08` and `R-DESC-001`: add `F10` only when it is not already implicit in the base term.
+[[policy-contract]] `C08` and `R-DESC-001` apply here: add `F10` only when it is not already implicit in the base term.
 
 ## Relevant Business Rules
 
-- `BR30` and `BR31`: each descriptor must belong to its facet category. See [[business-rules]].
+`BR30` and `BR31` require each descriptor to belong to its facet category. See [[business-rules]].

@@ -1944,26 +1944,26 @@ def test_ask_rag_rejects_conflicting_reporting_domains(monkeypatch) -> None:
 
 def test_search_rules_without_a_model_or_catalogue():
     response = request("GET", "/wiki/rules", params={
-        "q": "CHEMON90_a", "status": "pending", "source": "cm2026", "review": "2027"
+        "q": "R-F33-001", "status": "active", "source": "cm2026"
     })
     assert response.status_code == 200
     data = response.json()
     assert data["count"] == 1
-    assert data["rules"][0]["id"] == "OCC-024"
+    assert data["rules"][0]["id"] == "POL-033"
     assert data["sources"]["cm2026"]["edition"] == "2026"
     assert not app_module.answerer_runner.calls
 
 
-def test_ask_preserves_explicit_scope_and_inline_labels():
+def test_ask_preserves_explicit_scope_and_sources_in_the_text():
     payload = {"question": "Package details?", "reporting_domain": "contaminants", "collection_year": 2026}
     assert request("POST", "/wiki/ask", json=payload).status_code == 200
     run = app_module.answerer_runner.calls[-1]
     assert run["question"] == "Collection year: 2026. Reporting domain: contaminants. Package details?"
     evidence = next(p["content"] for p in run["pages"] if p["page_name"] == "packaging-facets.md")
-    assert "PKG-007 · ChemMon 2026" in evidence
-    assert "contaminants · requirement · error" in evidence
-    assert "PKG-019 · ChemMon 2026" in evidence
-    assert "contaminants · recommendation" in evidence
+    assert "when bisphenols are analysed, `F19` is mandatory" in evidence
+    assert "(ChemMon 2026 p46, p98, p117)" in evidence
+    assert "ChemMon recommends `F19 Packaging-material`" in evidence
+    assert "(ChemMon 2026 p93, p117)" in evidence
     response = request("POST", "/wiki/ask", json={
         "question": "Reporting domain: pesticides. Package?", "reporting_domain": "vmpr",
     })
@@ -1997,9 +1997,9 @@ def test_full_selection_reaches_context_and_ask_without_a_page_budget() -> None:
 
 
 def test_viewer_can_read_source_labels_without_changing_raw_markdown() -> None:
-    url = "/wiki/pages/contaminants-foodex2.md"
+    url = "/wiki/pages/policy-contract.md"
     raw = request("GET", url).json()["content"]
     rendered = request("GET", url, params={"show_rules": True}).json()["content"]
-    assert "<!-- rule: OCC-022" in raw
-    assert "[OCC-022 · ChemMon 2026" in rendered
+    assert "<!-- rule: POL-033" in raw
+    assert "[POL-033 · Wiki" in rendered
     assert "<!--" not in rendered

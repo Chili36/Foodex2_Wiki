@@ -32,7 +32,7 @@ def context_text(name):
 
 @pytest.mark.parametrize("page,fragments", RULES)
 def test_each_efsa_rule_reaches_the_coder_and_is_labelled(page, fragments):
-    lines = [line for line in context_text(page).splitlines() if line.startswith("- EFSA rule:")]
+    lines = [line for line in context_text(page).splitlines() if "EFSA rule:" in line]
     assert any(all(f in line for f in fragments) and LABEL not in line for line in lines)
 
 
