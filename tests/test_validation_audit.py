@@ -52,16 +52,16 @@ def test_machine_readable_policy_keeps_source_boundaries():
 
 
 def test_validator_evidence_keeps_version_scope_and_disagreements():
-    _, entries = read_register(ROOT)
-    records = {record["id"]: record for record in entries}
-    assert records["BR-016"]["family"] == "foodex2"
-    assert records["BR-017"]["severity"] == "none"
-    assert "a02ab25" in records["BR-017"]["text"]
-    assert records["BR-018"]["kind"] == "conflict"
-    assert "d363f6b" in records["BR-018"]["text"]
-    assert records["BR-028"]["severity"] == "low"
-    assert records["BR-029"]["severity"] == "error"
-    assert records["BR-040"]["status"] == "historical"
+    rules_page = WikiStore(ROOT).read_page("business-rules.md").body
+    br10 = rules_page.split("## BR10", 1)[1].split("\n## ", 1)[0]
+    assert "Corex `P` means non-specific" in br10 and "EFSA guidance p24-25" in br10
+    assert "EFSA Catalogue Browser at `a02ab25`" in br10 and "`NONE`" in br10
+    assert "Local discrepancy at `d363f6b`" in br10
+    br19 = rules_page.split("## BR19", 1)[1].split("\n## ", 1)[0]
+    assert "returns `LOW` for BR19 and BR19+ by default" in br19
+    assert "With `STRICT_ICT_PARITY=1` the bundled BR19 level is `ERROR`" in br19
+    br26 = rules_page.split("## BR26", 1)[1].split("\n## ", 1)[0]
+    assert "Historical definition" in br26
     # Prose pages say in the sentence who the statement comes from.
     store = WikiStore(ROOT)
     types = store.read_page("term-type-facet-constraints.md").body

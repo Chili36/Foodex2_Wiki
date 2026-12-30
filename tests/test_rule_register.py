@@ -58,9 +58,9 @@ def test_a_prose_page_keeps_its_sources_and_a_tagged_page_its_labels():
     assert "awaits confirmation" in content
     assert "Wiki interpretation, not EFSA text" in content
     # A page that still carries tags shows them as short labels.
-    page = STORE.read_page("business-rules.md")
+    page = STORE.read_page("policy-contract.md")
     content = STORE.prompt_content_for_context_pack(page)
-    assert "BR-031 · ChemMon 2026 p53 · chemmon · conflict" in content
+    assert "POL-033 · Wiki · reporting · policy" in content
     assert "<!--" not in content
 
 
@@ -154,18 +154,18 @@ def test_structured_policy_references_real_authored_text():
 
 def test_publication_links_by_checksum_number_and_dependency(tmp_path):
     job = Review(ROOT, tmp_path)
-    assessment = assess(["BR10 applies."], ["BR10 no longer applies."], job.wiki, "validation")
+    assessment = assess(["BR13 applies."], ["BR13 no longer applies."], job.wiki, "validation")
     job.dependencies.trace(assessment, None, "unknown")
     links = assessment["changes"][0]["rule_links"]
-    assert "BR10" in links["BR-017"]
-    assert "depends on BR-017" in links["BR-018"]
+    assert "BR13" in links["POL-035"]
+    assert "depends on POL-035" in links["POL-057"]
     # No rule number or matching words. Only the exact cited PDF may establish this edge.
     data = assess(
-        [""] * 52 + ["A completely different sentence."], ["Revision."], {}, "chemmon"
+        [""] * 41 + ["A completely different sentence."], ["Revision."], {}, "chemmon"
     )
     sha = next(k for k, v in job.dependencies.by_digest.items() if v == "cm2026")
     job.dependencies.trace(data, sha, "unknown")
-    assert any("BR-031" in c["rule_links"] for c in data["changes"])
+    assert any("POL-033" in c["rule_links"] for c in data["changes"])
     job.dependencies.trace(data, "unknown", "unknown")
     assert not data["affected_rules"]
 
@@ -185,13 +185,13 @@ def test_draft_rule_locations_never_substitute_for_live_lines(tmp_path):
 
 
 def test_command_exports_both_source_and_status(capsys):
-    main(["--root", str(ROOT), "--format", "json", "--id", "BR-031"])
+    main(["--root", str(ROOT), "--format", "json", "--id", "POL-061"])
     result = json.loads(capsys.readouterr().out)
     assert result["sources"]["cm2026"]["family"] == "reporting"
     assert result["rules"][0]["scope"] == "chemmon"
     main(["--root", str(ROOT), "--format", "html", "--source", "idata"])
     html = capsys.readouterr().out
-    assert "POL-035" in html and "{{DATA}}" not in html and "BR-031" not in html
+    assert "POL-035" in html and "{{DATA}}" not in html and "POL-061" not in html
 
 
 def test_every_rule_on_a_selected_coding_page_is_kept_in_context():
@@ -208,7 +208,7 @@ def test_doctor_surfaces_review_queue_separately_from_earlier_findings():
     report = run_doctor(ROOT)
     summary = report.source_coverage["rule_register"]
     assert summary["entries"] == len(RECORDS)
-    assert "BR-031" in summary["conflicts"]
+    assert summary["conflicts"] == [] and summary["pending"] == []
     assert "active conflicts" in _render_text(report)
 
 
