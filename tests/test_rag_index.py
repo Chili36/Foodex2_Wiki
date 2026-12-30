@@ -44,7 +44,7 @@ def test_source_rows_are_whole_even_when_one_exceeds_the_target():
     assert writer._split_long_text("\n".join(rows), max_chars=20) == rows
 
 
-def test_live_table_chunks_and_writer_preserve_every_row_and_its_rule_label():
+def test_live_table_chunks_and_writer_preserve_every_row_and_its_header():
     store = WikiStore(Path(__file__).resolve().parents[1])
     expected = build_wiki_rag_chunks(store=store)
     for name, title in (
@@ -61,12 +61,21 @@ def test_live_table_chunks_and_writer_preserve_every_row_and_its_rule_label():
         text = store.clean_content_for_model(page)
         before, table = text.split("\n\n" + title, 1)
         label = before.split("\n\n")[-1]
-        assert label.startswith("[") and " · " in label
         header, divider, *rows = (title + table.split("\n\n", 1)[0]).splitlines()
-        prefix = label + "\n\n" + header + "\n" + divider + "\n"
-        parts = [
-            chunk["chunk_text"] for chunk in chunks if label in chunk["chunk_text"]
-        ]
+        if label.startswith("["):
+            # A tagged page: the statement label travels with every part of the table.
+            assert " · " in label
+            prefix = label + "\n\n" + header + "\n" + divider + "\n"
+            parts = [
+                chunk["chunk_text"] for chunk in chunks if label in chunk["chunk_text"]
+            ]
+        else:
+            # A prose page: every part of the table still starts with its header.
+            prefix = header + "\n" + divider + "\n"
+            parts = [
+                chunk["chunk_text"] for chunk in chunks if rows[0] in chunk["chunk_text"]
+                or rows[-1] in chunk["chunk_text"]
+            ]
         assert len(parts) > 1
         assert all(prefix in part for part in parts)
         assembled = [

@@ -5,6 +5,12 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | General guidance pages rewritten as prose (#110)
+
+- Fourteen pages are now connected explanation without statement tags: `base-term-selection.md`, `missing-terms-and-generic-fallback.md`, `foodex2-overview.md`, `processing-status.md`, `process-facets.md`, `packaging-facets.md`, `facet-coding-rules.md`, `ingredient-facets.md`, `light-and-diet-products.md`, `production-method-facets.md`, `animal-sampling-facets.md`, `code-string-format.md`, `anses-codification-guidance.md` and `process-descriptor-reference.md`, which stays a list.
+- Every code, rule identifier, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence. `processing-status.md` lost the duplicate statements left by the page split.
+- The rule register covers 523 statements on 26 pages, down from 738 on 40.
+
 ## [2026-12-30] maintenance | First page rewritten as prose (#110)
 
 - `implicit-vs-explicit-facets.md` is now connected explanation without statement tags. Every identifier, link and citation of the old page is kept; two citations came from the removed tags and one link now points at `missing-terms-and-generic-fallback.md`.
