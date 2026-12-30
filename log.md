@@ -5,6 +5,13 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | Validation pages rewritten as prose (#110)
+
+- Five pages are now connected explanation without statement tags: `validation-rules.md`, `structural-validation.md`, `term-type-facet-constraints.md`, `process-validation-rules.md` and `domain-specific-validation.md`. The severity table, the term-type matrix and the validation order stay as they were.
+- `domain-specific-validation.md` groups its facet checks by domain (veterinary residues, additives and flavourings, contaminants). No check was added or removed.
+- Every code, rule identifier, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence.
+- The rule register covers 239 statements on 14 pages, down from 345 on 19. Fifteen tags on `policy-contract.md`, `selection-policy.md` and `RUNTIME_RULES.md` lose a `depends=` link to statements that no longer have an ID; their text is unchanged.
+
 ## [2026-12-30] maintenance | Chemical monitoring pages rewritten as prose (#110)
 
 - Seven pages are now connected explanation without statement tags: `chemical-monitoring-foodex2.md`, `pesticides-foodex2.md`, `contaminants-foodex2.md`, `domoic-acid-scallops.md`, `vmpr-foodex2.md`, `vmpr-legislative-mapping.md` and `additives-flavourings-foodex2.md`. Tables and the two numbered mapping procedures stay as they were.

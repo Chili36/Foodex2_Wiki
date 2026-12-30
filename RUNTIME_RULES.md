@@ -47,7 +47,7 @@ Use it as the always-on runtime layer before the supporting guidance pages.
 
 ## Always-On Rules
 
-<!-- rule: RT-006 wiki+core:24-25,28+m2019:8 general policy depends=POL-006,TYPE-004 -->
+<!-- rule: RT-006 wiki+core:24-25,28+m2019:8 general policy depends=POL-006 -->
 - Check scope and reportability in the target hierarchy. Term type `n` means natural source and `g` broad or mixed. Either can be reportable. Detail level `H` indicates a hierarchy term and `P` a non-specific term. Prefer a supported non-hierarchy base and exclude facet terms.
 <!-- rule: RT-007 wiki+core:24-25 general policy depends=POL-002 -->
 - Evaluate specificity within the selected food type, not across raw-vs-derivative candidates.
@@ -61,7 +61,7 @@ Use it as the always-on runtime layer before the supporting guidance pages.
 - Do not duplicate implicit descriptors. Compare `F33` classes within each legislative sublist. An implicit additive class cannot fulfil an explicit acrylamide requirement.
 <!-- rule: RT-012 wiki+core:43-44,58 general policy depends=POL-003 -->
 - Do not reconstruct a standard derivative group from a raw base plus `F28` when the derivative group already exists.
-<!-- rule: RT-013 wiki+observed+core:43-44 validation policy depends=TYPE-007 -->
+<!-- rule: RT-013 wiki+observed+core:43-44 validation policy -->
 - For raw commodities, `BR13` blocks the disintegration-family `F03` descriptors such as powder, paste, and puree; it is not a blanket ban on every `F03` descriptor. This checks facet legality; it does not by itself require a derivative base.
 <!-- rule: RT-014 wiki general policy depends=POL-010 -->
 - Use general FoodEx2 guidance with applicable maintenance changes. Treat reporting-domain overlays as opt-in. Apply ChemMon rules only for the indicated domain, collection and conditions. Do not infer a domain from the food alone.
