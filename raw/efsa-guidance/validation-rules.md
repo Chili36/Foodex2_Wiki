@@ -29,7 +29,7 @@ last_updated: "2026-12-30"
 
 ## Two Validation Layers
 
-A FoodEx2 code can be wrong in two different ways: it can be malformed, or it can be well formed and still say something FoodEx2 does not allow. The validator checks for both, in that order.
+The validator first checks how the code is written, then whether FoodEx2 allows that combination. A code can pass both checks and still describe the wrong food.
 
 The validator runs structural checks first, then business rules. Structural checks cover syntax, facet parsing, descriptor lookup, implicit-facet cleanup, and duplicate/cardinality issues. Business rules then apply `BR01-BR31` to term type, hierarchy, process, and lifecycle constraints. (Validation Rules Summary; Business Rules Overview)
 
