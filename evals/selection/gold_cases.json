@@ -276,7 +276,7 @@
     {
       "id": "SEL-0006",
       "source": "wiki_ask_10_tests_2026-06-19:EFSA-TD-0160",
-      "reviewed": false,
+      "reviewed": true,
       "request": {
         "search_term": "Glass med färg/smak – sammansatt produkt (ice cream with colour/flavour, composite)",
         "deconstructed_query": {
@@ -294,8 +294,7 @@
           "base-term-selection.md",
           "ingredient-facets.md",
           "additives-flavourings-foodex2.md",
-          "term-type-facet-constraints.md",
-          "missing-terms-and-generic-fallback.md"
+          "term-type-facet-constraints.md"
         ],
         "acceptable": [
           "foodex2-overview.md",
@@ -307,7 +306,8 @@
           "business-rules.md",
           "domain-specific-validation.md",
           "anses-codification-guidance.md",
-          "chemical-monitoring-foodex2.md"
+          "chemical-monitoring-foodex2.md",
+          "missing-terms-and-generic-fallback.md"
         ],
         "must_not": [
           "README.md",
@@ -325,7 +325,7 @@
           "vmpr-foodex2.md",
           "vmpr-legislative-mapping.md"
         ],
-        "notes": "Rubric 1+5: composite product -> ingredient-facets must_have; base-term-selection carries the missing-term handling (known-hard: no ice-cream composite base). additives overlay must_have. term-type validation must_have (composite F04 constraints). Split update 2026-12-30 (#108, machine-drafted, awaiting sign-off): missing-terms-and-generic-fallback.md added as must_have because the missing-term handling this case relies on (no ice-cream composite base) moved from base-term-selection.md to missing-terms-and-generic-fallback.md."
+        "notes": "Rubric 1+5: composite product -> ingredient-facets must_have; base-term-selection must_have for choosing among the ice-cream composites. additives overlay must_have. term-type validation must_have (composite F04 constraints). Correction 2026-12-30 (#108): the earlier note said no ice-cream composite base exists. MTX 17.2 has A02QA Ice cream, milk-based, A02QB Ice cream, milk-imitate based and A036J Water-based ice creams, all reportable. The request does not say which applies, which is not a missing term, so missing-terms-and-generic-fallback.md is acceptable only."
       }
     },
     {
@@ -548,7 +548,7 @@
     {
       "id": "SEL-0011",
       "source": "synthetic",
-      "reviewed": false,
+      "reviewed": true,
       "request": {
         "search_term": "Quinoafmjöl – kvarnprodukt (quinoa flour, derivative; detailed term missing)",
         "deconstructed_query": {
@@ -609,7 +609,7 @@
           "vmpr-legislative-mapping.md",
           "additives-flavourings-foodex2.md"
         ],
-        "notes": "Rubric 1+5: derivative candidate needing the source-commodity model (F27 / F26.A07XE fallback) -> implicit-vs-explicit-facets must_have (a coder without it mishandles the derivative source, rule 6). term-type validation must_have; pesticides overlay must_have (rule 2). candidate_hints codes A04KS and A000R (F27.A000R) are cited verbatim in base-term-selection.md examples. Split update 2026-12-30 (#108, machine-drafted, awaiting sign-off): missing-terms-and-generic-fallback.md added as must_have because the generic-base and F26.A07XE fallback for a missing detailed term moved to missing-terms-and-generic-fallback.md."
+        "notes": "Rubric 1+5: derivative candidate needing the source-commodity model (F27 / F26.A07XE fallback) -> implicit-vs-explicit-facets must_have (a coder without it mishandles the derivative source, rule 6). term-type validation must_have; pesticides overlay must_have (rule 2). candidate_hints codes A04KS and A000R (F27.A000R) are cited verbatim in base-term-selection.md examples. Split update 2026-12-30 (#108, signed off): missing-terms-and-generic-fallback.md is must_have because it explains the quinoa flour fallback to the generic derivative with F27."
       }
     },
     {
@@ -925,7 +925,7 @@
     {
       "id": "SEL-0017",
       "source": "dmt:foodex2_eval_cases_from_facet_review.json:facet_review_151_l_ttmj_lk_fett_0_5_berikad",
-      "reviewed": false,
+      "reviewed": true,
       "request": {
         "search_term": "Lättmjölk fett 0,5% berikad (low-fat milk, fat 0.5%, fortified)",
         "deconstructed_query": {
@@ -971,7 +971,7 @@
           "additives-flavourings-foodex2.md",
           "chemical-monitoring-foodex2.md"
         ],
-        "notes": "Rubric 1+6: a derivative that legitimately carries several explicit facets at once (official DMT code A02MA#F07.A06YN$F10.A0CRG$F10.A0F6C$F09.A0EXM — fat level, two fortification descriptors, an added-vitamin descriptor). code-string-format is must_have because assembling four segments correctly turns on the # introducer, the $ separators, the no-trailing-$ rule and one-code-per-field (code-string-format Syntax section); a coder who mishandles the punctuation emits a malformed string even with the right descriptors. facet-coding-rules must_have for choosing F07/F09/F10; term-type validation must_have (multiple F10 is allowed because F10 is not single-cardinality). Rubric 2: no domain -> all overlays and chemical-monitoring must_not. Split update 2026-12-30 (#108, machine-drafted, awaiting sign-off): light-and-diet-products.md added as must_have because when F10.A0CRG is required or already implicit for a low-fat product is now decided on light-and-diet-products.md; facet-coding-rules.md only points to it."
+        "notes": "Rubric 1+6: a derivative that legitimately carries several explicit facets at once (official DMT code A02MA#F07.A06YN$F10.A0CRG$F10.A0F6C$F09.A0EXM — fat level, F10.A0CRG Light, F10.A0F6C Fortified, an added-vitamin descriptor). code-string-format is must_have because assembling four segments correctly turns on the # introducer, the $ separators, the no-trailing-$ rule and one-code-per-field (code-string-format Syntax section); a coder who mishandles the punctuation emits a malformed string even with the right descriptors. facet-coding-rules must_have for choosing F07/F09/F10; term-type validation must_have (multiple F10 is allowed because F10 is not single-cardinality). Rubric 2: no domain -> all overlays and chemical-monitoring must_not. Split update 2026-12-30 (#108, signed off): light-and-diet-products.md is must_have because it explains when the light descriptor is required; facet-coding-rules.md stays must_have for fat content and fortification. Correction: in MTX 17.2 A02MA already carries F10.A0CRG implicitly, so the reference code repeats an implicit facet; the reference code is not treated as settled."
       }
     },
     {
@@ -1403,7 +1403,7 @@
     {
       "id": "SEL-0026",
       "source": "dmt:foodex2_eval_cases_from_facet_review.json:facet_review_1747_saftsoppa",
-      "reviewed": false,
+      "reviewed": true,
       "request": {
         "search_term": "Saftsoppa (fruit-syrup soup / berry cordial soup)",
         "deconstructed_query": {
@@ -1417,7 +1417,6 @@
       "labels": {
         "must_have": [
           "base-term-selection.md",
-          "implicit-vs-explicit-facets.md",
           "term-type-facet-constraints.md",
           "missing-terms-and-generic-fallback.md"
         ],
@@ -1429,7 +1428,8 @@
           "structural-validation.md",
           "business-rules.md",
           "domain-specific-validation.md",
-          "anses-codification-guidance.md"
+          "anses-codification-guidance.md",
+          "implicit-vs-explicit-facets.md"
         ],
         "must_not": [
           "README.md",
@@ -1449,7 +1449,7 @@
           "additives-flavourings-foodex2.md",
           "chemical-monitoring-foodex2.md"
         ],
-        "notes": "Rubric 1+5: a product where the detailed base term is missing and the official DMT code marks that gap with the generic-term facet (A046G#F26.A07XE). implicit-vs-explicit-facets must_have because F26.A07XE is the 'detailed term not present, generic base used' marker described in the implicit/explicit origin logic; a coder who does not understand the generic-term fallback either invents an over-specific base or drops the required marker. term-type validation must_have to keep the fallback within legal facet use. Rubric 2: no domain -> all overlays must_not. Split update 2026-12-30 (#108, machine-drafted, awaiting sign-off): missing-terms-and-generic-fallback.md added as must_have because the generic base plus F26.A07XE rule for a missing detailed term moved to missing-terms-and-generic-fallback.md."
+        "notes": "Rubric 1+5: the request describes a product whose detailed base term is missing; the official DMT code marks that gap with the generic-term facet (A046G#F26.A07XE). missing-terms-and-generic-fallback.md is must_have because it holds the rule for a generic base plus F26.A07XE. term-type validation must_have to keep the fallback within legal facet use. Rubric 2: no domain -> all overlays must_not. Split update 2026-12-30 (#108, signed off): implicit-vs-explicit-facets.md moved to acceptable, since its justification moved to the fallback page. Open question: A046G is Fruit sauce, and MTX 17.2 also has the reportable A042A Fruit soup; the reference code is not treated as settled."
       }
     },
     {
@@ -2241,7 +2241,7 @@
     {
       "id": "SEL-0040",
       "source": "EFSA FoodEx2 revision 2 p42-43 and annual maintenance 2015 p15",
-      "reviewed": false,
+      "reviewed": true,
       "request": {
         "search_term": "Dried herbal infusion material from leaves: raw A03JK without drying, or derivative A04KK?",
         "deconstructed_query": {
@@ -2302,7 +2302,7 @@
           "chemical-monitoring-foodex2.md",
           "domain-specific-validation.md"
         ],
-        "notes": "This case tests a source-defined ontology exception rather than a memorized food example. base-term-selection is the canonical prompt-visible rule; process-validation-rules is required because BR19 rejection must not be misread as proof that A04KK covers non-tea herbal materials. Maintenance pages are excluded from coding-scope context packs, so the operational pages must carry the rule. No reporting domain is supplied, so all domain overlays remain prohibited. Split update 2026-12-30 (#108, machine-drafted, awaiting sign-off): processing-status.md added as must_have because the rule that herbal infusion materials normally marketed dry stay raw commodities, and the A04KK scope, moved from base-term-selection.md to processing-status.md."
+        "notes": "This case tests a source-defined ontology exception rather than a memorized food example. base-term-selection is the canonical prompt-visible rule; process-validation-rules is required because BR19 rejection must not be misread as proof that A04KK covers non-tea herbal materials. Maintenance pages are excluded from coding-scope context packs, so the operational pages must carry the rule. No reporting domain is supplied, so all domain overlays remain prohibited. Split update 2026-12-30 (#108, signed off): processing-status.md is must_have because it holds the marketed-dry exception and the scope of A04KK."
       }
     }
   ]

@@ -9,9 +9,11 @@ labels to produce recall, precision, and leak metrics.
 
 Each case carries a `"reviewed"` flag: `false` means a machine-drafted label awaiting
 David's sign-off, `true` means human-reviewed ground truth. All 15 seed cases were
-reviewed on 2026-07-05 (with corrections to SEL-0012 and SEL-0015). SEL-0006, SEL-0011,
-SEL-0017, SEL-0026 and SEL-0040 went back to `false` on 2026-12-30, when a page from the
-#107 split was added to their `must_have`. New cases start
+reviewed on 2026-07-05 (with corrections to SEL-0012 and SEL-0015). The labels of SEL-0006,
+SEL-0011, SEL-0017, SEL-0026 and SEL-0040 were revised and signed off again on 2026-12-30
+after the #107 split: four gained a new page in `must_have`, and SEL-0006 gained one as
+acceptable only. A split does not by itself make the new page compulsory; rule 5 of the
+rubric decides. New cases start
 as `"reviewed": false` until signed off. The runner exposes `--only-reviewed` to
 score only the trusted subset; the committed baseline and phase1 evals use it.
 
