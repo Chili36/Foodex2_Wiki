@@ -5,6 +5,11 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | Maintenance history pages rewritten as prose (#110)
+
+- `maintenance-history.md` and the nine year pages from 2015 to 2025 no longer carry statement tags. They are chronologies, so the rewrite is light: statements from the same report page are joined into paragraphs, and the tables stay.
+- Every code, link and citation of the old pages is kept. Where a statement had its source only in a tag, the source is now in the sentence.
+
 ## [2026-12-30] maintenance | Validation pages rewritten as prose (#110)
 
 - Five pages are now connected explanation without statement tags: `validation-rules.md`, `structural-validation.md`, `term-type-facet-constraints.md`, `process-validation-rules.md` and `domain-specific-validation.md`. The severity table, the term-type matrix and the validation order stay as they were.
