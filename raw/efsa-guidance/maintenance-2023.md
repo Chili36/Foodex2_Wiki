@@ -7,7 +7,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2022]]"
   - "[[maintenance-2024]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Maintenance 2023
@@ -20,7 +20,7 @@ last_updated: "2026-12-28"
 <!-- rule: MA2023-002 m2023:3,16 history change status=historical -->
 - A new facet hierarchy, `F34 Host-sampled`, was introduced. Two new implicit attributes, `VectorNetCode` and `ADDFOODCode`, were also created. (2023 maintenance p3, p16)
 <!-- rule: MA2023-003 m2023:9,16 history change status=historical -->
-- F34 identifies the host to which the sampled vector was attached. See [[facet-coding-rules]]. (2023 maintenance p9, p16)
+- F34 identifies the host to which the sampled vector was attached. See [[animal-sampling-facets]]. (2023 maintenance p9, p16)
 <!-- rule: MA2023-004 m2023:16 history change status=historical -->
 - F21 gained `A18YP` for another production method outside the available descriptors. (2023 maintenance p16)
 <!-- rule: MA2023-005 m2023:3 history change status=historical -->

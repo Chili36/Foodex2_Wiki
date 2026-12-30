@@ -1,9 +1,16 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Log
+
+## [2026-12-29] maintenance | Split three overgrown pages into single-topic pages (#103)
+
+- Moved 59 statements, unchanged, out of `base-term-selection.md`, `facet-coding-rules.md` and `process-facets.md` into six new pages: `processing-status.md`, `missing-terms-and-generic-fallback.md`, `process-descriptor-reference.md`, `light-and-diet-products.md`, `production-method-facets.md` and `animal-sampling-facets.md`. Rule identifiers, sources, scope and status are the same. The register still holds 752 entries.
+- Reworded nine cross-references that pointed at a section which is now another page, and repointed links from 15 other pages. Policy contract `R-F26-001` now cites the missing-terms page (version `2026-12-29-v0.14`).
+- `policy-contract.md` and `business-rules.md` are unchanged. Each covers one topic; see #103.
+- The selection gold cases do not label the new pages yet. Rebuild derived indexes before using vector search.
 
 ## [2026-12-28] maintenance | Source identity, audit corrections and complete evidence
 

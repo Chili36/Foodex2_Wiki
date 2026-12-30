@@ -20,7 +20,7 @@ related:
   - "[[base-term-selection]]"
   - "[[process-facets]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Policy Contract
@@ -51,7 +51,7 @@ Use the cited business rules and guidance pages as the controlling sources under
 
 ## Policy Version
 
-`2026-12-28-v0.13`
+`2026-12-29-v0.14`
 
 ## Constitution
 
@@ -125,7 +125,7 @@ Use the cited business rules and guidance pages as the controlling sources under
 - `R-MIX-001` when `a mixture has ingredients of different natures`: must check applicable specific groups and intended use first. A non-negligible component of a different generic nature can make a composite even as a minority. Apply ingredient priority only among fitting composite groups when no principal ingredient is clear. A named ingredient alone cannot establish predominance. (EFSA guidance p18-19, p23-24, p50) {derived_from: base-term-selection.md; ingredient-facets.md}
 
 <!-- rule: POL-027 wiki+m2020:11+core:25 general policy topic=F26 -->
-- `R-F26-001` when `a detailed food term is unavailable or detail is unknown`: must distinguish a known food missing from the list (Other, `F26.A07XE`, only if origin facets cannot specify it) from genuinely unknown detail (Unspecified, `F26.A07XD`). Generic detail level alone establishes neither. (EFSA guidance p25, 2020 maintenance p11) {derived_from: base-term-selection.md; facet-coding-rules.md}
+- `R-F26-001` when `a detailed food term is unavailable or detail is unknown`: must distinguish a known food missing from the list (Other, `F26.A07XE`, only if origin facets cannot specify it) from genuinely unknown detail (Unspecified, `F26.A07XD`). Generic detail level alone establishes neither. (EFSA guidance p25, 2020 maintenance p11) {derived_from: missing-terms-and-generic-fallback.md; facet-coding-rules.md}
 
 <!-- rule: POL-028 wiki+core:36,47 general policy depends=POL-008 -->
 - `R-DESC-001` when `F10 or F21 information is present and not already implicit in a reportable base term`: may add the descriptive facet explicitly. {derived_from: facet-coding-rules.md}

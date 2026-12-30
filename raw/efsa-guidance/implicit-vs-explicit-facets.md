@@ -16,7 +16,7 @@ related:
   - "[[foodex2-overview]]"
   - "[[facet-coding-rules]]"
   - "[[base-term-selection]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Implicit vs Explicit Facets
@@ -61,7 +61,7 @@ last_updated: "2026-12-28"
 ## Worked Examples
 
 <!-- rule: IMP-012 m2020:11+core:54-55 general example topic=F26 -->
-- Before: `Adriatic sturgeon meat` when only `sturgeon [meat]` exists. After: `A029E#F01.A0884`. `F01` restricts the implicit generic sturgeon source to a more specific child. The 2015 example also had `F26.A07XE`; see [[base-term-selection]]. (EFSA guidance p54-55; 2020 maintenance p11)
+- Before: `Adriatic sturgeon meat` when only `sturgeon [meat]` exists. After: `A029E#F01.A0884`. `F01` restricts the implicit generic sturgeon source to a more specific child. The 2015 example also had `F26.A07XE`; see [[missing-terms-and-generic-fallback]]. (EFSA guidance p54-55; 2020 maintenance p11)
 <!-- rule: IMP-013 m2020:11+core:55 general example topic=F26 -->
 - Before: `glutinous rice flour`. After: `A003F#F27.A0F6M`. `F27` restricts the implicit generic rice grain source to a more specific raw commodity. The 2015 example also had `F26.A07XE`. (EFSA guidance p55; 2020 maintenance p11)
 <!-- rule: IMP-014 core:56 general example -->

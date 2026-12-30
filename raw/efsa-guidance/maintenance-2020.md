@@ -9,7 +9,7 @@ related:
   - "[[maintenance-2019]]"
   - "[[maintenance-2021]]"
   - "[[base-term-selection]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Maintenance 2020
@@ -47,7 +47,7 @@ The source distinguishes dismissal (non-reportable in one or more hierarchies bu
 ## Coding Rule For Terms That Are Not Listed
 
 <!-- rule: MA2020-011 m2020:11,13 history change status=historical -->
-- Start from the parent term and describe the food with `F01`, `F27` or `F04`, by term type. `F26.A07XE` (`other`) is added only when these facets cannot specify the food. This condition is not in the 2015 guidance and is the rule to follow; see [[base-term-selection]]. (2020 maintenance p11, p13)
+- Start from the parent term and describe the food with `F01`, `F27` or `F04`, by term type. `F26.A07XE` (`other`) is added only when these facets cannot specify the food. This condition is not in the 2015 guidance and is the rule to follow; see [[missing-terms-and-generic-fallback]]. (2020 maintenance p11, p13)
 
 ## Release Context
 

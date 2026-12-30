@@ -7,7 +7,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2016-2018]]"
   - "[[maintenance-2020]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Maintenance 2019
@@ -42,7 +42,7 @@ last_updated: "2026-12-28"
 <!-- rule: MA2019-010 m2019:14 history change status=historical -->
 - `F21.A07RY` is no longer implicit in `A01TF` Wild goose fresh meat and is added explicitly when the animal was wild, gathered or hunted. (2019 maintenance p14)
 <!-- rule: MA2019-011 m2019:15-16 history change status=historical -->
-- `F21.A0C6Y` was renamed Conventional (non-organic) production, and `F21.A18FG` Extensive (non-intensive) production was added. See [[facet-coding-rules]]. (2019 maintenance p15-16)
+- `F21.A0C6Y` was renamed Conventional (non-organic) production, and `F21.A18FG` Extensive (non-intensive) production was added. See [[production-method-facets]]. (2019 maintenance p15-16)
 
 ## Release Context
 

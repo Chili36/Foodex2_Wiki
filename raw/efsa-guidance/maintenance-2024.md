@@ -8,7 +8,7 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2023]]"
   - "[[facet-coding-rules]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Maintenance 2024
@@ -30,7 +30,7 @@ last_updated: "2026-12-28"
 <!-- rule: MA2024-005 m2024:3 history change status=historical -->
 - The bird section in `F01 Source` was revised again; avian-taxonomy support remains a recurring maintenance theme. (2024 maintenance p3)
 <!-- rule: MA2024-006 m2024:19 history change status=historical -->
-- Table 5 deprecates dry soya `A0DCH` in favour of `A015P` Soyabeans (oilseed). See [[base-term-selection]]. (2024 maintenance p19)
+- Table 5 deprecates dry soya `A0DCH` in favour of `A015P` Soyabeans (oilseed). See [[processing-status]]. (2024 maintenance p19)
 <!-- rule: MA2024-007 m2024:18-19 history change status=historical -->
 - Table 3 lists the VMPR parent `A1ANN` and 15 children. Select a specific child when required. See [[vmpr-foodex2]]. (2024 maintenance p18-19)
 <!-- rule: MA2024-008 m2024:17 history change status=historical -->

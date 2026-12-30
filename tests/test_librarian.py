@@ -842,18 +842,28 @@ def test_context_pack_projection_preserves_examples_and_large_reference_catalogs
 
     assert projected_process is not None
     assert "## Rule Of Use" in projected_process
-    assert "## Appendix A2 Codes" in projected_process
-    assert "A07KT portioning" in projected_process
     assert "## Worked Examples" in projected_process
+    projected_reference = store.prompt_content_for_context_pack(
+        store.read_page("process-descriptor-reference.md")
+    )
+    assert "## Appendix A2 Codes" in projected_reference
+    assert "A07KT portioning" in projected_reference
 
     base_page = store.read_page("base-term-selection.md")
     projected_base = store.prompt_content_for_context_pack(base_page)
     assert projected_base is not None
-    assert "## Marketed-Dry Plant Exception" in projected_base
-    assert "spices and herbal infusion materials remain raw commodities" in projected_base
-    assert "`A04KK` is scoped to *Camellia sinensis*" in projected_base
     assert "## Worked Examples" in projected_base
-    assert "kangaroo fresh fat tissue" in projected_base
+    assert "mixed vegetable salad" in projected_base
+    projected_status = store.prompt_content_for_context_pack(
+        store.read_page("processing-status.md")
+    )
+    assert "## Marketed-Dry Plant Exception" in projected_status
+    assert "spices and herbal infusion materials remain raw commodities" in projected_status
+    assert "`A04KK` is scoped to *Camellia sinensis*" in projected_status
+    projected_missing = store.prompt_content_for_context_pack(
+        store.read_page("missing-terms-and-generic-fallback.md")
+    )
+    assert "kangaroo fresh fat tissue" in projected_missing
 
     facet_page = store.read_page("facet-coding-rules.md")
     projected_facet = store.prompt_content_for_context_pack(facet_page)

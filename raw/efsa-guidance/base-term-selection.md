@@ -3,9 +3,8 @@ title: "Base Term Selection Rules"
 select_when: >-
   The case turns on picking the anchoring base term: raw versus derivative
   versus composite, the target hierarchy (Exposure for consumption, the domain
-  hierarchy for monitoring), ranking reportable candidates, preservation or
-  dominant-ingredient precedence, and a generic fallback plus origin facet when
-  the exact term is missing.
+  hierarchy for monitoring), ranking reportable candidates, and preservation or
+  dominant-ingredient precedence.
 source_tier: "mixed"
 sources:
   - "EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf"
@@ -27,7 +26,9 @@ related:
   - "[[ingredient-facets]]"
   - "[[process-facets]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-28"
+  - "[[processing-status]]"
+  - "[[missing-terms-and-generic-fallback]]"
+last_updated: "2026-12-29"
 ---
 
 # Base Term Selection
@@ -64,37 +65,9 @@ last_updated: "2026-12-28"
 <!-- rule: BASE-010 core:15-17,43-44,58 general guidance -->
 - Use a derivative base term when a nature-changing process already defines a standard group. The process list here is illustrative, not exhaustive: this includes grain milling that produces recognised derivatives, drying, curing, fermentation, pickling/marinating, canning/jarring or smoking whenever FoodEx2 already has an applicable processed group. Do not rebuild these from a raw term plus `F28` if that derivative group covers the product. Simple physical division, including grinding, can instead be represented on a raw base; use the distinction in [[process-facets]]. The origin chain that follows from a derivative choice is explained in [[implicit-vs-explicit-facets]]. (EFSA guidance p15-17, p43-44, p58)
 <!-- rule: BASE-011 anses:27-30+core:43-44,47-49 general guidance -->
-- When raw-versus-derivative status is unclear, inspect the processed or preserved branch and its scope before accepting a raw base plus `F28`. A nearby derivative branch is relevant only if it covers the actual product. A derivative missing from retrieved candidates is not evidence that none exists in the catalogue. Conversely, do not declare the candidate set incomplete solely because it lacks a derivative when the supported coding path is raw plus a permitted process. A missing species-specific term can still be covered by a generic derivative; see the missing-term rules below. (ANSES guidance p27-30; EFSA guidance p43-44, p47-49)
+- When raw-versus-derivative status is unclear, inspect the processed or preserved branch and its scope before accepting a raw base plus `F28`. A nearby derivative branch is relevant only if it covers the actual product. A derivative missing from retrieved candidates is not evidence that none exists in the catalogue. Conversely, do not declare the candidate set incomplete solely because it lacks a derivative when the supported coding path is raw plus a permitted process. A missing species-specific term can still be covered by a generic derivative; see [[missing-terms-and-generic-fallback]]. (ANSES guidance p27-30; EFSA guidance p43-44, p47-49)
 <!-- rule: BASE-012 core:23-24,45-46,50,53-54+training:6 general guidance topic=mixtures -->
 - Start with a fitting specific product group. Recipe processing that changes the ingredients gives a composite. For simple mixing, compare generic food groups. Components of the same nature (e.g. several leafy vegetables) normally share a raw or derivative base with multiple `F27`. A negligible addition of another nature, such as a carrot garnish, can take minor `F04`. A non-negligible minority of another nature makes the mixture a composite even with a clear majority. Use a composite suited to the purpose, such as salad or soup mix, with characterising `F04`. See [[ingredient-facets]]. (EFSA guidance p23-24, p45-46, p50, p53-54)
-
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf pp41-44; EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf p33, pp49-50; reports/issue-95/catalogue.md MTX 17.2 -->
-### Normal State Of A Raw Commodity
-
-<!-- rule: BASE-013 core:41-44 general guidance topic=processing-status -->
-- Start with the unprocessed primary commodity. Determine the normal state from the food, catalogue scope and applicable coding convention. A raw commodity can retain its base after a permitted process. (EFSA guidance p41-44)
-<!-- rule: BASE-014 wiki+core:41-44+cm2026:33,49 general interpretation topic=processing-status depends=BASE-013 -->
-- Wiki interpretation, not EFSA text: if `raw`, `uncooked`, `fresh` or `unprocessed` merely confirms that normal state, omit the redundant process facet. Ordinary raw carrots need only `A00QH`. This follows the raw starting point and the principle that sufficient implicit information permits the base alone (ChemMon 2026 p33, p49).
-<!-- rule: BASE-015 core:41-44,47,78 general guidance topic=processing-status -->
-- If the state changes the food’s nature, check for an applicable derivative or composite first. Keep other meaningful treatments. See [[process-facets]] for `F28.A07HS` (no heat treatment) versus `F28.A0C0S` (unprocessed under the applicable domain definition). Honour separate reporting requirements and distinguish recommendations in [[domain-specific-validation]].
-
-<!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf pp42-43 Table 21; EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf p15; EFSA Supporting Publications - 2026 - Chemical monitoring reporting guidance  2026 data collection.pdf p53; reports/issue-95/catalogue.md MTX 17.2 -->
-## Marketed-Dry Plant Exception
-
-<!-- rule: BASE-016 core:42-43 general example -->
-- Products normally available both fresh and dried, including culinary herbs, use a raw commodity for the fresh form and a derivative for the dried form. Fresh sage is `A00YH`. Use `A017L` Sage, dry for dried sage. Its implicit drying already describes the treatment.
-<!-- rule: BASE-017 core:42-43 general guidance -->
-- Normally dry or semi-dry spices and herbal infusion materials remain raw commodities regardless of ordinary drying. Turmeric root is `A01AC` when dried or when no state is stated. For fresh turmeric root, report the exceptional fresh state with `A01AC#F28.A0C0S`. The qualitative descriptor `F10.A166Y` cannot replace the prescribed process facet. (EFSA guidance p42-43)
-<!-- rule: BASE-018 m2016-2018:13-14 general change topic=dry-pulses -->
-- EFSA rule: dry pulses such as lentils, chickpeas and dry beans are raw commodities, not derivatives, because they are harvested dry from the plant and not dried from fresh legumes. Use the dry term, for example `A013M` Chickpeas (dry). Its drying is implicit. Fresh legumes have their own raw terms, such as `A012J` Garden peas (without pods). (2016-2018 maintenance p13-14)
-<!-- rule: BASE-019 m2024:19+m2020:12+m2016-2018:13-14 general change topic=dry-pulses depends=BASE-018 -->
-- For dry soya use `A015P` Soyabeans (oilseed). `A0DCH` was deprecated despite its positive hierarchy flags in MTX 17.2. `A013T` Other pulses (e) was also deprecated. See [[maintenance-2024]] and the missing-term procedure below. (2024 maintenance p19 Table 5, 2020 maintenance p12 Table 4)
-<!-- rule: BASE-020 m2015:15 general change topic=tea -->
-- *Camellia sinensis* follows the ordinary distinction. Fresh tea leaves are raw, while dried or fermented tea leaves are derivatives. `A04KK` is scoped to *Camellia sinensis*, excluding other herbal infusion materials. (2015 maintenance p15)
-<!-- rule: BASE-021 m2015:13,15,17-18+m2016-2018:16 general change topic=tea -->
-- Fresh tea leaves `A16GV` are an `F27` source commodity, unavailable as a Reporting or Exposure base in MTX 17.2. Distinguish jasmine-flavoured tea from a single-herb infusion. `A03LJ` Jasmine infusion was dismissed. (2015 maintenance p13, p15, p17-18, 2016-2018 maintenance p16)
-<!-- rule: BASE-022 cm2026:53 chemmon example topic=tea -->
-- ChemMon 2026 p53 shows dry camomile flowers as `A0D9D#F28.A07KG` and calls the dried product unprocessed. Keep this reporting example in context. It does not establish a general requirement to add drying to all infusion materials.
 
 <!-- Source: EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p10-11; EFSA Supporting Publications - 2022 -  - FoodEx2 maintenance 2021.pdf p9 -->
 ## Sports Foods, Supplements And Sweeteners
@@ -124,30 +97,12 @@ last_updated: "2026-12-28"
 - Check product scope and use first. Only if no main ingredient is clear and several composite groups fit, use the first group that reasonably reflects the consumer’s choice in this order — meat, fish, cheese/dairy, egg, legume, potato, cereal, fruit, vegetable. A clearly predominant ingredient takes precedence. Describe the other characterising ingredients with `F04`. (EFSA guidance p18-19 Table 7)
 <!-- rule: BASE-031 wiki+core:18-19 general interpretation topic=mixtures depends=BASE-030 -->
 - Wiki interpretation, not EFSA text: for a ready-to-eat children's meal, `A03RF` requires meat as the main ingredient. `A03RK` fits substantial amounts of different ingredients such as chicken and vegetables. Naming chicken alone establishes neither condition. If the evidence cannot distinguish them, retain that uncertainty. (MTX 17.2 scope notes)
-<!-- rule: BASE-032 m2020:11+core:47-49 general change topic=F26 -->
-- If the food is known but its exact term is missing, choose the nearest generic non-hierarchy base term and specify the food with the origin facet for its type: `F01` for a raw commodity, `F27` for a derivative, `F04` for a composite. Add `F26.A07XE` (`other`) only when none of these can specify it, and then record the detail in text. The 2015 guidance added `F26.A07XE` every time; the later text applies. Use [[implicit-vs-explicit-facets]] and [[term-type-facet-constraints]] to pick the correct origin facet for the chosen term type. (2020 maintenance p11; EFSA guidance p47-49)
-<!-- rule: BASE-033 wiki+core:48+anses:49,80+m2020:11 general example topic=quinoa depends=BASE-032 -->
-- For quinoa flour without its own term, compare the historical parent `A04KS` with the narrower `A04KT` for flours not separately listed. Use the most specific applicable reportable term and `F27.A000R` for quinoa grain. Both examples can specify the source without `F26.A07XE`. (EFSA guidance p48, ANSES guidance p49, p80, 2020 maintenance p11)
-<!-- rule: BASE-034 core:49+m2020:11 general guidance topic=F26 -->
-- If no composite group fits, find the right branch by similarity of use, position in the meal and expected main ingredients. Choose a similar non-hierarchy term there and add the characterising ingredients with `F04`. (EFSA guidance p49; 2020 maintenance p11)
-<!-- rule: BASE-035 core:57 general guidance topic=market -->
-- If missing sample information would force a hierarchy term, make assumptions based on knowledge of the national market, as far as possible, to choose a more detailed term. (EFSA guidance p57)
-<!-- rule: BASE-036 core:25 general guidance topic=F26 -->
-- If a generic term (`M`) is used because the details are not known, add `F26.A07XD` (`unspecified`). (EFSA guidance p25)
-<!-- rule: BASE-037 wiki+core:25+cm2026:52-53 general interpretation topic=F26 depends=BASE-036 -->
-- Wiki interpretation, not EFSA text: a generic term alone does not establish missing detail. In ChemMon 2026 the examples `A03QX` (infant cereal) and `A0CHT#F28.A07GX` (baked crispbread) omit `F26.A07XD`. Ask why the generic term was chosen before adding it. (ChemMon 2026 p52-53)
-<!-- rule: BASE-038 wiki+core:25,57 general interpretation topic=market depends=BASE-035,BASE-036 -->
-- Wiki interpretation, not EFSA text: when the source does not state a detail and one option is overwhelmingly the normal one in the sample's market, code that option, and say in the reasoning that the detail was assumed. If the market is unknown, no reliable default exists or the evidence points elsewhere, avoid the assumption. Apply the unknown-detail rule only where details remain unknown. (EFSA guidance p25, p57)
 <!-- rule: BASE-039 core:24-25+anses:35 general guidance -->
 - For detail level within a suitable food type, use the `Corex` roles in [[foodex2-overview]] and prefer extended or core terms when they fit; use non-specific or generic terms as fallbacks only when the detailed term is missing or source detail is unavailable. (EFSA guidance p24-25, Table 12; ANSES guidance p35)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p48-50; EFSA Supporting Publications - 2018 -  - Training on FoodEx2.pdf p6; EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf p11 -->
 ## Worked Examples
 
-<!-- rule: BASE-040 m2020:11+core:48 general example depends=BASE-032 -->
-- Before: `kangaroo fresh fat tissue`. After: `A0F3G#F01.A0F2G`. Generic raw base term plus `F01` because the detailed commodity is missing but the source exists. The 2015 example also had `F26.A07XE`. (EFSA guidance p48; 2020 maintenance p11)
-<!-- rule: BASE-041 wiki+core:48+training:6+anses:49,80+m2020:11 general example topic=quinoa depends=BASE-033 -->
-- `Quinoa flour` in the historical parent group is `A04KS#F27.A000R` after applying the 2020 update. Check the more specific `A04KT#F27.A000R` as described above. (EFSA guidance p48, Training p6, ANSES guidance p80, 2020 maintenance p11)
 <!-- rule: BASE-042 core:50-51 general example topic=mixtures -->
 - Before: `mixed vegetable salad` with balanced different-nature ingredients. After: `A042D#F04.A00QH$F04.A015L$F04.A00KV$F04.A00LN$F04.A00LB$F04.A00LG`. Because no single nature dominates, the starting point becomes a composite salad term. (EFSA guidance p50)
 

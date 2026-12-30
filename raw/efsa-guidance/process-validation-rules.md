@@ -19,7 +19,7 @@ related:
   - "[[process-facets]]"
   - "[[term-type-facet-constraints]]"
   - "[[validation-rules]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Process Validation Rules
@@ -41,7 +41,7 @@ last_updated: "2026-12-28"
 <!-- rule: PVAL-005 core:43-44,58+observed validation guidance depends=BR-027,BR-028,BR-029,BR-030 -->
 - Use the applicable derivative base when the process creates a distinct product group. The local validator `d363f6b` returns `BR19` at `LOW` by default. Strict parity mode blocks the configured raw/process combinations. Local `BR19+` extensions include extra rows and process equivalents inferred from `F02`. See [[business-rules]]. (EFSA guidance p43-44, p58, Business Rules `BR19`)
 <!-- rule: PVAL-006 wiki+core:42-43+m2015:15+observed validation interpretation depends=BR-027,BR-031 -->
-- A `BR19` rejection proves that the explicit process is invalid on that raw base; it does not prove that every nearby derivative candidate covers the product. For marketed-dry spices and herbal infusion materials, the correct repair can be to keep the raw base and remove redundant drying. Read the candidate scope and the exception in [[base-term-selection]] before switching bases. (EFSA guidance p42-43; 2015 maintenance p15)
+- A `BR19` rejection proves that the explicit process is invalid on that raw base; it does not prove that every nearby derivative candidate covers the product. For marketed-dry spices and herbal infusion materials, the correct repair can be to keep the raw base and remove redundant drying. Read the candidate scope and the exception in [[processing-status]] before switching bases. (EFSA guidance p42-43; 2015 maintenance p15)
 <!-- rule: PVAL-007 observed validation observation depends=BR-039,BR-041 -->
 - `BR26`: inactive in observed ICT; only consider the sibling implementation when the workflow explicitly requires that local check. See [[business-rules]] for the implementation distinction.
 <!-- rule: PVAL-008 observed validation constraint severity=high depends=BR-043,BR-044 -->

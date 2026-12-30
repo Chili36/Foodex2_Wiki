@@ -9,7 +9,7 @@ related:
   - "[[foodex2-overview]]"
   - "[[base-term-selection]]"
   - "[[process-facets]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 ---
 
 # Maintenance 2015
@@ -31,7 +31,7 @@ last_updated: "2026-12-28"
 <!-- rule: MA2015-005 m2015:15 history change status=historical -->
 - The 2015 maintenance retained that exception for spices and herbal infusion materials but removed *Camellia sinensis* from it. Fresh *Camellia sinensis* leaves became raw commodity `A16GV`; dried or fermented tea leaves follow the standard derivative path. (2015 maintenance p15)
 <!-- rule: MA2015-006 wiki+m2015:13,15 history observation status=historical -->
-- A source commodity can exist solely for origin coding. The MTX 17.2 check found `A16GV` in Master and F27 only. Check membership in the intended hierarchy before using a base. See [[base-term-selection]].
+- A source commodity can exist solely for origin coding. The MTX 17.2 check found `A16GV` in Master and F27 only. Check membership in the intended hierarchy before using a base. See [[processing-status]].
 <!-- rule: MA2015-007 m2015:13,15 history change status=historical -->
 - `A04KK` was clarified as dried or fermented tea leaves from *Camellia sinensis*. It is not a general derivative base for non-tea herbal infusion materials. (2015 maintenance p13, p15)
 <!-- rule: MA2015-008 m2015:15-16 history change status=historical -->

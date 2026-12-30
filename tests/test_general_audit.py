@@ -42,7 +42,7 @@ def test_mix_decision_precedes_priority(evidence):
 
 
 def test_known_gap_and_unknown_detail_are_different(evidence):
-    base = evidence("base-term-selection")
+    base = evidence("missing-terms-and-generic-fallback")
     check_line(base, "F26.A07XE", "only when none", "F01", "F27", "F04")
     check_line(base, "A04KS", "A04KT", "F27.A000R", "without", "F26.A07XE")
     check_line(base, INTERPRETATION, "A03QX", "A0CHT#F28.A07GX", "omit", "F26.A07XD")
@@ -59,13 +59,13 @@ def test_interpretations_do_not_extend_a_source_silently(evidence):
         process, INTERPRETATION, "another identified food", "no applicable derivative"
     )
     check_line(
-        process,
+        evidence("processing-status"),
         INTERPRETATION,
         "no implicit heat status",
         "A02LV#F28.A07HS",
         "A02LV#F28.A0C0S",
     )
-    check_line(evidence("facet-coding-rules"), INTERPRETATION, "unchanged energy")
+    check_line(evidence("light-and-diet-products"), INTERPRETATION, "unchanged energy")
     anses = evidence("anses-codification-guidance")
     check_line(anses, INTERPRETATION, "A16BR", "A044C", "recipe")
     check_line(anses, INTERPRETATION, "goose or duck", "mixture")
@@ -85,8 +85,9 @@ def test_reporting_and_validation_boundaries(evidence):
 
 def test_changes_with_ordinary_coding_consequences(evidence):
     base = evidence("base-term-selection")
-    check_line(base, "A0DCH", "deprecated", "A015P", "A013T")
-    check_line(base, "A16GV", "F27", "unavailable", "Exposure")
+    status = evidence("processing-status")
+    check_line(status, "A0DCH", "deprecated", "A015P", "A013T")
+    check_line(status, "A16GV", "F27", "unavailable", "Exposure")
     check_line(base, "dismissed as bases", "F08.A046P", "F09.A0EXH")
     check_line(evidence("process-facets"), "F28.A18TD", "without immersion")
     check_line(
@@ -101,11 +102,12 @@ def test_changes_with_ordinary_coding_consequences(evidence):
 
 
 def test_specialised_uses_remain_scoped(evidence):
-    facets = evidence("facet-coding-rules")
-    check_line(facets, "F21.A18YL", "F21.A18YM", "Trichinella", "Missing evidence")
-    check_line(facets, "SIGMA", "F31", "A18GA", "post-mortem")
-    check_line(facets, "sampled vector", "F34.A057E", "host")
-    check_line(facets, "F02.A0C71", "appropriate base")
+    production = evidence("production-method-facets")
+    check_line(production, "F21.A18YL", "F21.A18YM", "Trichinella", "Missing evidence")
+    sampling = evidence("animal-sampling-facets")
+    check_line(sampling, "SIGMA", "F31", "A18GA", "post-mortem")
+    check_line(sampling, "sampled vector", "F34.A057E", "host")
+    check_line(sampling, "F02.A0C71", "appropriate base")
     check_line(
         evidence("base-term-selection"),
         "A18XN",

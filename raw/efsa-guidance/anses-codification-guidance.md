@@ -1,6 +1,6 @@
 ---
 title: "ANSES FoodEx2 Codification Guidance"
-last_updated: "2026-12-28"
+last_updated: "2026-12-29"
 select_when: >-
   The case benefits from experienced-coder conventions and common coding traps
   around base-term workflow, facet economy, missing-term fallbacks,
@@ -84,7 +84,7 @@ The retroactive source impact report is stored at [reports/source-intake/anses-c
 ### Missing Terms
 
 <!-- rule: AN-029 m2020:11+anses:48-51 general guidance topic=F26 depends=BASE-032 -->
-ANSES examples routinely include `F26.A07XE` (Other). Follow the EFSA condition in [[base-term-selection]] instead. Add Other only if the known food is missing and `F01`, `F27` or `F04` cannot specify it. Preserve missing specificity in text. (ANSES guidance p48-51, 2020 maintenance p11)
+ANSES examples routinely include `F26.A07XE` (Other). Follow the EFSA condition in [[missing-terms-and-generic-fallback]] instead. Add Other only if the known food is missing and `F01`, `F27` or `F04` cannot specify it. Preserve missing specificity in text. (ANSES guidance p48-51, 2020 maintenance p11)
 
 <!-- rule: AN-030 m2020:11+anses:48 general guidance topic=F26 -->
 - For a missing raw base term, narrow a suitable generic base with `F01` when possible. Omit Other if the source specifies the food. (ANSES guidance p48, 2020 maintenance p11)
@@ -124,7 +124,7 @@ ANSES examples routinely include `F26.A07XE` (Other). Follow the EFSA condition 
 <!-- rule: AN-043 wiki+anses general observation -->
 - Some ANSES examples and OCR text contain typographic or extraction noise. Use the PDF page reference and the current catalogue/validator before promoting any example into an operational rule.
 <!-- rule: AN-044 m2015:15+core:42-43 general guidance topic=tea -->
-- The dried-by-default convention remains valid for spices and non-tea herbal infusion materials: their normally marketed dried form remains raw. Do not generalise the convention to *Camellia sinensis*, whose fresh leaves follow the raw branch and whose dried or fermented leaves follow the derivative branch. Use the candidate scope and the authoritative boundary in [[base-term-selection]] rather than treating any nearby dried-tea derivative as applicable to all infusion materials.
+- The dried-by-default convention remains valid for spices and non-tea herbal infusion materials: their normally marketed dried form remains raw. Do not generalise the convention to *Camellia sinensis*, whose fresh leaves follow the raw branch and whose dried or fermented leaves follow the derivative branch. Use the candidate scope and the authoritative boundary in [[processing-status]] rather than treating any nearby dried-tea derivative as applicable to all infusion materials.
 
 ## Relevant Pages
 
