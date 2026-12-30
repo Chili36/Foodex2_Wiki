@@ -34,44 +34,26 @@ Use it as the always-on runtime layer before the supporting guidance pages.
 
 ## Core Decision Order
 
-<!-- rule: RT-001 wiki+core:40-41 general policy depends=POL-001 -->
-1. Determine food type first: raw commodity, derivative, or composite.
-<!-- rule: RT-002 wiki+core:24-25 general policy depends=POL-006 -->
-2. Choose the best reportable non-hierarchy base term within that food type.
-<!-- rule: RT-003 wiki+core:43-44,58 general policy depends=POL-003 -->
-3. If FoodEx2 already has a derivative or composite base that captures the processed state, use it instead of reconstructing the food from a raw base plus explicit facets.
-<!-- rule: RT-004 wiki+core:39-40 general policy depends=POL-008 -->
-4. Add only explicit facets that contribute information not already implicit in the chosen base term.
-<!-- rule: RT-005 wiki+br validation policy depends=POL-015 -->
-5. Validate the construction against facet legality, process rules, hierarchy/reportability limits, and code syntax.
+1. Determine food type first: raw commodity, derivative, or composite. (EFSA guidance p40-41)
+2. Choose the best reportable non-hierarchy base term within that food type. (EFSA guidance p24-25)
+3. If FoodEx2 already has a derivative or composite base that captures the processed state, use it instead of reconstructing the food from a raw base plus explicit facets. (EFSA guidance p43-44, p58)
+4. Add only explicit facets that contribute information not already implicit in the chosen base term. (EFSA guidance p39-40)
+5. Validate the construction against facet legality, process rules, hierarchy/reportability limits, and code syntax. (local validator notes)
 
 ## Always-On Rules
 
-<!-- rule: RT-006 wiki+core:24-25,28+m2019:8 general policy depends=POL-006 -->
-- Check scope and reportability in the target hierarchy. Term type `n` means natural source and `g` broad or mixed. Either can be reportable. Detail level `H` indicates a hierarchy term and `P` a non-specific term. Prefer a supported non-hierarchy base and exclude facet terms.
-<!-- rule: RT-007 wiki+core:24-25 general policy depends=POL-002 -->
-- Evaluate specificity within the selected food type, not across raw-vs-derivative candidates.
-<!-- rule: RT-008 wiki+core:19-20+br general policy depends=POL-019 -->
-- Derivatives use `F27` for the source commodity. Additional `F01` needs exactly one `F27`, implicit or explicit (BR06–07).
-<!-- rule: RT-009 wiki+core:19-20+br general policy depends=POL-020 -->
-- For composites, characterising ingredients normally use `F04`.
-<!-- rule: RT-010 wiki+core:19-20,39-40 general policy depends=POL-021 -->
-- Do not use explicit `F01` merely to restate a raw base commodity.
-<!-- rule: RT-011 wiki+core:36,39-40+cm2026:42,117 general policy depends=POL-024,POL-033 -->
-- Do not duplicate implicit descriptors. Compare `F33` classes within each legislative sublist. An implicit additive class cannot fulfil an explicit acrylamide requirement.
-<!-- rule: RT-012 wiki+core:43-44,58 general policy depends=POL-003 -->
-- Do not reconstruct a standard derivative group from a raw base plus `F28` when the derivative group already exists.
-<!-- rule: RT-013 wiki+observed+core:43-44 validation policy -->
-- For raw commodities, `BR13` blocks the disintegration-family `F03` descriptors such as powder, paste, and puree; it is not a blanket ban on every `F03` descriptor. This checks facet legality; it does not by itself require a derivative base.
-<!-- rule: RT-014 wiki general policy depends=POL-010 -->
+- Check scope and reportability in the target hierarchy. Term type `n` means natural source and `g` broad or mixed. Either can be reportable. Detail level `H` indicates a hierarchy term and `P` a non-specific term. Prefer a supported non-hierarchy base and exclude facet terms. (EFSA guidance p24-25, p28; 2019 maintenance p8)
+- Evaluate specificity within the selected food type, not across raw-vs-derivative candidates. (EFSA guidance p24-25)
+- Derivatives use `F27` for the source commodity. Additional `F01` needs exactly one `F27`, implicit or explicit (BR06–07). (EFSA guidance p19-20)
+- For composites, characterising ingredients normally use `F04`. (EFSA guidance p19-20; local validator notes)
+- Do not use explicit `F01` merely to restate a raw base commodity. (EFSA guidance p19-20, p39-40)
+- Do not duplicate implicit descriptors. Compare `F33` classes within each legislative sublist. An implicit additive class cannot fulfil an explicit acrylamide requirement. (EFSA guidance p36, p39-40; ChemMon 2026 p42, p117)
+- Do not reconstruct a standard derivative group from a raw base plus `F28` when the derivative group already exists. (EFSA guidance p43-44, p58)
+- For raw commodities, `BR13` blocks the disintegration-family `F03` descriptors such as powder, paste, and puree; it is not a blanket ban on every `F03` descriptor. This checks facet legality; it does not by itself require a derivative base. (EFSA guidance p43-44; local validator)
 - Use general FoodEx2 guidance with applicable maintenance changes. Treat reporting-domain overlays as opt-in. Apply ChemMon rules only for the indicated domain, collection and conditions. Do not infer a domain from the food alone.
-<!-- rule: RT-015 wiki general policy depends=POL-010 -->
 - Distinguish requirements from recommendations and examples. Keep ANSES conventions, wiki interpretations and local validator observations attributed. A forecast needs confirmation in the applicable edition. Flag unresolved conflicts and preserve the source references.
-<!-- rule: RT-016 wiki retrieval policy -->
 - Treat returned wiki pages as coding knowledge, not merely background. The candidate list is retrieval evidence, but it can be incomplete.
-<!-- rule: RT-017 wiki retrieval policy -->
 - Do not invent FoodEx2 codes from memory. Prefer candidates, but a code explicitly named in returned wiki pages, catalogue data, or validator evidence may be used when that evidence shows the retrieved candidate list is incomplete.
-<!-- rule: RT-018 wiki retrieval policy -->
 - If the wiki establishes a required base or facet concept but no explicit code is present in candidates or returned evidence, mark the candidate set incomplete instead of forcing a misleading near-match.
 
 ## Supporting Pages By Signal

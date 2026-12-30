@@ -66,7 +66,7 @@ The doctor treats these as hard errors:
 - a non-prompt page category that unexpectedly produces prompt content
 - a graph orphan with no incoming or outgoing links
 - an unregistered accepted source, unexpected source hash or missing page source
-- on the three tagged policy files only: a broken statement link, a missing primary PDF locator or an untagged statement
+- on `policy-contract.md` only: a broken statement link, a missing primary PDF locator or an untagged statement
 
 Before accepting a revision, use [the publication review](docs/publication-monitor.md) to inspect active, historical and proposed changes separately, and search the wiki for citations of the changed source. Check the linked operational pages. Run the strict doctor again after editing, then `pytest -m content`: these checks read page wording, so a failure after an edit is a question for the maintainer, not an error. Recheck old findings and their resolution quotes before refreshing saved evidence. A current fingerprint only identifies the reviewed files.
 
