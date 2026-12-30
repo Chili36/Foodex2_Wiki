@@ -6,13 +6,16 @@ The project keeps immutable source documents separate from concise, linked topic
 
 ## Status: Beta
 
-The Markdown knowledge layer, maintenance checks, and three primary API surfaces are ready for integration testing and supervised production use:
+The Markdown knowledge layer, maintenance checks, and four ways of using the wiki through the API are ready for integration testing and supervised production use:
 
-| Endpoint | Use it for | Retrieval |
+| Endpoint | Use it for | Who chooses the pages |
 | --- | --- | --- |
-| `POST /wiki/ask` | A short, cited guidance brief | LLM page selection over curated wiki pages |
-| `POST /wiki/ask-rag` | The same answer shape with vector retrieval | Qdrant over curated wiki pages or raw sources |
-| `POST /wiki/context-pack` | Prompt-ready page evidence for a downstream model | LLM page selection plus deterministic coverage rules |
+| `GET /wiki/index`, then `GET /wiki/pages/{page_name}` | Reading the wiki as it is written: the index first, then the pages the case needs | The reader, from the index and the links on each page |
+| `POST /wiki/ask` | A short, cited guidance brief | The service: LLM page selection over curated wiki pages |
+| `POST /wiki/ask-rag` | The same answer shape with vector retrieval | The service: Qdrant over curated wiki pages or raw sources |
+| `POST /wiki/context-pack` | Prompt-ready page evidence for a downstream model | The service: LLM page selection plus deterministic coverage rules |
+
+Reading from the index is the way the wiki is meant to be used (see [Principles](#principles)). The other three are kept for callers with a fixed pipeline, and they answer from the same pages.
 
 The service provides guidance and evidence, not authoritative catalogue lookup or final validation. DMT and other downstream callers should keep candidate search, code construction, and validator checks in their own pipeline.
 
@@ -50,6 +53,8 @@ The history keeps both forms. Anyone who wants to see why per-statement tagging 
 ```mermaid
 flowchart LR
     S["EFSA sources and validator rules"] --> W["Curated Markdown wiki"]
+    W --> I["/wiki/index and /wiki/pages"]
+    I --> N["Reader or agent that chooses its own pages"]
     W --> A["/wiki/ask"]
     W --> C["/wiki/context-pack"]
     W --> Q["Derived Qdrant indexes"]
@@ -157,6 +162,10 @@ revision metadata, and the optional live check with model calls.
 
 ## Choosing an Endpoint
 
+Read the wiki directly when the reader, a person or an agent, can decide what it needs. `GET /wiki/index` returns `index.md`, which says what each page covers. `GET /wiki/pages/{page_name}` returns a whole page, and its `[[links]]` name the related pages. No model call is made and nothing is selected on the reader's behalf.
+
+The remaining endpoints select pages for the caller.
+
 Use `/wiki/ask` when a compact strategy brief should guide candidate search or downstream reasoning. It selects curated pages, synthesizes an answer, and returns direct citations.
 
 Use `/wiki/ask-rag` to compare vector retrieval with page selection. Set `retrieval_mode` to:
@@ -262,8 +271,8 @@ wiki_api/              FastAPI retrieval service
 evals/                 Reviewed evaluation datasets and methodology
 scripts/               Indexing, evaluation, and maintenance utilities
 reports/               Generated audit and evaluation output
-index.md               Human and selector-facing content catalogue
-RUNTIME_RULES.md       Compact prompt-facing rules
+index.md               Content catalogue: where a reader starts
+RUNTIME_RULES.md       Compact summary of the decision order and common rules
 log.md                 Chronological knowledge-base changes
 ```
 
