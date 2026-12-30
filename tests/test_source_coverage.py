@@ -132,19 +132,30 @@ def test_root_page_finding_points_to_the_actual_file(corpus):
     assert "file=RUNTIME_RULES.md" in rendered
 
 
-@pytest.mark.parametrize("change", ["source", "wiki", "removed_source", "added_page"])
-def test_changes_suppress_old_gap_claims_and_emit_one_stale_notice(corpus, change):
+@pytest.mark.parametrize("change", ["wiki", "added_page"])
+def test_editing_or_adding_a_page_raises_no_finding(corpus, change):
+    """A person edits the wiki in plain Markdown. That must never fail a check."""
+    store, source, data = corpus
+    save(store, data)
+    if change == "wiki":
+        store.page = replace(store.page, content="The gap may now be fixed.")
+    else:
+        old_page = store.page
+        store.catalog = lambda: [old_page, replace(old_page, name="new-topic.md")]
+    report = audit_source_coverage(store)
+    assert report["audit_status"] == "stale"
+    assert report["changed_pages"]
+    assert report["findings"] == []
+
+
+@pytest.mark.parametrize("change", ["source", "removed_source"])
+def test_source_changes_suppress_old_gap_claims_and_emit_one_stale_notice(corpus, change):
     store, source, data = corpus
     save(store, data)
     if change == "source":
         source.write_text("New source edition")
-    elif change == "wiki":
-        store.page = replace(store.page, content="The gap may now be fixed.")
-    elif change == "removed_source":
-        source.unlink()
     else:
-        old_page = store.page
-        store.catalog = lambda: [old_page, replace(old_page, name="new-topic.md")]
+        source.unlink()
     report = audit_source_coverage(store)
     assert report["audit_status"] == "stale"
     assert len(report["findings"]) == 1
@@ -259,10 +270,10 @@ def test_prepare_is_explicit_and_does_not_invent_findings(
         prepare_review(tmp_path, source.parent / "review-output")
 
 
-def test_checked_in_semantic_audit_is_valid_and_current():
+def test_checked_in_semantic_audit_is_valid_for_the_current_sources():
     root = Path(__file__).resolve().parents[1]
     report = audit_source_coverage(WikiStore(root))
-    assert report["audit_status"] == "current"
+    assert report["changed_sources"] == []
     assert report["recorded_findings"]
     assert (root / report["report"]).is_file()
     assert all(finding["check"] == "source_coverage" for finding in report["findings"])
