@@ -38,7 +38,7 @@ The local validator `d363f6b` removes exact matches in the base's direct implici
 
 Duplicate facet instances are flagged. Single-cardinality facet groups allow only one explicit value: `F01`, `F02`, `F03`, `F07`, `F11`, `F22`, `F24`, `F26`, `F30`, `F32`, `F34`. (`BR25`; Compact JSON)
 
-`F33` is the facet where repetition is expected. `F33` has one descriptor per legislative sublist and may repeat across sublists when applicable. Check the reporting purpose separately from `BR25`. (EFSA guidance p36, Table 20)
+`F33` has one descriptor per legislative sublist and may repeat across sublists when applicable. Check the reporting purpose separately from `BR25`. (EFSA guidance p36, Table 20)
 
 For ChemMon 2026 acrylamide monitoring, an implicit additive class does not fulfil the explicit acrylamide class requirement. On potato crisps made from fresh potatoes, `A011L#F33.A169D` adds an acrylamide class distinct from implicit `F33.A0C1A` in MTX 17.2. (ChemMon 2026 p42, p117, CHEMON12)
 
