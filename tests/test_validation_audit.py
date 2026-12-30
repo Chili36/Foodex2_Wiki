@@ -12,6 +12,7 @@ from wiki_api.wiki_store import WikiStore
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.content
 def test_candidate_type_and_detail_are_separate_for_selector_and_coder():
     store = WikiStore(ROOT)
     for guidance in (

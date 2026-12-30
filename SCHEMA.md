@@ -212,7 +212,7 @@ Every guidance, validation, reporting and maintenance page is in this form. Do n
 
 Three files still carry `<!-- rule: ... -->` tags because the service reads them: `policy-contract.md`, `selection-policy.md` and `RUNTIME_RULES.md`. They are the exception, tracked in issue #110. Keep their existing tags when editing them; do not copy the pattern anywhere else.
 
-Tests that read the wording of a page are marked `content` and are not part of the default test run. Run `pytest -m content` after an edit as a review: a failure shows which earlier correction the edit touched, and the maintainer decides whether the page or the check is right.
+Tests are of two kinds. The default run checks the software and takes what it expects from the pages as they are written, so rewording a page cannot fail it. Tests that read the wording of a page are marked `content` and stay out of the default run. `pytest -m content` runs them as a review, and CI reports the result without failing: a failure shows which earlier correction an edit touched, and the maintainer decides whether the page or the check is right. A new test of the software must not quote page wording; use `tests/wiki_samples.py`.
 
 ## Statement Evidence
 

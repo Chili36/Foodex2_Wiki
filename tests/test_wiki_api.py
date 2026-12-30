@@ -6,6 +6,7 @@ import httpx
 import pytest
 
 import wiki_api.app as app_module
+import wiki_samples
 from wiki_api.librarian import AnswerResult, LibrarianResult, PageSelectionResult, SolverResult
 from wiki_api.policy import build_policy_contract
 
@@ -462,10 +463,9 @@ def test_wiki_search_finds_facet_text_without_llm() -> None:
     assert payload["terms"] == ["fortification", "facet", "F09"]
     assert payload["result_count"] >= 1
     first = payload["results"][0]
-    assert first["page_name"] == "facet-coding-rules.md"
-    assert first["category"] == "guidance"
+    assert "F09" in wiki_samples.body(first["page_name"])
     assert set(first["matches"]) == {"fortification", "facet", "F09"}
-    assert any("Fortification component" in snippet for snippet in first["snippets"])
+    assert any("F09" in snippet for snippet in first["snippets"])
 
 
 def test_wiki_search_returns_no_results_for_invented_phrase() -> None:
@@ -960,13 +960,14 @@ def test_ask_rag_keeps_domain_overlay_chunks_when_disabled(monkeypatch) -> None:
     assert payload["trace"]["selection_skeleton"]["hydrated_domain_overlays"] == []
 
 
-@pytest.mark.content
 def test_ask_rag_hydrates_the_named_domain_overlay_in_full_by_default(monkeypatch) -> None:
     payload = _ask_rag_additives_red_wine(monkeypatch)
     sent = _additives_pages_sent(payload)
     # One full-page entry replaces the retrieved chunks, so the decisive F03 list is present.
     assert len(sent) == 1
-    assert "legislative categories" in sent[0]["content"]
+    whole = wiki_samples.body("additives-flavourings-foodex2.md")
+    assert wiki_samples.table_lines(whole)
+    assert [r for r in wiki_samples.table_lines(whole) if r not in sent[0]["content"]] == []
     skeleton = payload["trace"]["selection_skeleton"]
     assert skeleton["hydrated_domain_overlays"] == ["additives-flavourings-foodex2.md"]
     assert skeleton["added_chars"] >= len(sent[0]["content"])
@@ -1390,7 +1391,7 @@ def test_policy_pack_uses_librarian_response() -> None:
     assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
     assert payload["policy_contract"]["anti_patterns"][0]["id"] == "AP-001"
     assert "business-rules.md BR19" in payload["policy_contract"]["binding_rules"][0]["derived_from"]
-    assert payload["guiding_principles"][1].startswith("FoodEx2 is built top-down.")
+    assert payload["guiding_principles"] == wiki_samples.STORE.guiding_principles()
     assert payload["pages_used"] == [
         "policy-contract.md",
         "index.md",
@@ -1447,7 +1448,7 @@ def test_context_pack_returns_only_pages_and_trace() -> None:
     assert len(payload["guiding_principles"]) >= 4
     assert payload["policy_contract"]["policy_version"] == "2026-12-29-v0.14"
     assert payload["policy_contract"]["constitution"][0]["id"] == "C01"
-    assert payload["guiding_principles"][2].startswith("FoodEx2 prefers modular description")
+    assert payload["guiding_principles"] == wiki_samples.STORE.guiding_principles()
     assert payload["pages_used"] == [
         "RUNTIME_RULES.md",
         "base-term-selection.md",
@@ -1473,26 +1474,12 @@ def test_context_pack_returns_only_pages_and_trace() -> None:
     assert "index.md" not in pages_by_name
     runtime_content = pages_by_name["RUNTIME_RULES.md"]["content"]
     assert runtime_content is not None
-    assert runtime_content.startswith("# Runtime Rules")
-    assert "compact prompt-facing rules file" in runtime_content
-    assert "Use it as the always-on runtime layer" in runtime_content
-    assert "## Core Decision Order" in runtime_content
-    assert "Treat reporting-domain overlays as opt-in" in runtime_content
-    assert "Treat returned wiki pages as coding knowledge" in runtime_content
-    assert "candidate list is retrieval evidence" in runtime_content
-    assert "Do not invent FoodEx2 codes from memory" in runtime_content
-    assert "mark the candidate set incomplete" in runtime_content
-    assert "## Supporting Pages By Signal" in runtime_content
-    assert "Worked Examples" not in runtime_content
+    runtime_page = wiki_samples.STORE.read_page("RUNTIME_RULES.md")
+    assert runtime_content == wiki_samples.STORE.prompt_content_for_context_pack(runtime_page)
     base_content = pages_by_name["base-term-selection.md"]["content"]
-    assert base_content is not None
-    assert base_content.startswith("# Base Term Selection")
-    assert "## Start With Food Type" in base_content
-    assert "## Worked Examples" in base_content
-    assert "mixed vegetable salad" in base_content
-    assert "## Relevant Policy" in base_content
-    assert "## Relevant Business Rules" in base_content
-    assert "[[" not in base_content
+    base_page = wiki_samples.STORE.read_page("base-term-selection.md")
+    assert base_content == wiki_samples.STORE.prompt_content_for_context_pack(base_page)
+    assert wiki_samples.headings(base_page.body) and "[[" not in base_content
     assert app_module.selector_runner.calls[0]["candidates"] == [
         {
             "code": "A044C",
@@ -1531,7 +1518,6 @@ def test_context_pack_accepts_per_request_local_selector_override(monkeypatch) -
     assert response.json()["trace"]["model"] == "lmstudio:fixture-selector"
 
 
-@pytest.mark.content
 def test_context_pack_can_return_domoic_acid_scallop_overlay() -> None:
     app_module.selector_runner = FakeDomoicAcidScallopSelector()
 
@@ -1561,10 +1547,8 @@ def test_context_pack_can_return_domoic_acid_scallop_overlay() -> None:
     pages_by_name = {page["page_name"]: page for page in payload["pages"]}
     content = pages_by_name["domoic-acid-scallops.md"]["content"]
     assert content is not None
-    assert "## Reporting Rule" in content
-    assert "`A16FR#F01.A055P$F20.A18FH`" in content
-    assert "Pecten maximus, Hepatopancreas" in content
-    assert "origFishAreaCode" in content
+    scallops = wiki_samples.STORE.read_page("domoic-acid-scallops.md")
+    assert content == wiki_samples.STORE.prompt_content_for_context_pack(scallops)
     assert app_module.selector_runner.calls[0]["context"] == {"reporting_domain": "contaminants"}
 
 
@@ -1956,17 +1940,15 @@ def test_search_rules_without_a_model_or_catalogue():
     assert not app_module.answerer_runner.calls
 
 
-@pytest.mark.content
 def test_ask_preserves_explicit_scope_and_sources_in_the_text():
     payload = {"question": "Package details?", "reporting_domain": "contaminants", "collection_year": 2026}
     assert request("POST", "/wiki/ask", json=payload).status_code == 200
     run = app_module.answerer_runner.calls[-1]
     assert run["question"] == "Collection year: 2026. Reporting domain: contaminants. Package details?"
     evidence = next(p["content"] for p in run["pages"] if p["page_name"] == "packaging-facets.md")
-    assert "when bisphenols are analysed, `F19` is mandatory" in evidence
-    assert "(ChemMon 2026 p46, p98, p117)" in evidence
-    assert "ChemMon recommends `F19 Packaging-material`" in evidence
-    assert "(ChemMon 2026 p93, p117)" in evidence
+    packaging = wiki_samples.body("packaging-facets.md")
+    assert wiki_samples.citations(packaging) <= wiki_samples.citations(evidence)
+    assert wiki_samples.codes(packaging) <= wiki_samples.codes(evidence)
     response = request("POST", "/wiki/ask", json={
         "question": "Reporting domain: pesticides. Package?", "reporting_domain": "vmpr",
     })

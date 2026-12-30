@@ -15,6 +15,7 @@ from wiki_api.wiki_store import WikiStore
 ROOT = Path(__file__).resolve().parents[1]
 DEFS, RECORDS = rules.read_register(ROOT)
 STORE = WikiStore(ROOT)
+from wiki_samples import citations  # noqa: E402
 
 
 def test_all_accepted_sources_and_rule_locations_match():
@@ -41,23 +42,15 @@ def test_all_accepted_sources_and_rule_locations_match():
                 ]
 
 
-@pytest.mark.content
 def test_a_prose_page_keeps_its_sources_and_a_tagged_page_its_labels():
-    page = STORE.read_page("chemical-monitoring-foodex2.md")
-    for content in [
-        STORE.clean_content_for_model(page),
-        STORE.prompt_content_for_context_pack(page),
-    ]:
-        line = next(s for s in content.splitlines() if "not yet declared" in s)
-        assert "ChemMon 2025 p33; ChemMon 2026 p32" in line
-        assert "<!--" not in content and " · " not in content
-    page = STORE.read_page("contaminants-foodex2.md")
-    content = STORE.prompt_content_for_context_pack(page)
-    warning = next(s for s in content.splitlines() if "CHEMON90_a is a warning" in s)
-    assert "2026" in warning and "ChemMon 2026 p41, p137" in warning
-    assert "Historical forecast for CHEMON90_a in the 2025 edition" in content
-    assert "awaits confirmation" in content
-    assert "Wiki interpretation, not EFSA text" in content
+    for name in ("chemical-monitoring-foodex2.md", "contaminants-foodex2.md"):
+        page = STORE.read_page(name)
+        for content in [
+            STORE.clean_content_for_model(page),
+            STORE.prompt_content_for_context_pack(page),
+        ]:
+            assert citations(page.body) and citations(page.body) <= citations(content)
+            assert "<!--" not in content and " · " not in content
     # A page that still carries tags shows them as short labels.
     page = STORE.read_page("policy-contract.md")
     content = STORE.prompt_content_for_context_pack(page)
