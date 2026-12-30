@@ -7,7 +7,7 @@ import pytest
 
 import wiki_api.app as app_module
 import wiki_samples
-from wiki_api.librarian import AnswerResult, LibrarianResult, PageSelectionResult, SolverResult
+from wiki_api.librarian import AnswerResult, LibrarianResult, PageSelectionResult
 from wiki_api.policy import build_policy_contract
 
 
@@ -110,74 +110,6 @@ class FakeLibrarian:
         )
 
 
-class FakeSolver:
-    def __init__(self) -> None:
-        self.model = "fake-claude-solver"
-        self.calls: list[dict[str, object]] = []
-
-    def run(self, payload: dict[str, object]) -> SolverResult:
-        self.calls.append(payload)
-        return SolverResult(
-            data={
-                "selectedCode": "A044C",
-                "selectedName": "Tomato-containing cooked sauces",
-                "selectedTermType": "s",
-                "constructedCode": "A044C#F04.A00VV$F04.A00GZ$F18.A07NN$F19.A07PF",
-                "reasoning": "Selected the composite tomato sauce term and added basil, garlic, jar, and glass as explicit refinements.",
-                "implicitFacets": [
-                    {"facetType": "F04", "facetCode": "A0DMX", "facetMeaning": "Tomatoes"}
-                ],
-                "suggestedExplicitFacets": [
-                    {"facetType": "F04", "facetCode": "A00VV", "facetMeaning": "Basil"},
-                    {"facetType": "F04", "facetCode": "A00GZ", "facetMeaning": "Garlic"},
-                    {"facetType": "F18", "facetCode": "A07NN", "facetMeaning": "Jar"},
-                    {"facetType": "F19", "facetCode": "A07PF", "facetMeaning": "Glass"},
-                ],
-                "validationCheck": {
-                    "passes": True,
-                    "rulesConsulted": ["BR03", "BR04"],
-                    "warnings": [],
-                },
-                "alternativeCodes": [
-                    {
-                        "code": "A044P",
-                        "name": "Tomato ketchup and related sauces",
-                        "reason": "Tomato sauce family fit, but weaker than cooked sauces.",
-                    }
-                ],
-                "confidence": 0.95,
-                "regulatoryNotes": "Carry the base-term monitoring flags unchanged.",
-            },
-            token_summary={
-                "model": "fake-claude-solver",
-                "calls": 1,
-                "input_tokens": 300,
-                "output_tokens": 120,
-                "cache_creation_input_tokens": 0,
-                "cache_read_input_tokens": 0,
-                "total_tracked_tokens": 420,
-                "per_call": [
-                    {
-                        "stop_reason": "end_turn",
-                        "input_tokens": 300,
-                        "output_tokens": 120,
-                        "cache_creation_input_tokens": 0,
-                        "cache_read_input_tokens": 0,
-                        "total_tracked_tokens": 420,
-                    }
-                ],
-            },
-            timing_summary={
-                "calls": 1,
-                "llm_time_ms": 910,
-                "solver_wall_time_ms": 950,
-                "per_call": [
-                    {"call_number": 1, "duration_ms": 910, "stop_reason": "end_turn"},
-                ],
-            },
-        )
-
-
 class FakeAnswerer:
     def __init__(self) -> None:
         self.model = "fake-claude-answerer"
@@ -226,14 +158,6 @@ class FakeBadAnswerer:
 
     def run(self, *, question: str, pages: list[dict[str, object]]) -> AnswerResult:
         raise ValueError("Could not extract JSON object from answerer response")
-
-
-class FakeBadSolver:
-    def __init__(self) -> None:
-        self.model = "fake-claude-solver"
-
-    def run(self, payload: dict[str, object]) -> SolverResult:
-        raise ValueError("Could not extract JSON object from solver response")
 
 
 class FakeSelector:
@@ -343,7 +267,6 @@ def setup_function() -> None:
     app_module.librarian_runner = FakeLibrarian()
     app_module.selector_runner = FakeSelector()
     app_module.ask_selector_runner = FakeSelector()
-    app_module.solver_runner = FakeSolver()
     app_module.answerer_runner = FakeAnswerer()
 
 
@@ -1671,42 +1594,7 @@ def test_policy_pack_page_content_is_model_cleaned() -> None:
     assert not content.startswith("---")
 
 
-def test_solve_returns_final_code_and_stage_traces() -> None:
-    response = request(
-        "POST",
-        "/wiki/solve",
-        json={
-            "search_term": "Tomato basil and garlic sauce in a glass jar",
-            "deconstructed_query": {
-                "raw_query": "Tomato basil and garlic sauce in a glass jar",
-            },
-            "candidates": [
-                {"code": "A044C", "name": "Tomato-containing cooked sauces", "termType": "s"},
-                {"code": "A00VV", "name": "Basil", "termType": "r"},
-                {"code": "A00GZ", "name": "Garlic", "termType": "r"},
-                {"code": "A07NN", "name": "Jar", "termType": "f"},
-                {"code": "A07PF", "name": "Glass", "termType": "f"},
-            ],
-            "context": {},
-        },
-    )
-    assert response.status_code == 200
-    payload = response.json()
-    assert payload["policy_contract"]["policy_version"] == "2026-12-29-v0.14"
-    assert payload["solution"]["constructedCode"] == "A044C#F04.A00VV$F04.A00GZ$F18.A07NN$F19.A07PF"
-    assert payload["solution"]["validationCheck"]["passes"] is True
-    assert payload["solution"]["confidence"] == 5
-    assert payload["trace"]["selection_method"] == "service-owned llm librarian + solver"
-    assert payload["trace"]["retrieval"]["model"] == "fake-claude"
-    assert payload["trace"]["solver"]["model"] == "fake-claude-solver"
-    assert payload["trace"]["total"]["total_llm_calls"] == 3
-    assert payload["trace"]["total"]["total_tracked_tokens"] == 620
-    assert len(payload["guiding_principles"]) >= 4
-    assert app_module.solver_runner.calls[0]["policy_contract"]["constitution"][0]["id"] == "C01"
-    assert app_module.solver_runner.calls[0]["policy_contract"]["binding_rules"][0]["id"] == "R-DERIV-001"
-
-
-@pytest.mark.parametrize("endpoint", ["context-pack", "policy-pack", "solve"])
+@pytest.mark.parametrize("endpoint", ["context-pack", "policy-pack"])
 def test_structured_policy_preserves_br13_reassessment_boundary(endpoint) -> None:
     """Check actual consumer evidence, not the canned model stubs' decisions."""
     response = request(
@@ -1742,50 +1630,6 @@ def test_structured_policy_preserves_br13_reassessment_boundary(endpoint) -> Non
     assert rules["R-DERIV-001"]["when"] == "food_type=derivative and derivative_base_exists=true"
     assert rules["R-DERIV-001"]["must"].startswith("select the derivative base")
 
-    if endpoint == "solve":
-        delivered = app_module.solver_runner.calls[0]
-        assert delivered["policy_contract"] == contract
-        policy_page = next(page for page in delivered["pages"] if page["page_name"] == "policy-contract.md")
-        assert rule["must_not"] in policy_page["content"]
-        assert "choose the appropriate derivative base instead" not in policy_page["content"]
-
-
-def test_solve_requires_candidates() -> None:
-    response = request(
-        "POST",
-        "/wiki/solve",
-        json={
-            "search_term": "orange nectar",
-            "deconstructed_query": {},
-            "candidates": [],
-            "context": {},
-        },
-    )
-    assert response.status_code == 400
-    assert response.json()["detail"] == "solve requires a non-empty candidates list"
-
-
-def test_solve_returns_503_for_malformed_solver_output() -> None:
-    app_module.solver_runner = FakeBadSolver()
-
-    response = request(
-        "POST",
-        "/wiki/solve",
-        json={
-            "search_term": "Tomato basil and garlic sauce in a glass jar",
-            "deconstructed_query": {
-                "raw_query": "Tomato basil and garlic sauce in a glass jar",
-            },
-            "candidates": [
-                {"code": "A044C", "name": "Tomato-containing cooked sauces", "termType": "s"},
-            ],
-            "context": {},
-        },
-    )
-
-    assert response.status_code == 503
-    assert response.json()["detail"] == "Could not extract JSON object from solver response"
-
 
 def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     response = request("GET", "/openapi.json")
@@ -1795,7 +1639,6 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     context_props = payload["components"]["schemas"]["ContextPackRequest"]["properties"]
     ask_props = payload["components"]["schemas"]["AskRequest"]["properties"]
     policy_props = payload["components"]["schemas"]["PolicyPackRequest"]["properties"]
-    solve_props = payload["components"]["schemas"]["SolveRequest"]["properties"]
     trimmed_props = payload["components"]["schemas"]["CandidateTrimmed"]["properties"]
     solve_candidate_props = payload["components"]["schemas"]["SolveCandidate"]["properties"]
 
@@ -1803,14 +1646,12 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     assert "candidates_trimmed" not in context_props
     assert "candidates_trimmed" in policy_props
     assert "candidate_hints" not in policy_props
-    assert "candidates" in solve_props
     assert "coverageText" in trimmed_props
     assert "scopeNote" not in trimmed_props
     assert "coverageText" in solve_candidate_props
     assert "scopeNote" not in solve_candidate_props
     assert "policy_contract" in payload["components"]["schemas"]["ContextPackResponse"]["properties"]
     assert "policy_contract" in payload["components"]["schemas"]["PolicyPackResponse"]["properties"]
-    assert "policy_contract" in payload["components"]["schemas"]["SolveResponse"]["properties"]
     assert "/wiki/ask" in payload["paths"]
     assert "/wiki/ask/select-pages" in payload["paths"]
     assert "/wiki/ask-rag" in payload["paths"]
@@ -1821,7 +1662,6 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
 
     context_description = payload["paths"]["/wiki/context-pack"]["post"]["description"]
     policy_description = payload["paths"]["/wiki/policy-pack"]["post"]["description"]
-    solve_description = payload["paths"]["/wiki/solve"]["post"]["description"]
 
     assert "`candidate_hints`" in context_description
     for props, minimum in ((context_props, 4), (ask_props, 1)):
@@ -1836,7 +1676,6 @@ def test_openapi_exposes_endpoint_specific_candidate_contracts() -> None:
     assert "`candidates_trimmed`" in policy_description
     assert "`coverageText`" in policy_description
     assert "`scopeNote`" not in policy_description
-    assert "`candidates`" in solve_description
 
 
 def test_policy_contract_is_loaded_from_markdown_source() -> None:
@@ -1988,3 +1827,13 @@ def test_viewer_can_read_source_labels_without_changing_raw_markdown() -> None:
     assert "<!-- rule: POL-033" in raw
     assert "[POL-033 · Wiki" in rendered
     assert "<!--" not in rendered
+
+
+def test_solve_endpoint_is_gone() -> None:
+    """The wiki explains; the caller decides the code (#119)."""
+    response = request("POST", "/wiki/solve", json={"search_term": "x", "candidates": []})
+    assert response.status_code == 404
+    schema = request("GET", "/openapi.json").json()
+    assert "/wiki/solve" not in schema["paths"]
+    assert not [name for name in schema["components"]["schemas"] if name.startswith("Solve") and name != "SolveCandidate"]
+    assert not hasattr(app_module, "solver_runner")

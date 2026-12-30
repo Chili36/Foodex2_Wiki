@@ -11,7 +11,6 @@ import wiki_api.librarian as librarian_module
 from wiki_api.librarian import (
     ANSWERER_OUTPUT_SCHEMA,
     AnthropicFoodEx2Answerer,
-    AnthropicFoodEx2Solver,
     AnthropicWikiLibrarian,
     AnthropicWikiPageSelector,
     JsonWikiPageSelector,
@@ -877,28 +876,6 @@ def test_domoic_acid_scallops_lookup_is_prompt_ready() -> None:
     }.items() <= rows[34].items()
 
 
-def test_solver_prefers_solver_model_env(monkeypatch) -> None:
-    monkeypatch.setenv("WIKI_LIBRARIAN_MODEL", "shared-model")
-    monkeypatch.setenv("WIKI_POLICY_MODEL", "policy-model")
-    monkeypatch.setenv("WIKI_SOLVER_MODEL", "solver-model")
-    client = FakeAnthropicClient([])
-
-    solver = AnthropicFoodEx2Solver(client=client)
-
-    assert solver.model == "solver-model"
-
-
-def test_solver_does_not_inherit_policy_model_env(monkeypatch) -> None:
-    monkeypatch.setenv("WIKI_LIBRARIAN_MODEL", "shared-model")
-    monkeypatch.setenv("WIKI_POLICY_MODEL", "policy-model")
-    monkeypatch.delenv("WIKI_SOLVER_MODEL", raising=False)
-    client = FakeAnthropicClient([])
-
-    solver = AnthropicFoodEx2Solver(client=client)
-
-    assert solver.model == "shared-model"
-
-
 def test_unbudgeted_selector_keeps_all_requested_pages() -> None:
     store = _store()
     names = [line.removeprefix("- ").split(" — ", 1)[0]
@@ -926,7 +903,7 @@ def test_repeated_unreadable_pages_cannot_cause_unbounded_policy_calls() -> None
     assert "at most 17 wiki pages" in client.messages.calls[0]["system"]
 
 
-def test_unfinished_tool_calls_and_solver_responses_are_rejected() -> None:
+def test_unfinished_tool_calls_are_rejected() -> None:
     import pytest
 
     unfinished = _response(
@@ -937,6 +914,3 @@ def test_unfinished_tool_calls_and_solver_responses_are_rejected() -> None:
         client = FakeAnthropicClient([unfinished])
         with pytest.raises(RuntimeError, match="Incomplete model response"):
             cls(store=_store(), client=client).run({})
-    unfinished["content"] = [{"type": "text", "text": "{}"}]
-    with pytest.raises(RuntimeError, match="Incomplete model response"):
-        AnthropicFoodEx2Solver(client=FakeAnthropicClient([unfinished])).run({})

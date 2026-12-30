@@ -16,7 +16,7 @@ The Markdown knowledge layer, maintenance checks, and three primary API surfaces
 
 The service provides guidance and evidence, not authoritative catalogue lookup or final validation. DMT and other downstream callers should keep candidate search, code construction, and validator checks in their own pipeline.
 
-`/wiki/policy-pack` and `/wiki/solve` remain experimental solver-style surfaces.
+`/wiki/policy-pack` remains an experimental surface. The service does not construct final codes: `/wiki/solve` was removed in API version 0.3.0.
 
 ## Architecture
 
@@ -224,7 +224,7 @@ WIKI_LMSTUDIO_BASE_URL=http://127.0.0.1:1234/v1
 WIKI_LMSTUDIO_MODEL=your-local-model-id
 ```
 
-When this provider is enabled, the local model replaces endpoint-specific hosted model defaults. Page-selection and solver-style flows require reliable tool calling.
+When this provider is enabled, the local model replaces endpoint-specific hosted model defaults. Page-selection and policy-pack flows require reliable tool calling.
 
 ## Repository Layout
 

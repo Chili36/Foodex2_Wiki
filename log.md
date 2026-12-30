@@ -5,6 +5,12 @@ last_updated: "2026-12-30"
 
 # Log
 
+## [2026-12-30] maintenance | The solve endpoint is removed (#119)
+
+- `POST /wiki/solve`, its solver model role and `WIKI_SOLVER_MODEL` are removed. The wiki explains and the caller decides the code.
+- This is a breaking change for any caller of that endpoint; the API version goes from 0.2.0 to 0.3.0.
+- `/wiki/context-pack`, `/wiki/policy-pack`, `/wiki/ask` and `/wiki/ask-rag` are unchanged, including the policy contract in their responses.
+
 ## [2026-12-30] maintenance | Runtime rules and selection policy no longer tagged (#110)
 
 - `RUNTIME_RULES.md` and `selection-policy.md` lose their statement tags. No statement was reworded.
