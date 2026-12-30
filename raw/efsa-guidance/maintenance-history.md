@@ -16,22 +16,19 @@ related:
   - "[[maintenance-2015]]"
   - "[[maintenance-2024]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-28"
+last_updated: "2026-12-30"
 ---
 
 # Maintenance History
 
-<!-- Source: annual maintenance reports 2015-2025, summary sections -->
 ## Why It Matters
 
-<!-- rule: MA-001 wiki history interpretation status=historical -->
-- FoodEx2 did not freeze in 2015. It has been maintained every year since revision 2, with changes to terms, hierarchies, implicit facets, reportability, and regulatory mappings. (Maintenance reports 2015-2025 summaries)
-<!-- rule: MA-002 wiki history interpretation status=historical -->
-- The maintenance reports are part of the coding knowledge base, not peripheral documentation. They explain how the catalogue evolved between MTX releases. (Maintenance reports 2015-2025 summaries)
+FoodEx2 did not freeze in 2015. It has been maintained every year since revision 2, with changes to terms, hierarchies, implicit facets, reportability, and regulatory mappings. The maintenance reports are part of the coding knowledge base, not peripheral documentation. They explain how the catalogue evolved between MTX releases. (Maintenance reports 2015-2025 summaries)
 
 ## Timeline
 
-<!-- rule: MA-003 m2015:3+m2016-2018:3+m2019:3+m2020:3+m2021:3+m2022:3+m2023:3+m2024:3+m2025:3 history change status=historical -->
+The table gives the headline of each maintenance window; each year has its own page with the changes that affect coding. (Maintenance reports 2015-2025, p3 of each)
+
 | Maintenance window | Notable changes |
 | --- | --- |
 | 2015 | 271 new terms; tea/herbal infusion sections aligned and refined. |
@@ -44,20 +41,16 @@ last_updated: "2026-12-28"
 | 2024 | 1,094 additions in the summary, 1,112 in the conclusion. See [[maintenance-2024]]. VetDrugRes hierarchy overhaul; new F33 category for VMPR reporting. |
 | 2025 | 79 new terms; 358 revised scope notes; bird/mammal taxonomy, EU FCDB cooking/diet descriptors, additive mapping and five hierarchy-specific dismissals; MTX 16.1-16.3 through MTX 17.0. |
 
-<!-- rule: MA-004 m2025:3-6 history change status=historical -->
 Maintenance year and publication year differ: [[maintenance-2025]] was published in April 2026 and covers the January 2026 MTX 17.0 major release. (2025 maintenance p3-6)
 
 ## Read These Pages With
 
-- [[foodex2-overview]] for the stable logic of revision 2.
-- The year pages below for changes that may affect real coding, reporting, or mapping behavior after 2015.
+Read [[foodex2-overview]] for the stable logic of revision 2, and the year pages for changes that may affect real coding, reporting, or mapping behavior after 2015.
 
 ## Relevant Policy
 
-- [[policy-contract]] `C05` applies directly: maintenance pages provide historical context, but historical states do not override current higher-priority policy rules.
-- [[policy-contract]] `C09` matters here as well: use the maintenance trail to understand current scope, reportability, and catalogue fit before selecting a candidate.
+[[policy-contract]] `C05` applies directly: maintenance pages provide historical context, but historical states do not override current higher-priority policy rules. [[policy-contract]] `C09` matters here as well: use the maintenance trail to understand current scope, reportability, and catalogue fit before selecting a candidate.
 
 ## Relevant Business Rules
 
-- No single `BRxx` rule governs this historical overview page by itself.
-- Use [[business-rules]] when a maintenance change affects reportability, deprecation, dismissal, hierarchy use, or facet applicability, especially `BR08`, `BR20`, `BR21`, `BR23`, and `BR24`.
+No single `BRxx` rule governs this historical overview page by itself. Use [[business-rules]] when a maintenance change affects reportability, deprecation, dismissal, hierarchy use, or facet applicability, especially `BR08`, `BR20`, `BR21`, `BR23`, and `BR24`.
