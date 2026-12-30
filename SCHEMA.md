@@ -202,6 +202,14 @@ The doctor (`wiki_api/doctor.py`, check `selection_metadata`) fails any prompt-f
 
 Use `mixed` for several kinds of evidence, `authoritative_rule` for a formal rule source, `expert_guidance` for supporting guidance, `local_policy` for project choices and `diagnostic` for observations. A page tier cannot make every sentence on a page binding.
 
+## Pages Are Prose
+
+The wiki is a wiki, not a ruleset. A page is condensed knowledge: connected explanation with the reasons and examples that let a reader work out a case the page never mentions, much as the source documents are written. Put the source in the sentence, for example `(EFSA guidance p39-40)`.
+
+A person must be able to open any page, change or add a sentence in plain Markdown, and save it. Tooling serves the text. A check that forces writing into separately tagged statements, or that fails on a plain edit, is a defect in the tooling.
+
+`implicit-vs-explicit-facets.md` is the first page in this form. A page that carries no statement tags is outside the rule register. The remaining pages still follow Statement Evidence below until they are rewritten; see issue #110.
+
 ## Statement Evidence
 
 Follow [the rule register](docs/rule-register.md) on every guidance, validation, reporting, maintenance and runtime page. Keep one stable identifier per authored statement, with source, location, scope and type. Cite physical PDF pages. Split a recommendation from an obligation and a local inference from its evidence. Keep comparison rows and the conditions of a numbered business rule together where they have one basis. Keep page sources in sync with all cited files.

@@ -134,7 +134,7 @@ Use this table to map an explicit descriptor candidate to the correct `Fxx` fami
 - MTX 17.2 marks `F33` repeatable but its additives scope note describes one descriptor. Check the collection-specific requirement.
 <!-- rule: FAC-026 cm2026:137 vmpr check severity=warning topic=F33 -->
 - ChemMon `CHEMON91` checks for a single VMPR class under `A1ANN`. See [[domain-specific-validation]]. (ChemMon 2026 p137)
-<!-- rule: FAC-042 cm2026:42,91,117 contaminants requirement severity=error topic=F33 depends=IMP-011 -->
+<!-- rule: FAC-042 cm2026:42,91,117 contaminants requirement severity=error topic=F33 -->
 - For ChemMon acrylamide monitoring, an implicit FA class cannot supply the explicit AC class required by `CHEMON12`. See [[implicit-vs-explicit-facets]]. (ChemMon 2026 p42, p91, p117)
 
 <!-- Source: EFSA Supporting Publications - 2015 -  - The food classification and description system FoodEx 2  revision 2.pdf p40, p47-48; EFSA Supporting Publications - 2026 -  - Chemical monitoring reporting guidance  2026 data collection.pdf p33-36 -->

@@ -200,3 +200,14 @@ def test_doctor_surfaces_review_queue_separately_from_earlier_findings():
     assert "OCC-024" in summary["pending"]
     assert "OCC-023" not in summary["pending"]
     assert "active conflicts" in _render_text(report)
+
+
+def test_a_page_written_as_plain_prose_needs_no_tags():
+    prose = "# Page\n\n## Section\n\nA paragraph a person wrote. (EFSA guidance p20)\n\nAnother one.\n"
+    assert rules.register({"prose.md": prose}, DEFS) == []
+
+
+def test_a_tagged_page_still_reports_an_untagged_statement():
+    text = "## Checks\n<!-- rule: T1 core:46 general guidance -->\n- A rule.\n\n- Untagged.\n"
+    with pytest.raises(ValueError):
+        rules.register({"demo.md": text}, DEFS)

@@ -1,9 +1,15 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-29"
+last_updated: "2026-12-30"
 ---
 
 # Log
+
+## [2026-12-30] maintenance | First page rewritten as prose (#110)
+
+- `implicit-vs-explicit-facets.md` is now connected explanation without statement tags. Every identifier, link and citation of the old page is kept; two citations came from the removed tags and one link now points at `missing-terms-and-generic-fallback.md`.
+- `SCHEMA.md` states the principle: a wiki page is prose a person can edit. The rule register skips a page that carries no tags, so its 14 statements left the register (752 to 738).
+- The stale-audit check still fails after any page edit. Removing that gate is tracked in #110.
 
 ## [2026-12-29] maintenance | Split three overgrown pages into single-topic pages (#103)
 

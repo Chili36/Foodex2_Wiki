@@ -88,7 +88,7 @@ ANSES examples routinely include `F26.A07XE` (Other). Follow the EFSA condition 
 
 <!-- rule: AN-030 m2020:11+anses:48 general guidance topic=F26 -->
 - For a missing raw base term, narrow a suitable generic base with `F01` when possible. Omit Other if the source specifies the food. (ANSES guidance p48, 2020 maintenance p11)
-<!-- rule: AN-031 wiki+anses:49-50+core:49+m2020:11+br validation conflict topic=F01 depends=IMP-010 -->
+<!-- rule: AN-031 wiki+anses:49-50+core:49+m2020:11+br validation conflict topic=F01 -->
 - For a missing derivative, use the nearest suitable derivative and specify the source commodity with `F27` if possible. ANSES allows an exceptional `F01` fallback, but the local validator requires a single resolved `F27` for this construction (`BR06`, `BR07`). See [[implicit-vs-explicit-facets]]. (ANSES guidance p49-50, 2020 maintenance p11)
 <!-- rule: AN-032 m2020:11+anses:51 general guidance topic=F26 -->
 - For a missing composite, use similarity of use, meal position and expected main ingredients. Specify characterising ingredients with `F04` and omit Other when that identifies the food. (ANSES guidance p51, 2020 maintenance p11)
