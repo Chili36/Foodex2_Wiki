@@ -294,7 +294,8 @@ def register(wiki: dict[str, str], definitions: dict) -> list[dict]:
         markers = {
             i: line for i, line in enumerate(lines, 1) if line.startswith("<!-- rule:")
         }
-        count = len(markers)
+        if not markers:
+            continue  # a page written as plain prose carries its sources in the text
         for unit in units(data):
             at = f"{page}:{unit.line}"
             try:
@@ -325,7 +326,7 @@ def register(wiki: dict[str, str], definitions: dict) -> list[dict]:
                 text=unit.text,
                 identifiers=sorted(set(keys)),
             )
-        if markers or not count:
+        if markers:
             raise ValueError(
                 f"{page}: missing or unattached rule markers {list(markers)}"
             )

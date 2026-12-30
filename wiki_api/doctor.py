@@ -769,7 +769,12 @@ def _render_text(report: DoctorReport) -> str:
             f"Source coverage: {coverage['source_count']} source(s), "
             f"{coverage['topic_page_count']} topic page(s), {coverage['topic_word_count']:,} topic words.",
             f"Saved audit: {coverage['audit_status']}; "
-            f"{coverage['open_finding_count']} recorded open finding(s).",
+            f"{coverage['open_finding_count']} recorded open finding(s)."
+            + (
+                f" {len(coverage['changed_pages'])} page(s) edited since the review."
+                if coverage.get("changed_pages")
+                else ""
+            ),
             coverage['information'],
         ])
         if register := coverage.get("rule_register"):
