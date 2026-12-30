@@ -9,7 +9,11 @@ labels to produce recall, precision, and leak metrics.
 
 Each case carries a `"reviewed"` flag: `false` means a machine-drafted label awaiting
 David's sign-off, `true` means human-reviewed ground truth. All 15 seed cases were
-reviewed on 2026-07-05 (with corrections to SEL-0012 and SEL-0015). New cases start
+reviewed on 2026-07-05 (with corrections to SEL-0012 and SEL-0015). The labels of SEL-0006,
+SEL-0011, SEL-0017, SEL-0026 and SEL-0040 were revised and signed off again on 2026-12-30
+after the #107 split: four gained a new page in `must_have`, and SEL-0006 gained one as
+acceptable only. A split does not by itself make the new page compulsory; rule 5 of the
+rubric decides. New cases start
 as `"reviewed": false` until signed off. The runner exposes `--only-reviewed` to
 score only the trusted subset; the committed baseline and phase1 evals use it.
 
@@ -83,7 +87,14 @@ FoodEx2 sage to label a case.
    mixed/composite food → `ingredient-facets.md` must-have; processing/treatment mentioned
    → `process-facets.md` must-have (and `process-validation-rules.md` as the validation
    page); derivative needing a source facet → `implicit-vs-explicit-facets.md` must-have;
-   and so on.
+   and so on. For the topic pages split out in #107, the page is `must_have` when the
+   rule the case turns on lives there, and `acceptable` when it is only on-topic:
+   a missing detailed term or generic fallback → `missing-terms-and-generic-fallback.md`;
+   a light, diet or reduced product → `light-and-diet-products.md`; a stated raw, fresh
+   or normally-dry state → `processing-status.md`; wild, hunted or farmed production →
+   `production-method-facets.md`; an animal-health sample → `animal-sampling-facets.md`.
+   `process-descriptor-reference.md` is a historical list and is `acceptable` wherever
+   `process-facets.md` is labelled, never `must_have`.
 6. **The tier-decision question:** when unsure between `must_have` and `acceptable`, ask:
    *would a competent coder produce a wrong or incomplete code without this page?* Yes →
    `must_have`. No, but it is on-topic → `acceptable`. This modulates rule 1: for a plain
