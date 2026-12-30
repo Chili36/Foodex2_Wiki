@@ -16,7 +16,7 @@ This is the content-oriented catalog for the FoodEx2 markdown wiki layer.
 - [INGEST_WORKFLOW.md](INGEST_WORKFLOW.md): Practical playbook for turning raw PDFs into stable topic pages without collapsing into one-shot summarization.
 - [MAINTENANCE_WORKFLOW.md](MAINTENANCE_WORKFLOW.md): Deterministic and LLM-assisted maintenance workflow for link checks, source checks, retrieval-health checks, and supervised wiki linting.
 - [SCHEMA.md](SCHEMA.md): Page types, frontmatter fields, section conventions, and ingest schema for the FoodEx2 wiki.
-- [RUNTIME_RULES.md](RUNTIME_RULES.md): Compact prompt-facing rules file always attached by `context-pack` and page-evidence prompt contexts before supporting guidance pages.
+- [RUNTIME_RULES.md](RUNTIME_RULES.md): Compact summary of the decision order and the rules that apply to every coding case. `context-pack` attaches it to every response; a reader working from this index opens it like any other page.
 - [log.md](log.md): Chronological record of ingests and maintenance work.
 - [selection-policy.md](raw/efsa-guidance/selection-policy.md): Deterministic skeleton failsafe for context-pack assembly: required base-term/facet/validation roles, backfill defaults, drop rules, and the structural-invariants-only bright line.
 
