@@ -782,8 +782,10 @@ def test_runtime_components_use_role_specific_defaults(monkeypatch) -> None:
 def test_store_extracts_guiding_principles_from_index() -> None:
     principles = _store().guiding_principles()
 
+    index = _store().read_page("index.md").body
     assert len(principles) >= 4
-    assert any("top-down" in principle for principle in principles)
+    # Whatever the index says today; rewording a principle must not fail this.
+    assert all(principle and principle in index for principle in principles)
 
 
 def test_store_cleans_page_content_for_model() -> None:
