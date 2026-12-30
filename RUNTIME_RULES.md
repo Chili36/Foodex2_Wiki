@@ -38,14 +38,14 @@ Use it as the always-on runtime layer before the supporting guidance pages.
 2. Choose the best reportable non-hierarchy base term within that food type. (EFSA guidance p24-25)
 3. If FoodEx2 already has a derivative or composite base that captures the processed state, use it instead of reconstructing the food from a raw base plus explicit facets. (EFSA guidance p43-44, p58)
 4. Add only explicit facets that contribute information not already implicit in the chosen base term. (EFSA guidance p39-40)
-5. Validate the construction against facet legality, process rules, hierarchy/reportability limits, and code syntax. (`business-rules.md`)
+5. Validate the construction against facet legality, process rules, hierarchy/reportability limits, and code syntax. (local validator notes)
 
 ## Always-On Rules
 
 - Check scope and reportability in the target hierarchy. Term type `n` means natural source and `g` broad or mixed. Either can be reportable. Detail level `H` indicates a hierarchy term and `P` a non-specific term. Prefer a supported non-hierarchy base and exclude facet terms. (EFSA guidance p24-25, p28; 2019 maintenance p8)
 - Evaluate specificity within the selected food type, not across raw-vs-derivative candidates. (EFSA guidance p24-25)
 - Derivatives use `F27` for the source commodity. Additional `F01` needs exactly one `F27`, implicit or explicit (BR06–07). (EFSA guidance p19-20)
-- For composites, characterising ingredients normally use `F04`. (EFSA guidance p19-20; `business-rules.md`)
+- For composites, characterising ingredients normally use `F04`. (EFSA guidance p19-20; local validator notes)
 - Do not use explicit `F01` merely to restate a raw base commodity. (EFSA guidance p19-20, p39-40)
 - Do not duplicate implicit descriptors. Compare `F33` classes within each legislative sublist. An implicit additive class cannot fulfil an explicit acrylamide requirement. (EFSA guidance p36, p39-40; ChemMon 2026 p42, p117)
 - Do not reconstruct a standard derivative group from a raw base plus `F28` when the derivative group already exists. (EFSA guidance p43-44, p58)

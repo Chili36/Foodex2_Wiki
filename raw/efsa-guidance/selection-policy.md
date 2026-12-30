@@ -132,7 +132,7 @@ keywords or term types to page filenames.
   detail and reportability in the target hierarchy. Neither `g` nor `n`
   alone disqualifies a candidate. Facet terms cannot be bases. Prefer a
   reportable non-hierarchy term supported by the food description.
-  (EFSA guidance p24-25, p57; `business-rules.md`)
+  (EFSA guidance p24-25, p57; local validator notes)
 
 ### Reading The Context
 
