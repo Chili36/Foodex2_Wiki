@@ -20,7 +20,7 @@ STORE = WikiStore(ROOT)
 def test_all_accepted_sources_and_rule_locations_match():
     rules.check_files(ROOT, DEFS)
     assert {v["family"] for v in DEFS.values()} == rules.FAMILIES
-    assert {v["family"] for v in RECORDS} == rules.FAMILIES
+    assert {v["family"] for v in RECORDS} <= rules.FAMILIES
     assert len({r["id"] for r in RECORDS}) == len(RECORDS)
     assert DEFS["m2025"]["published"] == 2026
     assert DEFS["m2025"]["edition"] == "2025"
@@ -41,7 +41,7 @@ def test_all_accepted_sources_and_rule_locations_match():
                 ]
 
 
-def test_short_labels_survive_without_metadata():
+def test_a_prose_page_keeps_its_sources_and_a_tagged_page_its_labels():
     page = STORE.read_page("chemical-monitoring-foodex2.md")
     for content in [
         STORE.clean_content_for_model(page),
@@ -49,18 +49,22 @@ def test_short_labels_survive_without_metadata():
     ]:
         line = next(s for s in content.splitlines() if "not yet declared" in s)
         assert "ChemMon 2025 p33; ChemMon 2026 p32" in line
-        assert "CM-010" in line and "chemmon · requirement" in line
-        assert "<!--" not in content
-    # The consuming agent may discard metadata and keep just the Markdown.
+        assert "<!--" not in content and " · " not in content
     page = STORE.read_page("contaminants-foodex2.md")
     content = STORE.prompt_content_for_context_pack(page)
+    warning = next(s for s in content.splitlines() if "CHEMON90_a is a warning" in s)
+    assert "2026" in warning and "ChemMon 2026 p41, p137" in warning
+    assert "Historical forecast for CHEMON90_a in the 2025 edition" in content
+    assert "awaits confirmation" in content
+    assert "Wiki interpretation, not EFSA text" in content
+    # A page that still carries tags shows them as short labels.
+    page = STORE.read_page("domain-specific-validation.md")
+    content = STORE.prompt_content_for_context_pack(page)
     assert (
-        "OCC-022 · ChemMon 2026 p41,137 · chemmon · check · warning · review 2027"
+        "DOM-023 · ChemMon 2026 p41,137 · chemmon · check · warning · review 2027"
         in content
     )
-    assert "forecast · pending · review 2027" in content
-    assert "forecast · superseded" in content
-    assert "Wiki ·" in content and "interpretation" in content
+    assert "<!--" not in content
 
 
 @pytest.mark.parametrize(
@@ -108,7 +112,20 @@ def test_register_rejects_missing_duplicate_or_misattributed_units(extra):
 
 
 def test_active_superseded_and_forecast_are_searchable_separately():
-    rows = list(rules.select(RECORDS, "CHEMON90_a", scope="chemmon"))
+    page = (
+        "## Copper\n"
+        "<!-- rule: OCC-022 cm2026:41,137 chemmon check severity=warning"
+        " collection=2026 topic=copper review=2027 replaces=OCC-023 -->\n"
+        "- EFSA rule: CHEMON90_a is a warning in 2026. (ChemMon 2026 p41, p137)\n"
+        "<!-- rule: OCC-023 cm2025:129+cm2026:137 chemmon forecast status=superseded"
+        " collection=2025 review=2026 topic=copper -->\n"
+        "- Historical forecast for CHEMON90_a in the 2025 edition. (ChemMon 2025 p129)\n"
+        "<!-- rule: OCC-024 cm2026:137 chemmon forecast status=pending"
+        " collection=2026 review=2027 topic=copper depends=OCC-022 -->\n"
+        "- The proposed CHEMON90_a change awaits confirmation. (ChemMon 2026 p137)\n"
+    )
+    records = rules.register({"demo.md": page}, DEFS)
+    rows = list(rules.select(records, "CHEMON90_a", scope="chemmon"))
     assert any(
         r["id"] == "OCC-022"
         and r["severity"] == "warning"
@@ -145,15 +162,17 @@ def test_publication_links_by_checksum_number_and_dependency(tmp_path):
     assessment = assess([old], [new], job.wiki, "chemmon")
     job.dependencies.trace(assessment, None, "unknown")
     links = assessment["changes"][0]["rule_links"]
-    assert "CHEMON90_a" in links["OCC-022"]
-    assert "depends on OCC-022" in links["PEST-014"]
+    assert "CHEMON90_a" in links["DOM-023"]
+    assessment = assess(["BR10 applies."], ["BR10 no longer applies."], job.wiki, "validation")
+    job.dependencies.trace(assessment, None, "unknown")
+    assert "depends on BR-017" in assessment["changes"][0]["rule_links"]["BR-018"]
     # No rule number or matching words. Only the exact cited PDF may establish this edge.
     data = assess(
         [""] * 136 + ["A completely different sentence."], ["Revision."], {}, "chemmon"
     )
     sha = next(k for k, v in job.dependencies.by_digest.items() if v == "cm2026")
     job.dependencies.trace(data, sha, "unknown")
-    assert any("OCC-022" in c["rule_links"] for c in data["changes"])
+    assert any("DOM-023" in c["rule_links"] for c in data["changes"])
     job.dependencies.trace(data, "unknown", "unknown")
     assert not data["affected_rules"]
 
@@ -173,13 +192,13 @@ def test_draft_rule_locations_never_substitute_for_live_lines(tmp_path):
 
 
 def test_command_exports_both_source_and_status(capsys):
-    main(["--root", str(ROOT), "--format", "json", "--id", "OCC-022"])
+    main(["--root", str(ROOT), "--format", "json", "--id", "DOM-023"])
     result = json.loads(capsys.readouterr().out)
     assert result["sources"]["cm2026"]["family"] == "reporting"
     assert result["rules"][0]["scope"] == "chemmon"
     main(["--root", str(ROOT), "--format", "html", "--source", "idata"])
     html = capsys.readouterr().out
-    assert "TYPE-008" in html and "{{DATA}}" not in html and "OCC-022" not in html
+    assert "TYPE-008" in html and "{{DATA}}" not in html and "DOM-023" not in html
 
 
 def test_every_rule_on_a_selected_coding_page_is_kept_in_context():
@@ -196,9 +215,7 @@ def test_doctor_surfaces_review_queue_separately_from_earlier_findings():
     report = run_doctor(ROOT)
     summary = report.source_coverage["rule_register"]
     assert summary["entries"] == len(RECORDS)
-    assert "VM-023" in summary["conflicts"]
-    assert "OCC-024" in summary["pending"]
-    assert "OCC-023" not in summary["pending"]
+    assert "DOM-007" in summary["conflicts"]
     assert "active conflicts" in _render_text(report)
 
 

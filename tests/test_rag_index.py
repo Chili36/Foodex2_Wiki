@@ -73,8 +73,7 @@ def test_live_table_chunks_and_writer_preserve_every_row_and_its_header():
             # A prose page: every part of the table still starts with its header.
             prefix = header + "\n" + divider + "\n"
             parts = [
-                chunk["chunk_text"] for chunk in chunks if rows[0] in chunk["chunk_text"]
-                or rows[-1] in chunk["chunk_text"]
+                chunk["chunk_text"] for chunk in chunks if prefix in chunk["chunk_text"]
             ]
         assert len(parts) > 1
         assert all(prefix in part for part in parts)

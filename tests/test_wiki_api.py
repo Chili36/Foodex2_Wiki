@@ -1944,12 +1944,12 @@ def test_ask_rag_rejects_conflicting_reporting_domains(monkeypatch) -> None:
 
 def test_search_rules_without_a_model_or_catalogue():
     response = request("GET", "/wiki/rules", params={
-        "q": "CHEMON90_a", "status": "pending", "source": "cm2026", "review": "2027"
+        "q": "CHEMON90_a", "status": "active", "source": "cm2026", "review": "2027"
     })
     assert response.status_code == 200
     data = response.json()
     assert data["count"] == 1
-    assert data["rules"][0]["id"] == "OCC-024"
+    assert data["rules"][0]["id"] == "DOM-023"
     assert data["sources"]["cm2026"]["edition"] == "2026"
     assert not app_module.answerer_runner.calls
 
@@ -1997,9 +1997,9 @@ def test_full_selection_reaches_context_and_ask_without_a_page_budget() -> None:
 
 
 def test_viewer_can_read_source_labels_without_changing_raw_markdown() -> None:
-    url = "/wiki/pages/contaminants-foodex2.md"
+    url = "/wiki/pages/domain-specific-validation.md"
     raw = request("GET", url).json()["content"]
     rendered = request("GET", url, params={"show_rules": True}).json()["content"]
-    assert "<!-- rule: OCC-022" in raw
-    assert "[OCC-022 · ChemMon 2026" in rendered
+    assert "<!-- rule: DOM-023" in raw
+    assert "[DOM-023 · ChemMon 2026" in rendered
     assert "<!--" not in rendered
