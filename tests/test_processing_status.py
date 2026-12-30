@@ -24,6 +24,7 @@ def evidence(name, surface):
     return [chunk["chunk_text"] for chunk in _chunk_page(store=store, page=page, max_chars=2800)]
 
 
+@pytest.mark.content
 @pytest.mark.parametrize("surface", ["ask", "context", "rag"])
 def test_normal_status_and_exceptions_reach_the_coder(surface):
     blocks = evidence("processing-status.md", surface)
@@ -38,6 +39,7 @@ def test_normal_status_and_exceptions_reach_the_coder(surface):
     assert "A00YH#F28.A0C0S" not in "\n".join(blocks)
 
 
+@pytest.mark.content
 @pytest.mark.parametrize("surface", ["ask", "context", "rag"])
 def test_heat_status_is_independent_and_domain_severity_is_preserved(surface):
     blocks = evidence("processing-status.md", surface)
@@ -48,6 +50,7 @@ def test_heat_status_is_independent_and_domain_severity_is_preserved(surface):
     assert any(CODES["SPICE-04"] in block for block in evidence("process-facets.md", surface))
 
 
+@pytest.mark.content
 def test_examples_match_the_proposed_outcomes_without_routing():
     text, = evidence("processing-status.md", "ask")
     for item in CASES:

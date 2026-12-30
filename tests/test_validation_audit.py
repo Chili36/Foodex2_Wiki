@@ -1,5 +1,6 @@
 """Guard observed validator behaviour, coding policy and their different sources."""
 
+import pytest
 from pathlib import Path
 
 from wiki_api.policy import build_policy_contract
@@ -51,6 +52,7 @@ def test_machine_readable_policy_keeps_source_boundaries():
     assert all(rule["derived_from"] for rule in rules.values())
 
 
+@pytest.mark.content
 def test_validator_evidence_keeps_version_scope_and_disagreements():
     rules_page = WikiStore(ROOT).read_page("business-rules.md").body
     br10 = rules_page.split("## BR10", 1)[1].split("\n## ", 1)[0]
@@ -74,6 +76,7 @@ def test_validator_evidence_keeps_version_scope_and_disagreements():
     assert "CHEMON12" in acrylamide
 
 
+@pytest.mark.content
 def test_validator_examples_isolate_the_intended_failures():
     # These are controls checked with d363f6b / MTX 17.2 in both hierarchies.
     # Keep the test offline and independent of a validator checkout.
@@ -109,6 +112,7 @@ def test_validator_examples_isolate_the_intended_failures():
         assert wrong not in evidence
 
 
+@pytest.mark.content
 def test_dataset_screening_is_available_as_advice():
     store = WikiStore(ROOT)
     text = store.prompt_content_for_context_pack(store.read_page("validation-rules.md"))

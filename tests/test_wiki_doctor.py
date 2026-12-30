@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 import re
 import shutil
 from pathlib import Path
@@ -60,6 +62,7 @@ def test_doctor_checks_source_coverage_by_default(tmp_path: Path) -> None:
     assert not any(issue.check == "source_coverage" for issue in report.warnings)
 
 
+@pytest.mark.content
 def test_raw_facet_guidance_preserves_f01_and_f04_exceptions() -> None:
     constraints = (
         REPO_ROOT / "raw" / "efsa-guidance" / "term-type-facet-constraints.md"
@@ -76,6 +79,7 @@ def test_raw_facet_guidance_preserves_f01_and_f04_exceptions() -> None:
     assert "must use `F04` only for a minor later-added ingredient" in policy
 
 
+@pytest.mark.content
 def test_br26_guidance_cannot_be_used_to_drop_a_stated_process() -> None:
     process_rules = (
         REPO_ROOT / "raw" / "efsa-guidance" / "process-validation-rules.md"

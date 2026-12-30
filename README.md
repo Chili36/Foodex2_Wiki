@@ -147,7 +147,7 @@ The experimental vector route uses `limit` for nearest results (default seven). 
 
 ## Source and rule tracking
 
-[Search the rule register](docs/rule-register.md) offline or use `GET /wiki/rules?topic=copper`. Each entry identifies its source, scope, location, status and type. The [publication monitor](docs/publication-monitor.md) links changed evidence back to affected statements. The [December review](reports/guidance-repair/2026-12-28/review.md) records corrections and outstanding disagreements. Controlled terminology stays in the catalogue service.
+Wiki pages are prose with the source stated in the sentence. The [rule register](docs/rule-register.md) and `GET /wiki/rules` cover only the three tagged policy files (`policy-contract.md`, `selection-policy.md`, `RUNTIME_RULES.md`). The [publication monitor](docs/publication-monitor.md) links changed evidence back to affected statements. The [December review](reports/guidance-repair/2026-12-28/review.md) records corrections and outstanding disagreements. Controlled terminology stays in the catalogue service.
 
 ## Qdrant RAG
 
@@ -243,7 +243,7 @@ log.md                 Chronological knowledge-base changes
 ## Updating the Wiki
 
 1. Preserve new source documents under `foodex2_docs/`.
-2. Register accepted editions, then update the relevant statement evidence and dependent guidance in Markdown.
+2. Register accepted editions, then update the relevant pages in plain Markdown, with the source in the sentence.
 3. Update `index.md` when pages are added, removed, renamed, or re-scoped.
 4. Record material semantic changes in `log.md`.
 5. Rebuild the Qdrant wiki index if prompt-facing Markdown changed.

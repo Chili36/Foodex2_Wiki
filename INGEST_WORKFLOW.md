@@ -55,7 +55,7 @@ The goal is not perfect one-shot completeness. The goal is a durable, updateable
 - Keep the raw file immutable.
 - Do not edit or rename the source casually after ingest starts.
 - Identify its family, edition, intended use and publication date. A new publication remains a candidate until reviewed. For accepted material update [the source definitions](docs/rule-sources.json) and the monitored publication record for a PDF. Keep earlier editions and their evidence.
-- Use [the rule register](docs/rule-register.md) to find statements that rely on the source, including local interpretations and downstream references. Check the original pages, tables and any exceptions.
+- Search the wiki for citations of the source to find the passages that rely on it, including local interpretations and pages that link to them. Check the original pages, tables and any exceptions.
 - Compare editions within the same scope. Check annual reports for cumulative changes. Silence in the next report does not repeal an earlier change. A reporting instruction applies only to its domain and collection. A later example need not supersede a general rule.
 - Keep controlled terminology outside this ingest. Check the applicable catalogue hierarchy and the validator separately when examples depend on them.
 
@@ -312,7 +312,9 @@ Every meaningful ingest or maintenance pass should also:
 
 - update `index.md` if navigation changed
 - run `python -m wiki_api.doctor`
-- label each changed statement and check affected dependants in the register
+- write changes as prose with the source in the sentence, as `SCHEMA.md` "Pages Are Prose" describes; do not add statement tags or identifiers
+- check the pages that link to a changed passage
+- run `pytest -m content` and review any failure as a question, not an error
 - update `log.md`
 - explain whether the change is:
   - `ingest`

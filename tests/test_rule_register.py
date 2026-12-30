@@ -41,6 +41,7 @@ def test_all_accepted_sources_and_rule_locations_match():
                 ]
 
 
+@pytest.mark.content
 def test_a_prose_page_keeps_its_sources_and_a_tagged_page_its_labels():
     page = STORE.read_page("chemical-monitoring-foodex2.md")
     for content in [

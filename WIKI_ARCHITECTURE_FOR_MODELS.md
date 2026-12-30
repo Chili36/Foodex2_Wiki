@@ -387,7 +387,7 @@ Maintenance pages help source audit and broad explanation. They should not be au
 
 ## Source Tiers
 
-The [rule register](docs/rule-register.md) records source, scope, kind and applicability for each statement. A page tier describes the whole page.
+Each page states its sources in the text. The [rule register](docs/rule-register.md) covers only the three tagged policy files. A page tier describes the whole page.
 
 Allowed values:
 
@@ -666,7 +666,7 @@ The store has prompt-facing categories:
 
 Orientation and maintenance pages are served to humans and APIs, but they are not normally projected into context-pack prompts.
 
-The coding pack preserves all sections, examples, appendices and source citations of each selected page. It renders statement labels and link text, and keeps page metadata separate. The default retains every selected page. A caller may set a page budget.
+The coding pack preserves all sections, examples, appendices and source citations of each selected page. It renders link text and keeps page metadata separate; the tagged policy files also show their statement labels. The default retains every selected page. A caller may set a page budget.
 
 ## How The Wiki Thinks About FoodEx2
 

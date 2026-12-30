@@ -960,6 +960,7 @@ def test_ask_rag_keeps_domain_overlay_chunks_when_disabled(monkeypatch) -> None:
     assert payload["trace"]["selection_skeleton"]["hydrated_domain_overlays"] == []
 
 
+@pytest.mark.content
 def test_ask_rag_hydrates_the_named_domain_overlay_in_full_by_default(monkeypatch) -> None:
     payload = _ask_rag_additives_red_wine(monkeypatch)
     sent = _additives_pages_sent(payload)
@@ -1530,6 +1531,7 @@ def test_context_pack_accepts_per_request_local_selector_override(monkeypatch) -
     assert response.json()["trace"]["model"] == "lmstudio:fixture-selector"
 
 
+@pytest.mark.content
 def test_context_pack_can_return_domoic_acid_scallop_overlay() -> None:
     app_module.selector_runner = FakeDomoicAcidScallopSelector()
 
@@ -1954,6 +1956,7 @@ def test_search_rules_without_a_model_or_catalogue():
     assert not app_module.answerer_runner.calls
 
 
+@pytest.mark.content
 def test_ask_preserves_explicit_scope_and_sources_in_the_text():
     payload = {"question": "Package details?", "reporting_domain": "contaminants", "collection_year": 2026}
     assert request("POST", "/wiki/ask", json=payload).status_code == 200

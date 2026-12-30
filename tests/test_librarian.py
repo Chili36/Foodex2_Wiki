@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 import csv
 import json
 import re
@@ -783,6 +785,7 @@ def test_store_extracts_guiding_principles_from_index() -> None:
     assert any("top-down" in principle for principle in principles)
 
 
+@pytest.mark.content
 def test_store_cleans_page_content_for_model() -> None:
     store = _store()
     page = store.read_page("base-term-selection.md")
@@ -835,6 +838,7 @@ def test_store_projects_context_pack_content_for_runtime_prompts() -> None:
     assert "## Supporting Pages By Signal" in projected
 
 
+@pytest.mark.content
 def test_context_pack_projection_preserves_examples_and_large_reference_catalogs() -> None:
     store = _store()
     process_page = store.read_page("process-facets.md")
@@ -874,6 +878,7 @@ def test_context_pack_projection_preserves_examples_and_large_reference_catalogs
     assert "## Worked Examples" in projected_facet
 
 
+@pytest.mark.content
 def test_domoic_acid_scallops_lookup_is_prompt_ready() -> None:
     store = _store()
     page = store.read_page("domoic-acid-scallops.md")

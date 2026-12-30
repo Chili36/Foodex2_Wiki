@@ -15,6 +15,7 @@ from wiki_api.wiki_store import WikiStore
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.content
 @pytest.mark.parametrize("surface", ["full", "context", "rag"])
 def test_physical_division_rule_survives_each_evidence_surface(surface):
     store = WikiStore(ROOT)
@@ -39,6 +40,7 @@ def test_physical_division_rule_survives_each_evidence_surface(surface):
     )) for block in evidence)
 
 
+@pytest.mark.content
 def test_br13_repair_boundary_is_available_without_worked_examples():
     store = WikiStore(ROOT)
     projected = store.prompt_content_for_context_pack(
