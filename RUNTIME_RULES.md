@@ -26,9 +26,9 @@ related:
 
 # Runtime Rules
 
-This is the compact prompt-facing rules file for `context-pack`.
+This page is a compact summary of the order of coding decisions and the rules that apply to every coding case. The guidance pages it links to explain each step in full.
 
-Use it as the always-on runtime layer before the supporting guidance pages.
+A reader who starts from the index opens it like any other page. `context-pack` attaches it to every response, ahead of the selected guidance pages.
 
 ## Core Decision Order
 

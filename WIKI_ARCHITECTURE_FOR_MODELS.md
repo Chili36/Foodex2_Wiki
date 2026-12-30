@@ -261,7 +261,7 @@ The caller should not have to know the wiki's page graph. It should ask the wiki
 | `SCHEMA.md` | Page types, frontmatter fields, source tiers, section conventions, and serving rules. |
 | `INGEST_WORKFLOW.md` | Practical workflow for source intake and topic-page updates. |
 | `MAINTENANCE_WORKFLOW.md` | Deterministic doctor, Qdrant drift checks, LLM lint, and maintainer loop. |
-| `RUNTIME_RULES.md` | Compact prompt-facing FoodEx2 coding rules for page-evidence contexts. |
+| `RUNTIME_RULES.md` | Compact summary of the FoodEx2 decision order and common rules. Attached to every page-evidence context; an index reader opens it like any other page. |
 | `index.md` | Human and selector-visible content catalog. |
 | `log.md` | Chronological record of material wiki changes. |
 | `foodex2_docs/` | Immutable source documents. |
