@@ -23,7 +23,7 @@ related:
   - "[[maintenance-2016-2018]]"
   - "[[maintenance-2024]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # FoodEx2 In Pesticide Residue Monitoring
@@ -49,6 +49,8 @@ Raw, unprocessed samples are covered by the Legal Limits database. The sampling 
 The legal limits refer to raw commodities, so a processed sample has to be traceable back to one without losing what it is.
 
 For a single-ingredient derivative, use F27 for the representative lead crop when needed, e.g. the source of a juice. For products processed from Annex I raw commodities, use the most specific supported process. Check implicit facets first. (ChemMon 2026 p49-50)
+
+The matrix codes in the catalogue follow the same logic. EFSA removed them from derivatives and simple composites; among processed foods only baby food kept one. The match to the raw commodity in Annexes I and II of Regulation (EC) No 396/2005 goes through `F27`. (2016-2018 maintenance p14) Some derivatives have since received a matrix code again: in 2024 brown cane sugar `A032P`, citrus and sugar beet molasses, the tallows and processed poultry fats, and several milk fats were given `P1300000`. Read the matrix code of a derivative from the current catalogue. (2024 maintenance p13 Table 1)
 
 Wiki interpretation, not EFSA text: historical MATRIX mapping via F27 does not permit explicit F27 on a composite (BR04). Keep the correct base and supply missing characterising ingredients in F04. For instance `A03QY`, `A03TF` and `A03TG` moved from implicit F27 to F04. (2016-2018 maintenance p14, 2020 maintenance p8, 2022 maintenance p14, ChemMon 2026 p44)
 

@@ -21,7 +21,7 @@ related:
   - "[[maintenance-2023]]"
   - "[[maintenance-2024]]"
   - "[[maintenance-2025]]"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # FoodEx2 In Additives And Flavourings Monitoring
@@ -50,7 +50,7 @@ In the 2025 collection, a missing class was a warning for flavourings (CHEMON39_
 
 The class a base term implies can change between catalogue releases. Maintenance 2025 revised the implicit additive F33 mapping of 21 base terms. Inspect the selected candidate's current implicit facets before adding a class; an older mapping may no longer apply. (2025 maintenance p10)
 
-The dedicated `Iced tea` base was introduced to avoid inconsistent classification and maps to `A0C1T FA-14.1.4 Flavoured drinks`. When that catalogue candidate fits the beverage, use its identity and implicit mapping; do not assume every tea-named drink belongs to the ordinary tea/infusion legislative class. (2025 maintenance p10-11)
+The dedicated base `A1B3Y` Iced tea was introduced to avoid inconsistent classification and maps to `A0C1T FA-14.1.4 Flavoured drinks`. When that catalogue candidate fits the beverage, use its identity and implicit mapping; do not assume every tea-named drink belongs to the ordinary tea/infusion legislative class. (2025 maintenance p10-11)
 
 `A0C5V FA-0. All categories of foods` was made non-reportable in F33. Four classes were added: three under `A0C13 FA-18` and one for milk-based drinks and similar products intended for young children under `A0C5T FA-01`. Ten class names were revised, including the specific-group food categories. Use current class scope, not an old display label. (2025 maintenance p16-17)
 

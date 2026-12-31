@@ -26,7 +26,7 @@ related:
   - "[[maintenance-2025]]"
   - "[[processing-status]]"
   - "[[process-descriptor-reference]]"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # Process Facets
@@ -66,6 +66,12 @@ Wiki interpretation, not EFSA text: `F03` powder describes a physical state. Gro
 EFSA has confirmed the pattern for one spice. The EFSA IDATA clarification for turmeric powder is turmeric roots plus grinding, `A01AC#F28.A07LA`. (EFSA IDATA reply, turmeric powder)
 
 Wiki interpretation, not EFSA text: extend the turmeric example to another identified food described as powder only when the raw base covers it, no applicable derivative group exists and the source gives no other process. A spray-dried extract, for example, needs separate assessment. (EFSA IDATA reply, turmeric powder; EFSA guidance p43-44)
+
+## Smoking
+
+Whether a smoked group exists as a base term comes first; see [[base-term-selection]]. Where smoking is added as a facet, `F28.A07JV` Smoking has two narrower descriptors for the kind of smoking. `F28.A16ES` Cold smoking is smoking below 30°C, so the food is not cooked. `F28.A16ET` Hot smoking is smoking at 70-90°C, which usually cooks the food. Use one of them when the source says which kind was used and it is not already implicit in the base term; otherwise keep `A07JV`. (2015 maintenance p11; MTX 17.2 scope notes)
+
+Some smoked products get their smoke from a flavouring and not from a smoking process. For that reason EFSA also added `A06TK` Smoke flavour to the Process facet, as a child of `A07JV`. (2015 maintenance p18) MTX 17.2 still lists it there but flags it as not reportable in the Process hierarchy, while it is reportable as an ingredient. Check the current catalogue and the validator before using it in `F28`.
 
 ## Air-Frying
 

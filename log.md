@@ -1,9 +1,17 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # Log
+
+## [2026-12-31] maintenance | Remaining points from the EFSA rule comparison (#90, #91)
+
+- `process-facets.md` gains a section on smoking: cold smoking `A16ES`, hot smoking `A16ET`, and smoke flavour `A06TK` in the Process facet, with its not-reportable flag in MTX 17.2.
+- `pesticides-foodex2.md` explains that matrix codes were removed from derivatives and simple composites, that the match to Regulation (EC) No 396/2005 goes through `F27`, and that some derivatives received `P1300000` in 2024.
+- `processing-status.md` names the iced tea base term `A1B3Y` for consumption data as well.
+- `foodex2-overview.md`, `SCHEMA.md` and `INGEST_WORKFLOW.md` state that the later EFSA text applies where two texts with the same scope differ.
+- The maintenance pages for 2015, 2016-2018, 2024 and 2025 point to these passages.
 
 ## [2026-12-30] maintenance | The policy contract and the rule register are retired (#119)
 
