@@ -56,7 +56,7 @@ The goal is not perfect one-shot completeness. The goal is a durable, updateable
 - Do not edit or rename the source casually after ingest starts.
 - Identify its family, edition, intended use and publication date. A new publication remains a candidate until reviewed. For accepted material update the monitored publication record for a PDF. Keep earlier editions and their evidence.
 - Search the wiki for citations of the source to find the passages that rely on it, including local interpretations and pages that link to them. Check the original pages, tables and any exceptions.
-- Compare editions within the same scope. Check annual reports for cumulative changes. Silence in the next report does not repeal an earlier change. A reporting instruction applies only to its domain and collection. A later example need not supersede a general rule.
+- Compare editions within the same scope. Where they give different rules, the later text applies. Read each maintenance report for coding rules, not only for catalogue changes. Check annual reports for cumulative changes. Silence in the next report does not repeal an earlier change. A reporting instruction applies only to its domain and collection. A later example need not supersede a general rule.
 - Keep controlled terminology outside this ingest. Check the applicable catalogue hierarchy and the validator separately when examples depend on them.
 
 ## 2. Run A Structure Scan First

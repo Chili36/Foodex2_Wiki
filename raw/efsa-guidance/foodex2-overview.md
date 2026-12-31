@@ -18,7 +18,7 @@ related:
   - "[[facet-coding-rules]]"
   - "[[code-string-format]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # FoodEx2 Overview
@@ -92,6 +92,8 @@ Wiki interpretation, not EFSA text: two habits keep the sources apart when readi
 An example illustrates a rule and does not override it. The examples on this page and elsewhere orient the reader; where an example seems to differ from the general guidance on a more specific page, follow the guidance and read the example as an illustration of one case.
 
 General FoodEx2 guidance, with the maintenance changes that apply, is separate from what one data collection requires. Check the reporting domain, the conditions and the edition before applying a reporting rule; see [[chemical-monitoring-foodex2]]. Recommendations, examples and wiki interpretations are labelled as such. A forecast is not an effective rule until the applicable edition confirms it. An unresolved conflict between sources is reported, not settled silently.
+
+Wiki interpretation, not EFSA text: where two EFSA texts with the same scope give different rules, the later one applies, and a coding rule stated in a maintenance report counts as such a text. The page then says what the earlier text had. A later example does not by this alone replace a general rule.
 
 ## Relevant Policy
 

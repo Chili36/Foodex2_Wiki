@@ -13,7 +13,7 @@ related:
   - "[[additives-flavourings-foodex2]]"
   - "[[pesticides-foodex2]]"
   - "[[base-term-selection]]"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # Maintenance 2025
@@ -38,7 +38,7 @@ The table lists each area of change with its consequence for coding. (2025 maint
 | F01 and F34 | F01 gained 55 terms; F34 gained 45 bird/mammal terms. Parent relationships changed for 29 terms in each of these facet hierarchies. |
 | EU Food Composition Database | Vegan/vegetarian target-consumer descriptors and three cooking-process descriptors were added. Use [[facet-coding-rules]] and [[process-facets]] for the operational distinctions. |
 | F02 biological samples | `A1B1E Multiple organs/tissues (as part-nature)` describes a mixture of organs/tissues from the same animal; `A16XT Organ/tissue (zoonoses)` received clarified scope notes. |
-| Additives/flavourings | Four F33 classes were added, ten class names revised and 21 base terms' implicit F33 mappings changed. Iced tea received a dedicated base mapped to `A0C1T FA-14.1.4 Flavoured drinks`; bitter liqueur received a base under herb liqueur. Four F03 descriptors distinguish supplement forms. See [[additives-flavourings-foodex2]]. |
+| Additives/flavourings | Four F33 classes were added, ten class names revised and 21 base terms' implicit F33 mappings changed. Iced tea received a dedicated base, `A1B3Y`, mapped to `A0C1T FA-14.1.4 Flavoured drinks`; bitter liqueur received a base under herb liqueur. Four F03 descriptors distinguish supplement forms. See [[additives-flavourings-foodex2]]. |
 | Pesticides | Six existing terms received matrix codes, one lost its matrix code, and small versus large radish leaves were distinguished. Small radish leaves are present but not reportable in PRIMo. See [[pesticides-foodex2]]. |
 | F31 bird age | Four descriptors under `A0C8K Age classes for birds` distinguish under/over 12 weeks and under/over 16 weeks for chemical monitoring. Choose the catalogue-confirmed descriptor matching known age and reporting requirements. |
 

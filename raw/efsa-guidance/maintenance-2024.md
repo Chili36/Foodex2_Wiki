@@ -8,7 +8,8 @@ related:
   - "[[maintenance-history]]"
   - "[[maintenance-2023]]"
   - "[[facet-coding-rules]]"
-last_updated: "2026-12-30"
+  - "[[pesticides-foodex2]]"
+last_updated: "2026-12-31"
 ---
 
 # Maintenance 2024
@@ -28,6 +29,8 @@ The `VetDrugRes` hierarchy reorganisation changes how VMPR-related reporting is 
 Table 3 lists the VMPR parent `A1ANN` and 15 children. Select a specific child when required. See [[vmpr-foodex2]]. (2024 maintenance p18-19)
 
 F23 gained reptile and insect feed targets (`A1A8B`, `A1A8C`). F02 gained kidney fat (`A1A8D`), distinct from kidney. (2024 maintenance p17)
+
+Matrix codes were updated for three terms and added for 18. Among them, derivatives such as brown cane sugar `A032P` and beef tallow `A037X` received `P1300000`. See [[pesticides-foodex2]]. (2024 maintenance p13 Table 1)
 
 Table 5 deprecates dry soya `A0DCH` in favour of `A015P` Soyabeans (oilseed). See [[processing-status]]. (2024 maintenance p19)
 

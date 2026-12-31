@@ -9,7 +9,7 @@ related:
   - "[[foodex2-overview]]"
   - "[[base-term-selection]]"
   - "[[process-facets]]"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # Maintenance 2015
@@ -35,6 +35,8 @@ This boundary concerns dry material. A brewed infusion beverage and an herbal ex
 Two smaller changes from the same report affect everyday coding. For a prepared vegetable soup mix or a specific roasted flour mixture, check whether a composite such as `A16GB` or `A16GM` covers the product. (2015 maintenance p7-9)
 
 Prepared food described as ready to eat can use F10 in consumption data. Keep intended use for microbiological reporting distinct. See [[facet-coding-rules]]. (2015 maintenance p18)
+
+The Process facet gained `A16ES` Cold smoking and `A16ET` Hot smoking, and `A06TK` Smoke flavour was added there under `A07JV` Smoking. See [[process-facets]]. (2015 maintenance p11, p18)
 
 ## Why It Matters
 

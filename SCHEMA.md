@@ -216,7 +216,7 @@ Tests are of two kinds. The default run checks the software and takes what it ex
 
 State the source in the sentence or at the end of the paragraph it supports. Cite physical PDF pages. Split a recommendation from an obligation and a local inference from its evidence. Keep comparison rows and the conditions of a numbered business rule together where they have one basis. Keep page sources in sync with all cited files.
 
-FoodEx2 definitions, annual changes, reporting instructions, validator behaviour, correspondence, supporting material and wiki decisions have separate source families. First match the scope and collection. A later forecast alone never changes an active warning into an error. Preserve conflicts and earlier editions explicitly. Use external catalogue and validator tools to establish current eligibility and implementation behaviour.
+FoodEx2 definitions, annual changes, reporting instructions, validator behaviour, correspondence, supporting material and wiki decisions have separate source families. First match the scope and collection. A later forecast alone never changes an active warning into an error. Where two EFSA texts with the same scope give different rules, the later one applies, including a coding rule that first appears in a maintenance report; state what the earlier text had. A later example alone does not replace a general rule. Preserve conflicts and earlier editions explicitly. Use external catalogue and validator tools to establish current eligibility and implementation behaviour.
 
 ## Wiki Interpretations
 

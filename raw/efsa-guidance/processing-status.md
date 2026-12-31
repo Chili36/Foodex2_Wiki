@@ -14,12 +14,13 @@ sources:
   - "EFSA Supporting Publications - 2025 -  - FoodEx2 maintenance 2024.pdf"
   - "EFSA Supporting Publications - 2021 -  - FoodEx2 maintenance 2020.pdf"
   - "EFSA Supporting Publications - 2016 -  - FoodEx2 annual maintenance 2015.pdf"
+  - "EFSA Supporting Publications - 2026 -  - FoodEx2 maintenance 2025.pdf"
 related:
   - "[[base-term-selection]]"
   - "[[process-facets]]"
   - "[[implicit-vs-explicit-facets]]"
   - "[[domain-specific-validation]]"
-last_updated: "2026-12-30"
+last_updated: "2026-12-31"
 ---
 
 # Processing Status And Normal State
@@ -61,6 +62,8 @@ For dry soya use `A015P` Soyabeans (oilseed). `A0DCH` was deprecated despite its
 Tea is not part of the herbal-infusion exception. *Camellia sinensis* follows the ordinary distinction. Fresh tea leaves are raw, while dried or fermented tea leaves are derivatives. `A04KK` is scoped to *Camellia sinensis*, excluding other herbal infusion materials. (2015 maintenance p15)
 
 Fresh tea leaves `A16GV` are an `F27` source commodity, unavailable as a Reporting or Exposure base in MTX 17.2. Distinguish jasmine-flavoured tea from a single-herb infusion. `A03LJ` Jasmine infusion was dismissed. (2015 maintenance p13, p15, p17-18, 2016-2018 maintenance p16)
+
+A ready-to-drink iced tea is a different product again, and it has its own base term: `A1B3Y` Iced tea, under `A03LB` Tea beverages. It is reportable in Reporting and Exposure, so it is also the term for consumption data. (2025 maintenance p10; MTX 17.2)
 
 ChemMon 2026 p53 shows dry camomile flowers as `A0D9D#F28.A07KG` and calls the dried product unprocessed. Keep this reporting example in context. It does not establish a general requirement to add drying to all infusion materials. (ChemMon 2026 p53)
 
