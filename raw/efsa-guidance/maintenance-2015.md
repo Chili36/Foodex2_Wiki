@@ -36,7 +36,7 @@ Two smaller changes from the same report affect everyday coding. For a prepared 
 
 Prepared food described as ready to eat can use F10 in consumption data. Keep intended use for microbiological reporting distinct. See [[facet-coding-rules]]. (2015 maintenance p18)
 
-The Process facet gained `A16ES` Cold smoking and `A16ET` Hot smoking, and `A06TK` Smoke flavour was added there under `A07JV` Smoking. See [[process-facets]]. (2015 maintenance p11, p18)
+The Process facet gained `A16ES` Cold smoking and `A16ET` Hot smoking, and `A06TK` Smoke flavour was added there under `A07JV` Smoking. In MTX 17.2 `A06TK` is no longer reportable in the Process hierarchy. See [[process-facets]]. (2015 maintenance p11, p18; MTX 17.2)
 
 ## Why It Matters
 
