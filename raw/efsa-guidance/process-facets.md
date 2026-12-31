@@ -71,7 +71,9 @@ Wiki interpretation, not EFSA text: extend the turmeric example to another ident
 
 Whether a smoked group exists as a base term comes first; see [[base-term-selection]]. Where smoking is added as a facet, `F28.A07JV` Smoking has two narrower descriptors for the kind of smoking. `F28.A16ES` Cold smoking is smoking below 30°C, so the food is not cooked. `F28.A16ET` Hot smoking is smoking at 70-90°C, which usually cooks the food. Use one of them when the source says which kind was used and it is not already implicit in the base term; otherwise keep `A07JV`. (2015 maintenance p11; MTX 17.2 scope notes)
 
-Some smoked products get their smoke from a flavouring and not from a smoking process. For that reason EFSA also added `A06TK` Smoke flavour to the Process facet, as a child of `A07JV`. (2015 maintenance p18) MTX 17.2 still lists it there but flags it as not reportable in the Process hierarchy, while it is reportable as an ingredient. Check the current catalogue and the validator before using it in `F28`.
+Some smoked products get their smoke from a flavouring and not from a smoking process. For these EFSA added `A06TK` Smoke flavour to the Process facet in 2015, as a child of `A07JV`. (2015 maintenance p18) That is no longer current. In MTX 17.2 `A06TK` is the only term in the Process hierarchy that is flagged as not reportable, so it is not used in `F28`; no maintenance report records the change. It remains reportable as an ingredient. (MTX 17.2)
+
+Wiki interpretation, not EFSA text: name the flavouring with `F04.A06TK`, and add `F28` smoking only when the food was actually smoked.
 
 ## Air-Frying
 
