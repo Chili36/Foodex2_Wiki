@@ -6,7 +6,7 @@ select_when: >-
   term, use the origin-facet family that matches that type, and add only
   explicit facets that are not already implicit. It anchors every FoodEx2
   coding decision.
-last_updated: "2026-12-28"
+last_updated: "2027-01-02"
 source_tier: "local_policy"
 sources:
   - "raw/efsa-guidance/base-term-selection.md"
@@ -42,7 +42,7 @@ A reader who starts from the index opens it like any other page. `context-pack` 
 
 - Check scope and reportability in the target hierarchy. Term type `n` means natural source and `g` broad or mixed. Either can be reportable. Detail level `H` indicates a hierarchy term and `P` a non-specific term. Prefer a supported non-hierarchy base and exclude facet terms. (EFSA guidance p24-25, p28; 2019 maintenance p8)
 - Evaluate specificity within the selected food type, not across raw-vs-derivative candidates. (EFSA guidance p24-25)
-- Derivatives use `F27` for the source commodity. Additional `F01` needs exactly one `F27`, implicit or explicit (BR06–07). (EFSA guidance p19-20)
+- Derivatives normally use `F27` for the source commodity. EFSA describes a rare `F01` fallback when a single source is known but the derivative and source commodity are unlisted (EFSA guidance p19-20, p49). The local validator requires exactly one `F27`, implicit or explicit, for derivative `F01` (BR06–07). Flag conflicts. Never invent `F27`. See [[implicit-vs-explicit-facets]].
 - For composites, characterising ingredients normally use `F04`. (EFSA guidance p19-20; local validator notes)
 - Do not use explicit `F01` merely to restate a raw base commodity. (EFSA guidance p19-20, p39-40)
 - Do not duplicate implicit descriptors. Compare `F33` classes within each legislative sublist. An implicit additive class cannot fulfil an explicit acrylamide requirement. (EFSA guidance p36, p39-40; ChemMon 2026 p42, p117)

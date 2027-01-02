@@ -48,9 +48,44 @@ def test_known_gap_and_unknown_detail_are_different(evidence):
     check_line(base, "F26.A07XE", "only when none", "F01", "F27", "F04")
     check_line(base, "A04KS", "A04KT", "F27.A000R", "without", "F26.A07XE")
     check_line(base, INTERPRETATION, "A03QX", "A0CHT#F28.A07GX", "omit", "F26.A07XD")
-    check_line(base, INTERPRETATION, "market is unknown", "avoid the assumption")
     check_line(
         evidence("anses-codification-guidance"), "Add Other only", "cannot specify"
+    )
+
+
+@pytest.mark.content
+def test_index_distinguishes_market_knowledge_from_marketing_claims():
+    principles = "\n".join(STORE.guiding_principles())
+    check_line(
+        principles,
+        "stated facts",
+        "marketing",
+        "detail is missing",
+        "overwhelmingly normal",
+        "state the assumption",
+    )
+    assert "rather than by local commercial assumptions" not in principles
+
+
+@pytest.mark.content
+def test_market_default_is_used_and_disclosed_before_generic_fallback(evidence):
+    guidance = evidence("missing-terms-and-generic-fallback")
+    check_line(
+        guidance,
+        INTERPRETATION,
+        "overwhelmingly the normal one",
+        "code that option",
+        "detail was assumed",
+    )
+    check_line(
+        guidance,
+        "generic term with `F26.A07XD` only when the market has no such default",
+        "text points to another option",
+    )
+    # An unnamed market alone must not veto an otherwise reliable default (#94).
+    assert not any(
+        "market is unknown" in line and "avoid the assumption" in line
+        for line in guidance.splitlines()
     )
 
 
@@ -71,7 +106,31 @@ def test_interpretations_do_not_extend_a_source_silently(evidence):
     check_line(evidence("light-and-diet-products"), INTERPRETATION, "unchanged energy")
     anses = evidence("anses-codification-guidance")
     check_line(anses, INTERPRETATION, "A16BR", "A044C", "recipe")
+
+
+@pytest.mark.content
+def test_alternatives_are_an_anses_convention_and_mixtures_are_distinct(evidence):
+    anses = evidence("anses-codification-guidance")
+    check_line(anses, "ANSES", "goose or duck confit", "F27", "ANSES guidance p58")
+    check_line(anses, "EFSA", "F27", "mixtures", "EFSA guidance p36")
     check_line(anses, INTERPRETATION, "goose or duck", "mixture")
+    assert "unless the reporting context adopts this convention" not in anses
+
+
+@pytest.mark.content
+def test_packaging_layers_and_separate_parts_have_different_guidance(evidence):
+    packaging = evidence("packaging-facets")
+    check_line(packaging, "all known layers", "F19.A07PN", "without metal")
+    check_line(packaging, "F19", "repeatable", "one descriptor", "EFSA guidance p36")
+    check_line(packaging, "A0B98", "separate parts", "metal can", "plastic")
+
+
+@pytest.mark.content
+def test_derivative_source_exception_and_local_validation_are_distinct(evidence):
+    for name in ("RUNTIME_RULES", "term-type-facet-constraints"):
+        page = evidence(name)
+        check_line(page, "normally", "F27", "F01", "fallback", "p49")
+        check_line(page, "local validator", "exactly one", "implicit or explicit", "BR06")
 
 
 @pytest.mark.content
@@ -97,9 +156,6 @@ def test_changes_with_ordinary_coding_consequences(evidence):
     check_line(evidence("process-facets"), "F28.A18TD", "without immersion")
     check_line(
         evidence("facet-coding-rules"), "Grilling alone", "F17.A07MV", "F17.A07ND"
-    )
-    check_line(
-        evidence("packaging-facets"), "all known layers", "F19.A07PN", "without metal"
     )
     check_line(
         evidence("ingredient-facets"), "F04.A034G", "bitter chocolate", "F04.A0EQD"

@@ -1,6 +1,6 @@
 ---
 title: "ANSES FoodEx2 Codification Guidance"
-last_updated: "2026-12-30"
+last_updated: "2027-01-02"
 select_when: >-
   The case benefits from experienced-coder conventions and common coding traps
   around base-term workflow, facet economy, missing-term fallbacks,
@@ -93,9 +93,13 @@ EFSA extends this composite treatment to a non-negligible minority of a differen
 
 `F07` fat-content and `F11` alcohol-content are single-cardinality numeric facets. For range values, ANSES suggests using an average and the nearest available descriptor rather than adding both endpoints. Treat this as expert coding convention and verify it against the active reporting context. (ANSES guidance p58)
 
-ANSES suggests adding the alternatives in an “or” description to a general base as facets. This is a harmonisation convention. (ANSES guidance p58)
+ANSES suggests using a general base with facets for both alternatives in an “or” description. For “goose or duck confit”, its example pairs a poultry base with two `F27` descriptors, one for goose and one for duck. This is an ANSES harmonisation convention. (ANSES guidance p58)
 
-Wiki interpretation, not EFSA text: unless the reporting context adopts this convention, preserve “goose or duck” in text. Multiple `F27` values could wrongly describe a mixture. Do not copy the trailing `$` in the milk example or contradictory `F10` descriptors in the flour example. (ANSES guidance p24, p58, p79, MTX 17.2 F10)
+EFSA describes repeated `F27` values for mixtures of raw commodities or derivatives, where the components occur together. (EFSA guidance p36, p50)
+
+Wiki interpretation, not EFSA text: a reader could mistake the two `F27` values for a mixture. Where text is available, retain “goose or duck” to show that the source gives alternatives.
+
+Check the printed ANSES examples before copying them. Omit the trailing `$` in the milk example and avoid the contradictory `F10` descriptors in the flour example. (ANSES guidance p24, p58, p79, MTX 17.2 F10)
 
 For dataset quality checks, ANSES recommends looking for feed/food mismatches, hierarchy terms used as bases, raw bases with derivative-creating process facets, flavour or infusion wording mismatches, `F04` on raw or derivative bases, multiple `F01` source facets on raw bases and generic processing on raw grains and then all raw commodities. Review the original description before deciding a correction. (ANSES guidance p89-92, EFSA guidance p59)
 

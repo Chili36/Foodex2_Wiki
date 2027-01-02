@@ -1,6 +1,6 @@
 ---
 title: "Wiki Index"
-last_updated: "2026-12-01"
+last_updated: "2027-01-02"
 ---
 
 # Index
@@ -22,7 +22,7 @@ This is the content-oriented catalog for the FoodEx2 markdown wiki layer.
 
 ## Guiding Principles
 
-- FoodEx2 is a common scientific reporting language across food-safety domains, not a marketing or culinary description system. Code the food objectively by its nature, source, and treatment rather than by local commercial assumptions.
+- FoodEx2 is a common scientific language for food safety. Give priority to stated facts about the food's nature, source and treatment. Distinguish information about composition from marketing language. If a detail is missing and one option is overwhelmingly normal in the sample's market, use it and state the assumption.
 - FoodEx2 is built top-down. Choose the correct reportable base term first, then refine it with facets. Do not try to assemble the food bottom-up from arbitrary components if a standard FoodEx2 term already captures its identity.
 - FoodEx2 prefers modular description over term proliferation. Use explicit facets to add meaningful detail, but only when that detail is not already implicit in the base term and is relevant to the coding purpose.
 - Coding is an input/reporting task, not an analysis task. Describe the sample in front of you at the most specific reportable level available; downstream hierarchies and legislative mappings handle aggregation later.

@@ -17,7 +17,7 @@ related:
   - "[[implicit-vs-explicit-facets]]"
   - "[[term-type-facet-constraints]]"
   - "[[facet-coding-rules]]"
-last_updated: "2026-12-30"
+last_updated: "2027-01-02"
 ---
 
 # Missing Terms And Generic Fallback
@@ -36,7 +36,7 @@ A different situation arises when the term exists but the sample description doe
 
 Wiki interpretation, not EFSA text: a generic term alone does not establish missing detail. In ChemMon 2026 the examples `A03QX` (infant cereal) and `A0CHT#F28.A07GX` (baked crispbread) omit `F26.A07XD`. Ask why the generic term was chosen before adding it. (ChemMon 2026 p52-53)
 
-Wiki interpretation, not EFSA text: when the source does not state a detail and one option is overwhelmingly the normal one in the sample's market, code that option, and say in the reasoning that the detail was assumed. If the market is unknown, no reliable default exists or the evidence points elsewhere, avoid the assumption. Apply the unknown-detail rule only where details remain unknown. (EFSA guidance p25, p57)
+Wiki interpretation, not EFSA text: when the source does not state a detail and one option is overwhelmingly the normal one in the sample's market, code that option, and say in the reasoning that the detail was assumed. Use a generic term with `F26.A07XD` only when the market has no such default or the text points to another option. (EFSA guidance p25, p57)
 
 ## Worked Examples
 

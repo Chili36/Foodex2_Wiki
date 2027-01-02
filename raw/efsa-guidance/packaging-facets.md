@@ -15,7 +15,7 @@ related:
   - "[[code-string-format]]"
   - "[[process-facets]]"
   - "[[chemical-monitoring-foodex2]]"
-last_updated: "2026-12-30"
+last_updated: "2027-01-02"
 ---
 
 # Packaging Facets
@@ -37,7 +37,9 @@ If the query says `glass jar`, the natural split is `F18 jar` plus `F19 glass`. 
 
 Wiki interpretation, not EFSA text: if the query gives only the container shape, add only `F18`; if it gives only the material, add only `F19`. (Inference from ChemMon 2026 p54-55)
 
-For combined materials use a descriptor covering all known layers, such as `F19.A07PN` for laminated paper-plastic foil without metal. The food-contact layer alone can lose information. MTX 17.2 marks F19 repeatable but its scope note allows one descriptor. Prefer the matching combination over listing a descriptor per layer. (ANSES guidance p16, ChemMon 2026 p54, MTX 17.2 F19)
+For a laminate, use a descriptor covering all known layers, such as `F19.A07PN` for laminated paper-plastic foil without metal. Prefer the matching combination over listing each layer separately. The food-contact layer alone can lose information. (ANSES guidance p16, ChemMon 2026 p54)
+
+EFSA lists `F19` as repeatable (EFSA guidance p36, Table 20). MTX 17.2 also marks it repeatable, although the F19 attribute note says one descriptor per entry. The root term `A0B98` allows an exception when separate parts of the primary container use different materials, such as a metal can with plastic ends. (MTX 17.2 F19 and A0B98 scope notes)
 
 ## Food Sold Without Packaging
 
@@ -49,7 +51,9 @@ Wiki interpretation, not EFSA text: use `F10.A18PX` only when the source says th
 
 Packaging becomes important when the substance being analysed can come from the package.
 
-EFSA rule: when bisphenols are analysed, `F19` is mandatory. The ChemMon check CHEMON14 gives an error without it. (ChemMon 2026 p46, p98, p117) For phthalates in packed food, EFSA calls `F19` crucial. (ChemMon 2026 p46)
+EFSA rule: when bisphenols are analysed, `F19` is mandatory. The ChemMon check CHEMON14 gives an error without it. (ChemMon 2026 p46, p98, p117)
+
+For phthalates in packed food, EFSA calls the packaging material (`F19`) crucial and recommends describing the format (`F18`) as well. (ChemMon 2026 p45-46)
 
 Wiki interpretation, not EFSA text: EFSA does not say how to report bisphenols in food that was not packed. CHEMON14 requires `F19`, while CHEMON83 warns against `F19` together with `F10.A18PX`. Do not invent a packaging material; code what the source says and point out the conflict.
 
