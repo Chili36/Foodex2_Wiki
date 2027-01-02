@@ -20,7 +20,7 @@ related:
   - "[[domain-specific-validation]]"
   - "[[facet-coding-rules]]"
   - "[[implicit-vs-explicit-facets]]"
-last_updated: "2026-12-30"
+last_updated: "2027-01-02"
 ---
 
 # FoodEx2 In Contaminants Monitoring
@@ -41,7 +41,7 @@ If a contaminant case names a botanical species or variety that is not available
 
 ## High-Impact Rules
 
-A handful of substances carry requirements that change the code, and a missing facet there is an error or a gap in the data.
+The substance being measured determines which details matter. Check which field or facet the collection requires and which details EFSA recommends.
 
 CHEMON12 requires an explicit `F33` acrylamide class for acrylamide (`RF-00000410-ORG`, error if missing). An implicit additive class does not satisfy this. For potato crisps made from fresh potatoes, `A011L#F33.A169D` adds the AC class alongside implicit FA class `A0C1A` in MTX 17.2. (ChemMon 2026 p42, p91, p117)
 
@@ -49,9 +49,11 @@ For furans and acrylamide, Table 4 requires heat-treatment information under `F1
 
 For results expressed as fat weight (`B003A`), report `F07` fat content. (ChemMon 2026 p45)
 
-For mycotoxins, detailed grain classification is mandatory for food and feed. Choose the most specific supported matrix, especially for cereals and infant foods. (ChemMon 2026 p94)
+For mycotoxins, the coded matrix field `E.02` is mandatory. EFSA considers detailed grain classification important for food and feed, particularly for grain products and foods for infants and small children. Choose the most specific term the sample information supports. (ChemMon 2026 Table 8 p94)
 
-Bisphenol analysis requires `F19 Packaging-material` (CHEMON14, an error when missing). Phthalate analysis relies on it for packed food; food that was not packed takes `F10.A18PX` instead. See [[packaging-facets]]. (ChemMon 2026 p45-46, p98, p117)
+Bisphenol analysis requires `F19 Packaging-material` (CHEMON14, an error when missing). (ChemMon 2026 p98, p117)
+
+For phthalates in packed food, EFSA calls the material (`F19`) crucial and recommends reporting the format (`F18`). When the food is known to have been sold unpacked, EFSA recommends `F10.A18PX` instead. See [[packaging-facets]]. (ChemMon 2026 p45-46)
 
 For domoic acid in scallops, use [[domoic-acid-scallops]] for the matrix and recommended text. GBR15 requires `sampMatText` for `F26.A07XE` Other. Include `origFishAreaCode` from FAREA where possible. (ChemMon 2026 p58, p103)
 

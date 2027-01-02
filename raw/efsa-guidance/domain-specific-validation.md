@@ -24,7 +24,7 @@ related:
   - "[[facet-coding-rules]]"
   - "[[validation-rules]]"
   - "[[vmpr-legislative-mapping]]"
-last_updated: "2026-12-30"
+last_updated: "2027-01-02"
 ---
 
 # Domain-Specific Validation
@@ -93,7 +93,7 @@ For contaminants, report `F07` fat content with fat-weight results (B003A). (Che
 
 Bisphenol analysis requires `F19` (CHEMON14, error). (ChemMon 2026 p98, p117)
 
-For phthalates, report `F19` packaging material on packed food. For food sold unpacked, use `F10.A18PX` instead. (ChemMon 2026 p45-46)
+For phthalates in packed food, EFSA calls `F19` packaging material crucial and recommends `F18` packaging format. For food known to have been sold unpacked, EFSA recommends `F10.A18PX` instead. Missing packaging information alone cannot establish that the food was unpacked. (ChemMon 2026 p45-46)
 
 CHEMON83 warns if food reported as unpacked (`F10.A18PX`) includes `F18` or `F19`. (ChemMon 2026 p134)
 

@@ -22,7 +22,7 @@ related:
   - "[[validation-rules]]"
   - "[[process-validation-rules]]"
   - "[[process-facets]]"
-last_updated: "2026-12-30"
+last_updated: "2027-01-02"
 ---
 
 # Term Type And Facet Constraints
@@ -50,7 +50,7 @@ In MTX 17.2, `A170H` Tritordeum (`n/E`), `A03TE` Meat imitates (`g/C`) and `A00F
 
 Raw terms normally carry `F01 Source` implicitly. Check inherited facets before adding a known source absent from a generic raw base or narrowing a broad one. Never repeat the selected commodity. For a genuinely minor ingredient, coating or flavouring use `F04` under `BR12`. (EFSA guidance p19-20, p48-49, p54-56)
 
-Derivatives use `F27` for the originating commodity. A supplementary `F01` needs exactly one `F27`, implicit or explicit. A minor added ingredient belongs in `F04`. See [[implicit-vs-explicit-facets]] and [[ingredient-facets]]. (EFSA guidance p19-20, p56, Business Rules `BR05-BR07`)
+Derivatives normally use `F27` for the originating commodity. EFSA describes a rare `F01` fallback when the specific derivative and source commodity are both missing from the catalogue but a single source is known. The local validator requires exactly one `F27`, implicit or explicit, for derivative `F01`. See [[implicit-vs-explicit-facets]] for how to handle that conflict. A minor added ingredient belongs in `F04`, as explained in [[ingredient-facets]]. (EFSA guidance p19-20, p49, p56, Business Rules `BR05`, `BR06`, `BR07`)
 
 Composites use ingredient logic, not source logic. Reach for `F04`, not `F01` or `F27`, after [[base-term-selection]] has already established that the food is composite. (Business Rules `BR03-BR04`, `BR12`; EFSA guidance p19-20)
 

@@ -75,6 +75,26 @@ def test_submission_fields_and_event_checks_retain_their_scope():
 
 
 @pytest.mark.content
+def test_mycotoxin_matrix_field_and_grain_detail_have_different_status():
+    text = guidance("contaminants-foodex2")
+    assert has_line(text, "mycotoxins", "E.02", "mandatory", "important", "p94")
+    assert "detailed grain classification is mandatory" not in text
+    assert has_line(text, "Mycotoxins", "F21", "when known", "CHEMON17")
+
+
+@pytest.mark.content
+@pytest.mark.parametrize(
+    "name", ["contaminants-foodex2", "domain-specific-validation", "packaging-facets"]
+)
+def test_phthalate_advice_is_separate_from_bisphenol_error(name):
+    text = guidance(name).lower()
+    assert has_line(text, "bisphenol", "f19", "chemon14", "error")
+    assert has_line(text, "phthalates", "f19", "crucial", "recommend", "f18")
+    assert has_line(text, "phthalates", "recommend", "f10.a18px")
+    assert not has_line(text, "phthalates", "chemon14")
+
+
+@pytest.mark.content
 def test_pesticide_processing_does_not_override_identity():
     text = guidance("pesticides-foodex2")
     assert has_line(text, "F27", "composite", "BR04", "F04")

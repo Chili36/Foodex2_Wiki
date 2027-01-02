@@ -1,9 +1,20 @@
 ---
 title: "Wiki Log"
-last_updated: "2026-12-31"
+last_updated: "2027-01-02"
 ---
 
 # Log
+
+## [2027-01-02] maintenance | Clarify five passages reviewed after #101
+
+- The index puts stated facts first and distinguishes marketing claims from a disclosed market assumption. The [review](reports/guidance-repair/2027-01-02/review.md) records the source checks.
+- ANSES uses both alternatives for “goose or duck”. EFSA describes repeated `F27` values for mixtures. The wiki explains the ambiguity. The runtime and term-type pages distinguish EFSA's rare derivative `F01` fallback from the local validator check.
+- ChemMon requires the coded matrix field for mycotoxins and encourages detailed grain coding. Phthalate advice is distinct from the bisphenol error. The packaging page explains when separate container parts can justify several `F19` descriptors.
+- Updated the saved iced tea quotation for M25-004 after checking the 2025 maintenance report and MTX 17.2. The earlier audit retains its original scope.
+
+## [2027-01-02] maintenance | Restore the market assumption agreed in #93 and #94
+
+- Restored the original decision in `missing-terms-and-generic-fallback.md`. Use the overwhelmingly normal option and disclose the assumption. The absence of a named market alone does not rule it out. The content review now checks the default and the conditions for falling back to `F26.A07XD`.
 
 ## [2026-12-31] maintenance | Remaining points from the EFSA rule comparison (#90, #91)
 
